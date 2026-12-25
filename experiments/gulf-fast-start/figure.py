@@ -3,7 +3,7 @@
 
     python3 figure.py OUT.png [calls.csv]        top: one practice hour, the depth of several whales at once from one microphone, with their calls (fetches 340 MB)
                                                  middle, with calls.csv: how many callers go down, beside what this test would see if they dived as off Dominica
-                                                 bottom: which way callers go that are surely deep, in the second round, beside the tags off Dominica
+                                                 bottom: which way callers go whose echo shows them deep, in the second round, beside the tags off Dominica
     python3 figure.py leaving OUT.png around.csv    top: a practice call and a whale that leaves the surface (fetches 280 MB)
                                                  bottom: how often a whale leaves around the call and at other times
 """
@@ -36,7 +36,7 @@ def echoes(name, size):
 
 def main(out, table=None):
     plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.labelcolor": GREY, "xtick.color": GREY, "ytick.color": GREY, "axes.edgecolor": HAIR})
-    name, size = next((n, s) for n, s, _ in w.recordings("dep01_s6") if w.stamp(n) == HOUR); M = echoes(name, size); high = [4.4, 2.0, 2.4][:1 + 2 * bool(table)]; fig, ax = plt.subplots(len(high), 1, figsize=(9, sum(high)), gridspec_kw=dict(height_ratios=high), squeeze=False); a = ax[0, 0]
+    name, size = next((n, s) for n, s, _ in w.recordings("dep01_s6") if w.stamp(n) == HOUR); M = echoes(name, size); high = [4.4, 2.0, 3.0][:1 + 2 * bool(table)]; fig, ax = plt.subplots(len(high), 1, figsize=(9, sum(high)), gridspec_kw=dict(height_ratios=high), squeeze=False); a = ax[0, 0]
     ramp = LinearSegmentedColormap.from_list("b", ["#ffffff", "#cfe2fa", "#7fb2ee", "#257de0", "#0e3f7a"]); ramp.set_bad("#ffffff"); a.imshow(M, origin="upper", aspect="auto", extent=[FROM / 60, TO / 60, TOP, 0], cmap=ramp, vmin=.25, vmax=1.3, interpolation="nearest")
     for r in c.load(c.HERE / "practice-calls.csv"):
         if r["file"] == HOUR and FROM < r["start"] < TO and c.readable(r) and c.heard(r): a.plot([r["start"] / 60], [c.delay(r)], "o", mfc="white", mec=ORANGE if r["kind"] == "fast" else INK, ms=9, mew=2)
@@ -64,12 +64,14 @@ def axis(a, top, label, title):
 
 
 def deep(a):
-    """Callers that are surely deep and whose way is known, in the new sound of the second round (second.py), beside the counts of T-1947 on the tags off Dominica."""
+    """Callers whose echo shows them deep and whose way is known, in the new sound of the second round (second.py), beside the counts of T-1947 on the tags off Dominica."""
     import second as q
-    eye = q.words()[0]; N, share, _ = q.shares([r for r in q.deep(q.calls()) if eye[c.key(r)] == "call"])
-    for y, k, colour, x in ((1, "fast", ORANGE, share[0]), (0, "slower", INK, share[1])): bar(a, y, N[k]["down"], sum(N[k].values()), x[0], x[3], colour, f"Gulf, {k} calls")
-    for y, x, colour, text in ((3, .98, ORANGE, "Dominica, fast calls: 98% of 281"), (2, .17, INK, "Dominica, slower calls: 17% of 574")): a.scatter([x], [y], s=60, facecolor="white", edgecolor=colour, linewidth=1.8, zorder=3); a.text(-.024, y, text, ha="right", va="center", color=INK)
-    axis(a, 3.6, "share that goes down among callers that are surely deep, 95% limits", "Deep fast callers go down no more often than slower ones, unlike off Dominica")
+    eye = q.words()[0]; D = [r for r in q.deep(q.calls()) if eye[c.key(r)] == "call"]; big = q.Counter(r["encounter"] for r in D).most_common(1)[0][0]
+    for low, C, name in ((2, D, "Gulf, {} calls"), (0, [r for r in D if r["encounter"] != big], f"less encounter {big + 1}, {{}}")):
+        N, share, _ = q.shares(C)
+        for y, k, colour, x in ((low + 1, "fast", ORANGE, share[0]), (low, "slower", INK, share[1])): bar(a, y, N[k]["down"], sum(N[k].values()), x[0], x[3], colour, name.format(k))
+    for y, x, colour, text in ((5, .98, ORANGE, "Dominica, fast calls: 98% of 281"), (4, .17, INK, "Dominica, slower calls: 17% of 574")): a.scatter([x], [y], s=60, facecolor="white", edgecolor=colour, linewidth=1.8, zorder=3); a.text(-.024, y, text, ha="right", va="center", color=INK)
+    axis(a, 5.6, "share that goes down among callers whose echo shows them deep, 95% limits", "No difference detected between fast and slower callers, unlike off Dominica")
 
 
 def leaving(out, table):

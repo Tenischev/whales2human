@@ -35,6 +35,10 @@ deep callers of both rounds, of the fast ones only quick even fives (T-2597)
    fast: 7 of 27 go down (26%, 8% to 45%), 14 level, 6 up, in 14 encounters
    slower: 8 of 42 go down (19%, 4% to 38%), 20 level, 14 up, in 23 encounters
    difference, fast less slower: +7% (90% limits -8% to +23%)
+added after a review: deep callers in new sound without encounter 107, which has the most of them
+   fast: 4 of 20 go down (20%, 5% to 40%), 11 level, 5 up, in 13 encounters
+   slower: 2 of 10 go down (20%, 0% to 50%), 6 level, 2 up, in 9 encounters
+   difference, fast less slower: +0% (90% limits -27% to +25%)
 added after the count: deep callers in new sound, when any drift towards a later echo counts as going down
    fast: 19 of 45 go down (42%, 15% to 52%), 12 level, 14 up, in 14 encounters
    slower: 4 of 15 go down (27%, 8% to 56%), 4 level, 7 up, in 10 encounters

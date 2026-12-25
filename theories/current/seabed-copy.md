@@ -1,0 +1,149 @@
+# T-2959 · Does a whale's click tell what the sea floor is made of?
+
+25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#2959](https://github.com/DenisSergeevitch/whales2human/pull/2959) · [Plan](../../experiments/seabed-copy/plan.md) · [Replay](../../experiments/README.md#what-the-copy-of-a-click-tells-about-the-sea-floor)
+
+**Undecided.** A microphone 10 m above the bottom hears each click of a sperm whale twice within a few thousandths of a second: straight, and off the sea floor. From this second one, the copy, we said for twelve places whether the ground is mud or rock. All of it was online before we opened any map. Then we looked the ground up. The stronger the copy, the harder the ground, but only by a little: +0.51, where 1 is a perfect order and 0 is none. Chance does as well in 5.5 of 100 tries, and the plan allowed 5.
+
+**The sound of the Gulf of Mexico is consistent with mud, but it does not identify it.** Where the sound meets the bottom at a flat angle, the copy comes back weak and upside down. Where it is steep, it is weaker still and the right way up. The equation says both for mud, all seven places there are mud, and the pattern holds with every sample counted. But three things speak against more. We had seen it before the forecasts were written, so it is no blind test. Our second program does not confirm the steep part. And two places known as rock, Wake and Pearl and Hermes A, send back as little as the Gulf does ([numbers](#does-a-weak-copy-tell-mud-from-rock)).
+
+**Beside islands the sound has not earned trust yet.** It named two of five grounds right. A simple guess, "the Gulf is soft, islands are hard", is right for eleven of the twelve places. The sound is right for nine.
+
+This page says nothing about what whales do or mean. It is about what their clicks can be used for.
+
+## Why ask
+
+The idea is @Tenischev's: a click and its echo are one wave, and what it bounced off has changed the second one. So the change should tell what it was. [The waves at the surface](../../discoveries/echo-and-waves.md) came first, and that held. This page takes the ground.
+
+There is a use for it. The copy tells at what angle the sound came in. The echo off the surface adds distance and depth. So one microphone could place a whale that carries no tag.
+
+## The idea, step by step
+
+1. The copy travels a little further than the click. From a whale straight above it comes 13.3 ms late, from one far away hardly late at all. **So its delay is the angle.**
+2. Rock and sand carry sound faster than water. For sound that comes in flat they are a mirror. At steep angles they still send back a quarter of its height or more.
+3. Soft mud is heavier than water, but sound is a little slower in it. Then something odd happens. At flat angles the copy is upside down. At one angle nothing comes back at all. At steeper angles a little comes back, a twentieth of the height, the right way up.
+4. **So the height of the copy at steep angles, and which way up it is, should tell the ground.** The [plan](../../experiments/seabed-copy/plan.md#the-equation) has the equation and its table.
+
+## The twelve places
+
+![Twelve places by the height of the copy. Pearl and Hermes B and Saipan, known as rock, stand on top. Kona is third but counts as sediment. Pearl and Hermes A and Wake, known as rock, stand among the mud of the Gulf](../../experiments/seabed-copy/rank.png)
+
+*How to read it: one row for each place, the strongest copy on top. If the sound told the ground perfectly, all squares would stand above all dots. Three places are out of order. The lines are 90% ranges.*
+
+| Place | The sound said | Known ground, by the rule of the plan | Ship's sonar at the spot itself | In plain words |
+| --- | --- | --- | --- | --- |
+| Seven places in the Gulf | soft, all seven | mud, all seven | not looked at | right, but anyone would have said mud there |
+| Pearl and Hermes B | rock | rock: volcanic boulders, dredged 10 and 12 km away | a little weaker than its surroundings, so rather soft | right by the rule. The closer look does not back it |
+| Saipan | rock | rock: 100 kg of it, dredged 2 km away | the map ends before the spot | right |
+| Kona | rock | sediment, by a world map that is only 45% sure. Submersibles on the same slope saw lava and sediment | stronger than four fifths of its surroundings, so hard | wrong by the rule, right at the spot |
+| Pearl and Hermes A | soft | rock: the same boulders, 4 km away | a little weaker than its surroundings, so rather soft | wrong by the rule, right at the spot |
+| Wake | soft, our bold forecast | rock: on most of 89 photos within 10 km | no map so deep | wrong |
+
+*Every source with its distance and depth is in [ground.csv](../../experiments/seabed-copy/ground.csv). The sonar was looked at after the test and has no vote ([spot.csv](../../experiments/seabed-copy/spot.csv)). It also covers Kauai, where two whales had said soft. There it says hard. So it agrees with the sound at two spots of four.*
+
+**The numbers, two ways.** The count of the plan decides. The other one leaves out all that may be the whale and not the sea floor. The next section says why.
+
+| What we count | As planned | Without the whale's own second pulse | In plain words |
+| --- | ---: | ---: | --- |
+| **Does the strength of the copy put the places in the right order? The test** | **+0.51, p = 0.055** | +0.41, p = 0.107 | Undecided both ways. A yes needed 0.05 or less |
+| the same, if Kona is taken as rock, as sonar and dives suggest | +0.66, p = 0.015 | +0.56, p = 0.037 | It would be a yes. So one place tips the result, and that is too little to lean on |
+| the same, without Kona | +0.60, p = 0.036 | +0.48, p = 0.082 | A yes one way, undecided the other |
+
+*p is the share of tries in which chance does as well. Outputs: [the test](../../experiments/seabed-copy/compare.txt), [heights as planned](../../experiments/seabed-copy/forecast.txt), [without the pulse](../../experiments/seabed-copy/forecast_clean.txt).*
+
+## Does a weak copy tell mud from rock?
+
+**By the equation it should. At our known places it does not.** The numbers are the height of the copy over that of the click, in the middle of all samples of a place ([output](../../experiments/seabed-copy/forecast.txt)).
+
+| Place | Flat angles | Steep angles | Samples, flat and steep | In plain words |
+| --- | ---: | ---: | ---: | --- |
+| seven places in the Gulf, mud | 0.13 to 0.22 | 0.033 to 0.077 | 119 and 120 | weak, as the equation says for mud |
+| Wake, rock | 0.12 | 0.045 | 3 and 10 | as weak as the mud |
+| Pearl and Hermes A, rock | 0.19 | 0.078 | 2 and 5 | as weak as the mud |
+| Pearl and Hermes B, rock | 0.23 | 0.290 | 2 and 21 | stronger, but only at steep angles |
+| Saipan, rock | none | 0.209 | 0 and 27 | stronger |
+| *rock and sand by the equation* | *0.9* | *0.2 or more* | | *a mirror when the sound comes in flat* |
+
+At flat angles no place known as rock sends back anything near 0.9. They have only seven such samples, so this is thin. Rough rock may scatter the sound, or the sample a few kilometres away is not the ground under the microphone. Either way, **how weak the copy is does not name the ground.** What is left for the Gulf is which way up the copy is. That fits mud, but by our own table sand would turn a copy over as well, near 14 degrees.
+
+## All 301 samples of the Gulf, and a reason for each
+
+![Nine panels with every sample. In the seven places of the Gulf black dots lie on a blue line that starts upside down and turns over between 8 and 20 degrees. Rings and grey dots are scattered on both sides of zero. Four orange diamonds in the Gulf and two beside islands lie off the line](../../experiments/seabed-copy/places.png)
+
+*How to read it: each mark is one whale at one angle, the more to the right the steeper. Below the zero line the copy is upside down. The blue line is what the equation gives for the mud of that place.*
+
+Our [first picture](../../experiments/seabed-copy/heights.png) put all places of the Gulf into one panel with one line, 301 samples in all. @Tenischev saw two lines in it, circled clusters off the curve, and asked for a reason for every single sample. So here they all are, each at the same spot as before.
+
+| In the picture | Gulf | Islands | What it is |
+| --- | ---: | ---: | --- |
+| black, on the line | 69 | 10 | The sea floor. **Each place has its own mud, so its own line.** At S9 the copy turns over at 12 degrees, at S1, S3 and S6 nearer 19 to 20. In one panel this looks like two lines. Beside the first three islands black means: as rock does it |
+| orange, off the line | 4 | 2 | **Not explained** |
+| rings | 120 | 22 | **The whale itself.** A click bounces once inside the head, and a second pulse leaves the whale about 3 ms after the first. Here that looks like a copy at 9 to 22 degrees. The copy off the bottom moves when the whale swims, the second pulse stays. For 96 of the 120 it is there, for 24 it cannot be ruled out |
+| grey | 108 | 56 | **The sign cannot be read.** More than one sound arrives within a quarter of a millisecond. In 29 of the 108 there are also fewer than three minutes to read it from |
+| all in the first picture | 301 | 90 | |
+| no sign at all, so not even in the first picture | 16 | 20 | The copy stands out in fewer than two minutes |
+
+*Each sample with its group is in [every_sample.csv](../../experiments/seabed-copy/every_sample.csv), the counts by place in [places.txt](../../experiments/seabed-copy/places.txt).*
+
+**Did we pick what fits?** Mud has a clear side under 12 degrees (upside down) and from 22 degrees on (right way up). 226 of the 301 samples lie there. The other 75 lie where the copy turns over, 35 upside down and 40 the right way up.
+
+| Samples of the Gulf | Flat, upside down | Steep, right way up | Together | In plain words |
+| --- | ---: | ---: | ---: | --- |
+| **all, nothing left out** | **90 of 117** | **71 of 109** | **161 of 226** | 71 in 100 are on the side of mud, chance gives 50. The result does not hang on our choice (p = 0.00001) |
+| without the rings | 61 of 73 | 59 of 87 | 120 of 160 | 75 in 100 |
+| only black and orange, where the sign is sure | 37 of 39 | 27 of 29 | 64 of 68 | 94 in 100 |
+| only rings and grey, what the line above leaves out | 53 of 78 | 44 of 80 | 97 of 158 | 61 in 100. If we had thrown out what speaks against us, this would be below 50 |
+
+No rule for rings or grey looks at the side on which a sample lies. But the blue lines are drawn through the black dots, so that these lie on them proves nothing. The table does not use the lines.
+
+**Why so many signs cannot be read.** Not because of noise. Copies that we laid into the same sound by hand kept their sign in 697 of 697 readings ([output](../../experiments/seabed-copy/signs.txt)). They have the shape of the click itself: one copy of it explains 98% of their energy. Of the real ones it explains 74% where the sign is sure and 69% where it is not ([output](../../experiments/seabed-copy/one_or_two.txt)). So something else comes with them. Bumps and thin layers would do that, and so would a click that is not the same in all directions. At S3 moved, where much comes back from below the sea floor, 24 of 37 signs are in between. At S1 moved, where little does, 6 of 18.
+
+The height needs no sign, and there grey samples agree with black ones: signs in between lie at 1.06 times the line of their place in the middle, sure ones at 1.01.
+
+**The second pulse is no guess.** 273 of 298 whales of the Gulf have a line that stays at its delay, 3.05 ms in the middle (half of them 2.85 to 3.35). By [Growcott and others 2011](https://doi.org/10.1121/1.3578455) that is a whale of 9.6 m. The program was meant to take it off and did not always. The rule that finds the rest was made after we had seen the heights ([program](../../experiments/seabed-copy/second_pulse.py), [output](../../experiments/seabed-copy/second_pulse.txt)).
+
+## What else could explain it
+
+- **Sand or rock in the Gulf.** Our plan says that neither turns a copy over. **That was wrong.** By our own table sand does it too, near 14 degrees, and limestone near 30. By the equation mud sends back less, and in the Gulf little comes back: 0.17 of the click at flat angles and 0.05 at steep ones. But two of our known rock places send back as little ([table](#does-a-weak-copy-tell-mud-from-rock)), so this does not rule rock out.
+- **A program that finds what is not there.** Between 13.7 and 19.3 ms nothing can come from the bottom. There it finds a line for 4% of 364 whales, before that for 39%. Copies laid in by hand are found in 97 of 100 cases in the Gulf, but only in 68 in the Pacific ([output](../../experiments/seabed-copy/laid_in.txt)).
+- **One program.** A [second one](../../experiments/seabed-copy/second_program.txt) confirms the flat part in the Gulf, 104 of 131 upside down. It does not confirm the steep part, 17 the right way up and 13 upside down. It did not read the islands.
+- **Rules made while looking.** The way to measure was found on this same sound. So heights that lie near a curve prove nothing. Only the maps were a blind test.
+- **Ground that changes over a short way.** Samples and photos at the islands lie 2 to 12 km from the microphone. A slope can be lava here and sand a few hundred metres on. So a wrong word may be the fault of the sound or of the sample.
+
+## The mud in numbers
+
+If the ground is mud, the angle at which nothing comes back tells how fast sound is in it, once its weight is known. Cores of the International Ocean Discovery Program from the same slope weigh about 1.25 times as much as water at the sea floor ([Site U1322](https://publications.iodp.org/proceedings/308/106/106_7.htm), 21 km from one of our places, and [U1324](https://publications.iodp.org/proceedings/308/108/108_7.htm)). Then our angle of 11 degrees (9 to 21) makes sound in the mud 1.0% slower than in water (0.7 to 3.4%). The cores say 2 to 3%. So the two agree, but our range is wide.
+
+**Below the sea floor.** Sound that goes into the ground comes back a little later from the layers there.
+
+![Shaded bars for eleven places, from the sea floor to 9 m below it. In the Gulf and at Wake, Pearl and Hermes A and Kona sound comes back from the first 5 m. At Saipan and Pearl and Hermes B almost nothing does](../../experiments/seabed-copy/layers.png)
+
+*How to read it: the darker, the more sound comes back from that depth. S9 moved has too few whales. This is a sketch and no test. Rough ground to the side also sends late sound. We found no record of the upper metres to check it with.*
+
+## What it does not give
+
+- **No map of the sea floor.** The simple guess does better than the sound.
+- **Few places, and few whales at some.** Kona has ten, and two or three big males gave most of its clicks. Kauai and Tinian had too few to count.
+- **No word on sand.** By the rule of the plan none of the twelve places is sand. So that part of the equation was never tried.
+
+## Of use to others
+
+- **Whales are measured by their second pulse. A copy off the bottom can pass for it.** At a microphone 10 m above the ground both come 2 to 5 ms after the click, and both are of like height. Look at which one stays while the whale swims.
+- **How to see a weak copy:** multiply what follows two neighbouring clicks, delay by delay, and take the mean over a minute. Noise and other whales drop out ([program](../../experiments/seabed-copy/pairs.py)).
+- **The angle to 347 whales without a tag,** minute by minute in steps, is in [steps.csv](../../experiments/seabed-copy/steps.csv). A whale that is lost and found again counts twice.
+- **Two slips in the archives.** The recorder at Wake stands at about 166.69 E and not at 166.31 ([Baumann-Pickering and others 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC3899217)). The depth of 2,148 m listed for the third S1 of the Gulf does not fit its position, where all cores lie at 1,010 to 1,200 m.
+
+## The test that would settle it
+
+**New places, and sonar at the spot as the judge.** Six places of the same Pacific network have not been heard here at full quality: American Samoa, Howland, Kingman, the deep recorder at Ladd, and two at Palmyra. Kauai and Tinian need more whales.
+
+1. Take the whale's own second pulse out from the start, by the rule of this page.
+2. Put online the height of the copy at 22 degrees or more for each place, before any map of it is opened.
+3. Then read the ship's sonar within 250 m of each recorder: the share of all ground of like depth that sends back less.
+4. **Yes** if the two orders agree with a one-sided p of 0.05 or less over eight places or more. **No** if the agreement is below 0.3.
+
+## Closest results, and thanks
+
+- **The lines of echoes** go back to @crimeacs in [#2730](https://github.com/DenisSergeevitch/whales2human/pull/2730) and [#2800](https://github.com/DenisSergeevitch/whales2human/pull/2800).
+- **The physics:** [Holland 2002](https://pure.psu.edu/en/publications/geoacoustic-inversion-for-fine-grained-sediments/) read speed and weight of mud from the angle at which nothing comes back, with sound of his own. [Sternlicht and de Moustier 2003](https://doi.org/10.1121/1.1608018) print the numbers for each kind of ground. We found nobody who did it with the clicks of whales.
+- **Sound:** BOEM, Cornell University and WHOI ([SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings)), NOAA Pacific Islands Fisheries Science Center ([SPIPAN200](../../SOURCES.md#spipan200-pacific-islands-seabed-recordings-at-full-quality)).
+- **Known ground:** the collections, maps and dives in [SSEAFLOOR](../../SOURCES.md#sseafloor-known-sea-floor-at-the-recorders).
