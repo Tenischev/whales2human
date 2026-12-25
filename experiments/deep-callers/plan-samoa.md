@@ -53,3 +53,15 @@ Both counts with their limits, without the biggest encounter, one vote a week, a
 **No third round** for these two questions in this pull request, whatever comes out.
 
 **How to run it.** `work.py WORK`, then in WORK: `KEEP=keep scan.py FIRST 16 amsam_a_01`, `collect.py FIRST keep whole.csv amsam_a_01`, `direction.py whole.csv whole-ways.csv`, `control.py keep control.csv`, `hearing.py keep - hearing.csv`, `sure.py keep`, `samoa.py draw keep cards`, `samoa.py join cards words.txt`, `samoa.py`, `recount_second.py whole-recount.csv`, `recount_move.py`. The tables go to [samoa/](samoa/). `samoa.py` is the only new program. It takes the votes and the p of count one from `move.py` and changes the limits.
+
+*Note of 18:20 UTC, 25 December 2026, after the blind look and before the counts.* **The eye took none of the 112 pictures for a call.** The first deck had 110, the second one 2, then nothing was left to draw. The words are in [samoa/whole-looks.csv](samoa/whole-looks.csv), and in [samoa/reasons.csv](samoa/reasons.csv) what each picture shows:
+
+- **86 pieces of a train.** Evenly spaced clicks, mostly .12 to .18 s apart, go on before and after the marked ones. The finder had taken some of them, because the clicks between them are weaker or of another shape.
+- **15 with clicks of several animals** in no order.
+- **11 with noise of the recorder.** For a while it wrote numbers at full scale. In the level curve this looks like a solid block.
+
+So this plan's last sentence on the look applies: more than half are struck out, and the page will say that the finder does not work there, whatever the counts say. Three departures, all of them made before the counts:
+
+- **What we did not run.** `hearing.py`, the part of `sure.py` that follows hunting whales, `pause.py` and the two second programs. They compare callers with something, and no caller is left. So the page has no loudness of echoes, no pauses and no months.
+- **The order of the look.** The first deck was drawn before `sure.py` had run, so it held the calls of count two and those without an echo. The calls of count one that were not among them came in the second deck, two of them.
+- **One line of a program.** `sure.py` stopped at rows where the recorder had written noise, for they have no highest point after the clicks. `work.py` now lets `score.py` pass over them.

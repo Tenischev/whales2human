@@ -9,7 +9,8 @@ import pathlib, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 work = pathlib.Path(sys.argv[1]); work.mkdir(parents=True, exist_ok=True)
-for p in (HERE.parent / "gulf-fast-start").glob("*.py"): (work / p.name).write_text(p.read_text().replace("197368", "200000"))
+GONE = 'and r["back_rise"] >= RISE and r["back_db"]', 'and r["top"] is not None and r["back_rise"] >= RISE and r["back_db"]'      # score.py: where the recorder wrote noise at full scale (American Samoa) nothing can be read after the clicks
+for p in (HERE.parent / "gulf-fast-start").glob("*.py"): (work / p.name).write_text(p.read_text().replace("197368", "200000").replace(*GONE))
 for p in [*HERE.glob("*.py"), *HERE.glob("*.csv")]: shutil.copy(p, work / p.name)
 for name in ("calls.csv", "recount.csv", "deep.csv"):               # second.py and recount_second.py want the tables of a first round here. There is one round only, so all calls are "new" to them: whole.csv
     (work / name).write_text((HERE.parent / "gulf-fast-start" / name).read_text().split("\n")[0] + "\n")
