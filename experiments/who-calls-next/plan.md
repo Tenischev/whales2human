@@ -136,7 +136,7 @@ The table by pause as above, all pairs alike. By place. Without the biggest enco
 
 *Note of 18:47 UTC, 25 December 2026. The key is open. No two calls of the Pacific have been compared by voice.*
 
-- **The eye struck out 35 of 265 calls:** 15 of the 114 in short pairs, 10 of the 117 in long pairs, 10 of the 41 that were drawn beside them ([look.txt](look.txt), [the cards](look/)).
+- **The eye struck out 35 of 265 calls:** 15 of the 114 in short pairs, 10 of the 117 in long pairs, one of them in both, and 11 of the 41 that were drawn beside them ([look.txt](look.txt), [the cards](look/)).
 - **Three recorders lose their vote:** `hawaii_k_36` (7 of 7 are none), `saipan_a_07` (5 of 10) and `hawaii_k_33` (1 of 2), and `amsam_a_01` before them. The whales of rule D come from the recorders that were looked at and keep their vote.
 - **What the test can detect, with the real times.** 2,631 calls, 289 next calls after short pauses and 538 after long ones, both kinds in 28 encounters ([plant.txt](plant.txt)). The limits are 13 points either way, as with the six recorders in the table above.
 
