@@ -1,0 +1,40 @@
+$ python3 timed.py
+334 lines, the same as in listeners.csv, way for way: True. 298 of them at 190 bouts are left when the eye and the caller's own echo have spoken
+Step 0 begins 0.037 to 5.343 s before the second click, 2.184 s in the middle; in 2 bouts it is over by then. The middle of the step lies between 2.84 s before and 2.46 s after the second click
+The first step that lies wholly after the second click is step 1 for 296 lines, 2 for 2 lines
+
+Slope over 115 s from a later step on, against the published one from step 0 on
+   from                      lines  correlation  middle change, ms/s  same sign
+   first step after click 2    298        0.996                0.009        97%
+   step 2                      298        0.984                0.021        95%
+   step 3                      298        0.963                0.030        90%
+   step 6 (half a minute)      298        0.848                0.063        84%
+
+$ python3 pairs.py count
+Lowest and highest line of a bout, 30 ms or more apart, the pairs of #3117: 66 pairs at 66 bouts. Likeness -0.069 in the middle, -0.339 to +0.006. Two whales, below zero by two standard errors or more: 51; one whale, above zero by as much: 0; open: 15. Against empty delays -0.001
+
+All pairs by the distance of their lines
+   0 to 5 ms: 2 pairs at 2 bouts. Likeness -0.058 in the middle, -0.083 to -0.032. Two whales, below zero by two standard errors or more: 1; one whale, above zero by as much: 0; open: 1. Against empty delays +0.001
+   5 to 14 ms: 8 pairs at 8 bouts. Likeness -0.003 in the middle, -0.383 to +0.141. Two whales, below zero by two standard errors or more: 3; one whale, above zero by as much: 2; open: 3. Against empty delays -0.002
+   14 to 30 ms: 11 pairs at 11 bouts. Likeness -0.074 in the middle, -0.273 to -0.010. Two whales, below zero by two standard errors or more: 9; one whale, above zero by as much: 0; open: 2. Against empty delays -0.002
+   30 to 100 ms: 57 pairs at 44 bouts. Likeness -0.067 in the middle, -0.286 to +0.007. Two whales, below zero by two standard errors or more: 45; one whale, above zero by as much: 0; open: 12. Against empty delays -0.001
+   100 to 1000 ms: 68 pairs at 39 bouts. Likeness -0.046 in the middle, -0.339 to +0.151. Two whales, below zero by two standard errors or more: 45; one whale, above zero by as much: 1; open: 22. Against empty delays -0.001
+
+$ python3 seen.py
+976 pairs, 58 bouts of 24 encounters on 21 days in 17 weeks. Agree at the call 61.61, quiet 54.09, more by +7.53 (-8.0 to +24.6) points; less the two minutes before, 44 bouts, +6.35 (-10.7 to +33.0)
+
+   no answer: +0 points in the middle, 10 or more in 16 of 100 tries, the whole rule in 1
+made-up answer: comes up by .2 ms/s more. 361 pairs; the program finds it again within .1 ms/s in 80% of the lines and in 63% of the pairs in both lines
+   both whales of half of the pairs: +6 points in the middle, 10 or more in 36 of 100 tries, the whole rule in 4
+   both whales of every pair: +12 points in the middle, 10 or more in 60 of 100 tries, the whole rule in 8
+made-up answer: comes up by .4 ms/s more. 361 pairs; the program finds it again within .1 ms/s in 60% of the lines and in 34% of the pairs in both lines
+   both whales of half of the pairs: +6 points in the middle, 10 or more in 34 of 100 tries, the whole rule in 3
+   both whales of every pair: +10 points in the middle, 10 or more in 53 of 100 tries, the whole rule in 8
+
+$ python3 way.py minutes.csv.gz moorings.csv
+707 whales (a quarter below / the middle / a quarter above)
+   distance 1105 / 1621 / 2345 m, depth 350 / 456 / 554 m
+   the echo moves by 0.44 / 0.61 / 0.84 ms for a metre of depth and by 0.07 / 0.12 / 0.19 ms for a metre of distance
+   level swimming at 1.5 m/s straight to the recorder moves it like sinking at 0.18 / 0.28 / 0.43 m/s
+   an answer without delay shows at the recorder at most twice the whale's distance to it, over the speed of sound, after the click: 2.2 s in the middle, below 5.6 s for 95 of 100, below 7.6 s for 99 of 100
+607 whales read for 4 minutes or more: slope of the echo 0.06 / 0.13 / 0.26 ms/s, by distance 0.04 / 0.09 / 0.16, by depth 0.03 / 0.08 / 0.17. The slope has the sign of the change in depth in 74%, of the change in distance in 75%
