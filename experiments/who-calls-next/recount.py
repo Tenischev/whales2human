@@ -2,10 +2,10 @@
 """The second program of plan.md, written from its text and not from the other programs. It reads the sound again, with a filter, clicks, voices, encounters, pairs, weights and limits of its own.
 The voice is the plain envelope after the main pulse, in dB, without matching.
 
-    python3 recount.py read calls.csv alone.csv recount.npz PROCESSES     from the archive: every call of an encounter with both kinds of pairs, and 300 whales that click alone, by lot
-    python3 recount.py count calls.csv recount.npz [looks.csv]            the count, without sound
+    python3 recount.py read calls.csv alone.csv recount.npz PROCESSES [looks.csv]     from the archive: every call of an encounter with both kinds of pairs, and 300 whales that click alone, by lot
+    python3 recount.py count calls.csv recount.npz [looks.csv]                        the count, without sound
 
-Several tables of a kind are given with commas between them. The reader of the archive (whale.sound) is the one thing that both programs share.
+looks.csv, the words of the blind look: recorders with more than a third of "not" are left out. Then the count once more without the single calls that were struck out. Several tables of a kind are given with commas between them. The reader of the archive (whale.sound) is the one thing that both programs share.
 """
 import csv, hashlib, sys
 import numpy as np
@@ -20,6 +20,13 @@ WHALES, DRAWS, KEEPERS = 300, 10000, 200
 def rows(names): return [r for n in names.split(",") for r in csv.DictReader(open(n))]
 
 
+def struck(looks):
+    """Recorders without a vote, and the single calls that the eye struck out."""
+    n = defaultdict(list)
+    for r in rows(looks) if looks else []: n[r["deployment"]].append((r["call"], r["eye"] == "not"))
+    return {d for d, v in n.items() if 3 * sum(x for _, x in v) > len(v)}, {(d, c) for d, v in n.items() for c, x in v if x}
+
+
 # ---------------------------------------------------------------- calls and pairs
 def echo_of(a, b):
     """Click times of two calls. Lag of b behind a if they are one call heard twice, else None."""
@@ -31,10 +38,12 @@ def echo_of(a, b):
     return best and best[1]
 
 
-def encounters(calls):
+def encounters(calls, out=()):
     """Lists of calls (place, times of the clicks, name), echoes left out, a new list after six hours."""
     P = defaultdict(list)
-    for r in rows(calls): P[r["deployment"]].append((float(r["clock"]) + np.concatenate([[0], np.cumsum([float(g) / 1e3 for g in r["gaps"].split()])]), r["file"], float(r["start"])))
+    for r in rows(calls):
+        if r["deployment"] in out: continue
+        P[r["deployment"]].append((float(r["clock"]) + np.concatenate([[0], np.cumsum([float(g) / 1e3 for g in r["gaps"].split()])]), r["file"], float(r["start"])))
     E = []
     for place, C in sorted(P.items()):
         C.sort(key=lambda c: c[0][0]); gone = set()
@@ -107,10 +116,10 @@ def whale(a):
     except Exception as x: return repr(x)[:200]
 
 
-def read(calls, alone, out, procs):
+def read(calls, alone, out, procs, looks=None):
     import whale as w
     from multiprocessing import Pool
-    E = [C for C in encounters(calls) if all(pairs(C)[:2])]; C = [c for x in E for c in x]; A = sorted(rows(alone), key=lambda r: hashlib.sha256(f"{r['deployment']} {r['file']} {r['stretch']} {r['start']}".encode()).hexdigest())[:WHALES]
+    no = struck(looks)[0]; E = [C for C in encounters(calls, no) if all(pairs(C)[:2])]; C = [c for x in E for c in x]; A = sorted([r for r in rows(alone) if r["deployment"] not in no], key=lambda r: hashlib.sha256(f"{r['deployment']} {r['file']} {r['stretch']} {r['start']}".encode()).hexdigest())[:WHALES]
     F = {(d, w.stamp(n)): (n, s) for d in {c[0] for c in C} | {r["deployment"] for r in A} for n, s, _ in w.recordings(d)}
     with Pool(int(procs)) as p: V = p.map(call, [(*F[c[0], c[2]], c[1] - c[1][0] + c[3]) for c in C], chunksize=4); K = p.map(whale, [(*F[r["deployment"], r["file"]], int(r["stretch"]), float(r["start"]), int(r["clicks"]), float(r["spacing"])) for r in A], chunksize=2)
     bad = [v for v in V + K if isinstance(v, str)]; good = [k for k, v in enumerate(V) if v is not None and not isinstance(v, str)]; K = [k for k in K if k is not None and not isinstance(k, str)]; print(len(C), "calls in", len(E), "encounters,", len(good), "with two voices,", len(K), "of", len(A), "whales alone,", len(bad), "failed", bad[:2])
@@ -119,8 +128,13 @@ def read(calls, alone, out, procs):
 
 # ---------------------------------------------------------------- the count
 def count(calls, voices, looks=None):
-    Z = np.load(voices); at = {n: i for i, n in enumerate(Z["name"])}; O, E = Z["odd"].astype(float), Z["even"].astype(float); half = np.maximum((O * E).sum(1), 0); bad = {(r["deployment"], r["call"]) for r in rows(looks) if r["eye"] == "not"} if looks else set(); T = []
-    for C in encounters(calls):
+    no, bad = struck(looks); tally(calls, voices, no, set())
+    if bad: print("Without the calls that the eye struck out:"); tally(calls, voices, no, bad)
+
+
+def tally(calls, voices, no, bad):
+    Z = np.load(voices); at = {n: i for i, n in enumerate(Z["name"])}; O, E = Z["odd"].astype(float), Z["even"].astype(float); half = np.maximum((O * E).sum(1), 0); T = []
+    for C in encounters(calls, no):
         C = [c for c in C if (c[0], f"{c[2]}@{c[3]:.4f}") not in bad]; k = [at.get(f"{c[0]} {c[2]}@{c[3]:.4f}") for c in C]; row = []
         for P in pairs(C):
             P = [(k[i], k[j], q) for i, j, q in P if k[i] is not None and k[j] is not None]; row.append((len(P), np.mean([(O[i] @ E[j] + E[i] @ O[j]) / 2 for i, j, _ in P]) if P else 0, np.mean([np.sqrt(half[i] * half[j]) for i, j, _ in P]) if P else 0, np.histogram([q for *_, q in P], EDGES)[0] / max(1, len(P))))

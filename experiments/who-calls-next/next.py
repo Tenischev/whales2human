@@ -117,7 +117,7 @@ def main(calls, voices, alone, looks=None):
     if not L: return
     one = np.array([(C.of == e) & C.near(LATER) for e in range(C.n)]); alone_there = np.array([C.like[k].sum() > .5 * C.top[k].sum() if k.any() else False for k in one]); print(f"\nWithout the {alone_there.sum()} encounters whose calls 1 to 5 minutes apart have more than half of the likeness of two halves (perhaps one whale): {short(step(C, A, 2000, ~alone_there[C.of]))}")
     X = Calls(calls, voices, words, out); print(f"\nWithout the calls that the eye struck out ({sum(v == 'not' for v in words.values())} of {len(words)} looked at): {(q := step(X, A))['pairs']} pairs, {short(q)}, {verdict(q).lower()}")
-    X = Calls(calls, voices); B = Alone(alone, set(X.where)); print(f"With all recorders and all calls: {(q := step(X, B))['pairs']} pairs, {short(q)}, {verdict(q).lower()}")
+    X = Calls(calls, voices); print(f"With all recorders and all calls: {(q := step(X, A))['pairs']} pairs, {short(q)}, {verdict(q).lower()}")
 
 
 if __name__ == "__main__": main(*sys.argv[1:])

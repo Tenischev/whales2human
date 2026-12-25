@@ -2,6 +2,7 @@
 """The row of pulses of a call, and how alike two calls are (rules A and B of plan.md).
 
     python3 voice.py make KEEP calls.csv voices.csv RATE      from the click shapes that the reader kept, RATE thinned samples a second (50000 in the Pacific, 49342 in the Gulf)
+                                                              KEEP: the folder with a folder for each deployment, or several with commas between them
 
 voices.csv has two strings for each call, one from its odd clicks and one from its even ones: the height of the row at 128 delays from 1.5 to 6.58 ms in steps of .04 ms, one letter each, A for 0 or less, then .05 for each step.
 """
@@ -55,7 +56,7 @@ def make(keep, calls, out, rate):
     with open(out, "w", newline="") as f:
         W = csv.writer(f, lineterminator="\n"); W.writerow(["deployment", "file", "start", "odd", "even"])
         for (d, n, k), C in sorted(by.items()):
-            z = np.load(pathlib.Path(keep) / d / f"{n}_{k:02d}.npz"); t = z["t"] + float(z["t0"]); w = z["w"]
+            z = np.load(next(p for p in (pathlib.Path(x) / d / f"{n}_{k:02d}.npz" for x in keep.split(",")) if p.exists())); t = z["t"] + float(z["t0"]); w = z["w"]
             for r in C:
                 T = float(r["start"]) + np.r_[0, np.cumsum([float(g) for g in r["gaps"].split()])] / 1e3; i = np.array([np.abs(t - x).argmin() for x in T])
                 if np.abs(t[i] - T).max() > .003 or len(set(i)) < len(i): lost += 1; continue

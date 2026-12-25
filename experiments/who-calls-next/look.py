@@ -2,8 +2,9 @@
 """The blind look of plan.md: 60 short and 60 long pairs by lot, at most three of a kind from an encounter, and more calls by lot until 12 of every recorder are among them (or all that it has in pairs).
 Each call alone on a card, in an order drawn by lot, without place, date, pause or partner. A recorder with more than a third of "not" has no vote.
 
-    python3 look.py draw calls.csv voices.csv KEEP FOLDER      cards and FOLDER/key.csv, which stays closed. KEEP: folders with clicks, commas between them
-    python3 look.py join FOLDER words.txt looks.csv            words.txt has lines like "17 call", "18 not". Prints how many were struck out, by kind of pair and by recorder
+    python3 look.py draw calls.csv voices.csv KEEP FOLDER [looks.csv]      cards and FOLDER/key.csv, which stays closed. KEEP: folders with clicks, commas between them.
+                                                                           looks.csv: words of an earlier look. Recorders that lost their vote there are not shown
+    python3 look.py join FOLDER words.txt looks.csv                        words.txt has lines like "17 call", "18 not". Prints how many were struck out, by kind of pair and by recorder
 """
 import csv, hashlib, pathlib, sys
 import numpy as np
@@ -25,9 +26,9 @@ def pairs(C):
     return o
 
 
-def draw(calls, voices, keep, folder):
+def draw(calls, voices, keep, folder, looks=None):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; import cards
-    C = n.Calls(calls, voices); P = pairs(C); R = {(r["deployment"], f"{r['file']}@{float(r['start']):.4f}"): r for r in n.tables(calls)}; folder = pathlib.Path(folder); folder.mkdir(parents=True, exist_ok=True)
+    C = n.Calls(calls, voices, None, n.no_vote(n.tables(looks)) if looks else ()); P = pairs(C); R = {(r["deployment"], f"{r['file']}@{float(r['start']):.4f}"): r for r in n.tables(calls)}; folder = pathlib.Path(folder); folder.mkdir(parents=True, exist_ok=True)
     D = {x for _, i, j in P for x in (i, j)}; k = C.next & ((C.near(n.SHORT)) | C.near(n.LONG)); more = []
     for d in sorted(set(C.where)):                                    # every recorder with pairs gets twelve calls
         for x in sorted({int(x) for x in np.r_[C.i[k], C.j[k]] if C.where[x] == d}, key=lambda x: lot("recorder", C.R[x]["name"])):

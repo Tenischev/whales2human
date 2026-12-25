@@ -4,6 +4,7 @@
     python3 alone.py KEEP RATE alone.csv deployment [deployment ...]      RATE as in voice.py
 
 A row for each run of clicks and each class of silence: pairs of groups of five clicks, sum of their likeness, sum of the likeness that two halves of these groups have.
+No run goes on across a rest of the recorder. For that the head of every recording is read from the archive.
 """
 import csv, pathlib, sys
 import numpy as np
@@ -45,11 +46,18 @@ def alone(z, rate):
 HEAD = ["deployment", "file", "stretch", "start", "clicks", "spacing", "level"] + [f"{n}_{x:g}_{y:g}" for x, y in CLASSES for n in ("pairs", "alike", "halves")]
 
 
-def one(a): p, rate = a; return p, alone(np.load(p), rate)
+def parts(z, J, rate):
+    """alone() for each part of a stretch between two rests of the recorder, J in seconds of the recording."""
+    k = np.searchsorted(J - float(z["t0"]), z["t"], "right"); return [r for i in range(len(J) + 1) for r in alone({n: z[n][k == i] for n in ("t", "s", "w")}, rate)]
+
+
+def one(a):
+    import rests; p, rate, name = a; return p, parts(np.load(p), rests.rests(rests.pieces(name)), rate)
 
 
 if __name__ == "__main__":
-    J = [(p, float(sys.argv[2])) for d in sys.argv[4:] for p in sorted((pathlib.Path(sys.argv[1]) / d).glob("*.npz"))]
+    import whale as w
+    names = {(d, w.stamp(n)): n for d in sys.argv[4:] for n, _, _ in w.recordings(d)}; J = [(p, float(sys.argv[2]), names[d, p.stem[:15]]) for d in sys.argv[4:] for p in sorted((pathlib.Path(sys.argv[1]) / d).glob("*.npz"))]
     with Pool(4) as pool, open(sys.argv[3], "w", newline="") as f:
         W = csv.writer(f, lineterminator="\n"); W.writerow(HEAD); n = 0
         for p, o in pool.imap(one, J, chunksize=8):
