@@ -92,7 +92,7 @@ We tried to break it in three ways:
 - **Calls of level whales may hide between their own hunting clicks.** A call counts here only if no click of its shape lies within .6 s. Around 95 calls from this depth the pause is mostly 1 to 4 s on both sides. If pauses under .6 s were as common as those a little longer, about one call in five would be missed. If level whales made all of these, 66% of the callers would still be on the move. And the nine that click within 4 s both before and after their call are all on the move ([pause.txt](../../experiments/gulf-fast-start/pause.txt)).
 - **A whale may be heard better when it comes up.** The hunting whales say no. Their echoes are equally loud on the way up and down, within 1.5 dB, and an echo as loud as the click itself is more common on the way down (48 of 160) than on the way up (15 of 143).
 
-But we chose the depth and the words after the counts. So new sound had to decide. **It does not come back in the Pacific:** 8 of 24 deep callers are on the move there, like the whales that hunt at the same depth ([NEW](../current/deep-callers.md)). By the plan, with one call from each encounter, that is undecided.
+But we chose the depth and the words after the counts. So new sound had to decide. **In the Pacific the lead is not confirmed:** 8 of 24 deep callers are on the move there, like the whales that hunt at the same depth ([T-2994](../current/deep-callers.md)). By the plan, with one call from each encounter, that is undecided.
 
 ## Do whales leave the surface around a call?
 

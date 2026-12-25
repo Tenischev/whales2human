@@ -1,6 +1,6 @@
-# NEW · Are deep callers on the move? In the Pacific the lead from the Gulf does not come back (planned test, three counts, all undecided)
+# T-2994 · Are deep callers on the move? In the Pacific the lead from the Gulf is not confirmed (planned test, three counts, all undecided)
 
-25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan and its dated notes](../../experiments/deep-callers/plan.md) · [Replay](../../experiments/README.md#are-deep-callers-on-the-move-in-the-pacific)
+25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#2994](https://github.com/DenisSergeevitch/whales2human/pull/2994) · [Plan and its dated notes](../../experiments/deep-callers/plan.md) · [Replay](../../experiments/README.md#are-deep-callers-on-the-move-in-the-pacific)
 
 **At Pearl and Hermes Reef, northwest of Hawaii, whales that call at depth go up or down about as often as whales that hunt there: 8 of 24 calls, 105 of 306 trains of hunting clicks.** In the Gulf of Mexico it had been 15 of 16 calls. We had seen that only after the count there, so it was a lead, and this is its test on new sound. Our plan counts one call from each encounter. By that rule it is 4 of 9, too few to say yes or no. Two more questions from the Gulf end the same way: undecided.
 
@@ -9,7 +9,7 @@
 | Question | In the Gulf | In the Pacific | What the plan asked for | Verdict | In plain words |
 | --- | --- | --- | --- | --- | --- |
 | **1. Are whales that call below 75 m on the move?** One call from each encounter | 9 of 10 | 4 of 9, .44 (.14 to .79). Hunting whales at the same depth: 2.4 of 9 (p = .21) | yes: 2 of 3 or more and p ≤ .025. No: the upper limit below 2 of 3 | **undecided** | Two of three deep calls that we could read came from a whale that swam level. That is what hunting whales do too |
-| **2. Does a fast call mark the way down?** | 5 of 45 fast ones go down, 2 of 15 slower ones, no difference detected | 9 of 49 fast ones, 7 of 45 slower ones, +3 points (−9 to +14) | two rules that have to agree | **undecided** | Where we can see the whale there is no difference. For most callers we cannot see it, and so the second rule stays open |
+| **2. Does a fast call mark the way down?** | 5 of 45 fast ones go down, 2 of 15 slower ones, no difference detected | 9 of 49 fast ones, 7 of 45 slower ones, +3 points (−9 to +14) | two rules that have to agree | **undecided** | Where we can see the whale no difference is detected. For most callers we cannot see it, and so the second rule stays open |
 | **3. Do whales leave the surface after a call?** | 26 where 12.6 were forecast | 7 where 3.2 were forecast, 2.2 times (.4 to 6.1), p = .078, .014 and .042 | all three p ≤ .025, and 40 encounters | **undecided** | The factor is the one of the Gulf. But 3 of the 7 left in one encounter. Without it, it is 4 where 3.1 were forecast |
 
 ![Three pictures. Top: calls and hunting whales by the way their echo moves, Gulf and Pacific. Middle: fast and slower calls in the Pacific. Bottom: whales that leave the surface, by the minutes from a call](../../experiments/deep-callers/figure.png)
@@ -86,7 +86,7 @@ With time turned round, where no echo can be, 5 calls seem to have a late echo, 
 
 So each exchange is one whale that calls several times, or two or three side by side. It is not 10 whales that swim level each for itself. This is why an encounter has one vote, whatever it holds. The other 6 level calls stand alone.
 
-**Whales do call at depth while they swim level.** Off Dominica none of 604 marked calls on 13 tags was of that kind, and it stayed open whether such calls are rare or were only not marked ([T-362](deep-rise.md)). Here are 16.
+**Whales do call at depth while they swim level.** Off Dominica none of 604 marked calls on 13 tags was of that kind, and it stayed open whether such calls are rare or were only not marked ([T-362](deep-rise.md)). Here are 16, if the line behind each call is the caller's own.
 
 ### Why might the Gulf be different?
 
@@ -112,7 +112,7 @@ We take the clearest call of each encounter, look for lines of echoes that begin
 - **7 whales leave where 3.2 were forecast,** in 5 of 34 encounters. p is .078 against moments drawn by lot from the same encounters, .014 against moments before the call only, .042 if whales leave one by one. By eye there are 18 lines after the calls and 7 after other moments (p = .049) ([output](../../experiments/deep-callers/depart.txt)).
 - **3 of the 7 leave in one encounter,** on 14 October 2019, 3.8, 6.4 and 10.8 minutes after the call. Without it 4 leave where 3.1 were forecast, 1.3 times. The others leave after 1.6, 9.0, 9.4 and 10.3 minutes.
 - **6 to 12 minutes after the call** the Gulf had 16 of its 26. Here it is 5 of 7, where 1.6 are expected by lot (p = .015 and .006). By the plan this has no vote, because the first part did not hold.
-- **The test was too small.** The plan asked for 40 encounters, 34 have whole sound. 8 whales would have been needed. If calls did here what they seem to do in the Gulf, that comes in only 1 of 3 tries.
+- **The test was too small.** The plan asked for 40 encounters, 34 have whole sound. For the third p alone 8 whales would have been needed. If calls did here what they seem to do in the Gulf, 8 or more come in only 1 of 3 tries.
 
 ## How it was checked
 
