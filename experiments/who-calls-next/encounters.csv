@@ -4,9 +4,9 @@ encounter,place,deployment,begin_utc,hours,calls,short_pairs,long_pairs,weight,l
 3,Kona,hawaii_k_17,2014-06-19 03:44,0.0,1,0,0,0.0,,,,,,,no pair of next calls
 4,Kona,hawaii_k_28,2018-08-06 10:44,0.1,3,0,1,0.0,,0.75,0.78,,,,only long pauses
 5,Kona,hawaii_k_29,2018-12-26 09:12,0.4,2,0,0,0.0,,,,,,,no pair of next calls
-6,Kona,hawaii_k_29,2019-01-21 09:01,0.6,8,1,1,0.5,162692841.54,1.21,0.93,,,,"counts, halves too unlike to read its own step"
+6,Kona,hawaii_k_29,2019-01-21 09:01,0.6,8,1,1,0.5,,1.21,0.93,,,,"counts, halves too unlike to read its own step"
 7,Kona,hawaii_k_29,2019-02-14 18:59,0.0,3,0,1,0.0,,-0.34,,,,,only long pauses
-8,Kona,hawaii_k_29,2019-02-21 23:00,1.2,12,1,3,0.75,8.09,0.05,,,,,"counts, halves too unlike to read its own step"
+8,Kona,hawaii_k_29,2019-02-21 23:00,1.2,12,1,3,0.75,,0.05,,,,,"counts, halves too unlike to read its own step"
 9,Kona,hawaii_k_29,2019-02-22 12:23,0.5,6,0,2,0.0,,0.38,,,,,only long pauses
 10,Kona,hawaii_k_29,2019-03-08 13:26,0.3,4,0,0,0.0,,,0.07,,,,no pair of next calls
 11,Kona,hawaii_k_29,2019-03-17 14:43,2.3,6,0,2,0.0,,0.70,,,,,only long pauses
@@ -27,7 +27,7 @@ encounter,place,deployment,begin_utc,hours,calls,short_pairs,long_pairs,weight,l
 26,Pearl and Hermes A,phr_a_04,2011-04-18 03:46,0.0,1,0,0,0.0,,,,,,,no pair of next calls
 27,Pearl and Hermes A,phr_a_04,2011-04-28 10:16,0.0,2,0,0,0.0,,,,,,,no pair of next calls
 28,Pearl and Hermes A,phr_a_04,2011-05-09 01:19,0.0,1,0,0,0.0,,,,,,,no pair of next calls
-29,Pearl and Hermes A,phr_a_04,2011-05-17 06:30,0.2,5,0,1,0.0,,3.55,0.29,,,,only long pauses
+29,Pearl and Hermes A,phr_a_04,2011-05-17 06:30,0.2,5,0,1,0.0,,,0.29,,,,only long pauses
 30,Pearl and Hermes A,phr_a_04,2011-06-18 09:25,9.0,460,85,128,5.0,0.44,0.43,0.25,0.29,0.30,0.00,counts
 31,Pearl and Hermes A,phr_a_04,2011-06-19 02:36,0.4,42,7,10,4.12,0.58,0.45,0.51,0.56,0.33,-0.22,counts
 32,Pearl and Hermes A,phr_a_04,2011-07-05 22:07,3.4,35,3,11,2.36,0.39,0.74,0.09,0.20,0.90,0.70,counts

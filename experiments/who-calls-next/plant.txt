@@ -4,7 +4,3 @@
    half of that step:                   true step +18, found +18 (scatter 7, limits 13 either way); as off dominica 53%, no step like the one off dominica 6%, undecided 42%
    no step:                             true step +0, found +0 (scatter 7, limits 13 either way); as off dominica 0%, no step like the one off dominica 73%, undecided 26%
    as in the Gulf:                      true step -13, found -13 (scatter 6, limits 13 either way); no step like the one off dominica 100%
-
-real	1m25.655s
-user	1m25.131s
-sys	0m0.122s

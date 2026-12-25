@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""The three pictures of the page.
+"""The four pictures of the page.
 
     python3 pictures.py calls.csv voices.csv alone.csv looks.csv [dswp-2014-2016-retagged-maor-2025.csv]      after beside.py
 
 next-calls.png   every next call after .6 to 10 s
 encounters.png   the step of every encounter, and with source S19A of SOURCES.md that of every tag off Dominica
 evening.png      the ten minutes with the most calls, a row for each voice
+steps.png        the table on top of the page, read from next.txt, recount.txt, gulf.txt, place.txt, beside.txt and known.txt
 """
-import csv, datetime, sys
+import csv, datetime, pathlib, re, sys
 import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -72,5 +73,18 @@ def evening(C):
     fig.text(.02, .935, f"Ten minutes at Pearl and Hermes Reef: {len(k)} calls, {len(names)} voices", fontsize=14, fontweight="bold", color=INK); fig.text(.02, .85, f"On top all calls as the microphone hears them, below the same calls by voice. Orange: a call that came .6 to 2.5 s after the last one, {s} in all, {same} of them\nin the same voice as the last one. A name holds for these ten minutes, not for days. A whale that turned may have two rows", fontsize=10, color=SOFT, linespacing=1.4); save(fig, "evening.png"); return len(k), len(names), s, same
 
 
+def steps():
+    """The share of the same whale after short and after long pauses in every collection, as the outputs give them."""
+    n = r"(-?\+?\d+)%?"; lim = rf"\({n} to {n}[^)]*\)"; text = lambda f: pathlib.Path(f).read_text(); one = lambda f, p, k=0: [float(v) for v in re.findall(p, text(f), re.S)[k]]
+    test = rf"after a short pause in {n} {lim}, after a long one in {n} {lim}\s+step {n} points {lim}"; known = rf": {n} {lim} after short pauses, {n} {lim} after long ones, step {n} {lim}"; q = one("recount.txt", rf"calls next: {n} after short pauses, {n} after long ones\s+step {n} points {lim}")
+    R = [("Dominica", "labels given by people", one("beside.txt", rf"four clicks or more: the same role next in {n} after short pauses {lim} and in {n} after long ones {lim}, step {n} points {lim}")), ("Recorders of the Pacific", "by voice: the test", one("next.txt", test)), ("the same", "by voice, second program", [q[0], np.nan, np.nan, q[1], np.nan, np.nan, *q[2:]]), ("Recorders, Pacific and Gulf", "by the place of the caller", one("place.txt", rf"after a short pause \d+ of \d+, {n} {lim}, after a long one \d+ of \d+, {n} {lim}, step {n} points {lim}", 1)), ("Gulf of Mexico", "by voice, sound we knew", one("gulf.txt", test)), ("Off Hawaii", "by direction: the check", one("known.txt", "by direction" + known)), ("the same", "by voice", one("known.txt", "as in the count" + known))]
+    fig, ax = plt.subplots(figsize=(10.4, 5.6)); fig.subplots_adjust(.29, .11, .82, .8); ax.set_xlim(0, 112); ax.set_ylim(len(R) - .4, -.75); ax.set_xticks(range(0, 101, 25)); ax.set_xticklabels([f"{v}%" for v in range(0, 101, 25)]); ax.set_yticks([]); ax.grid(axis="x", color=GRID, lw=.8); plain(ax)
+    for y, (where, how, (a, a0, a1, b, b0, b1, s, s0, s1)) in enumerate(R):
+        bold = "bold" if "test" in how else "normal"; ax.plot((a, b), (y, y), color=BASE, lw=5, solid_capstyle="butt", zorder=2); [ax.plot((max(0, u), min(112, v)), (y + d, y + d), color=c, lw=1.3, alpha=.75, zorder=3) for u, v, d, c in ((a0, a1, .2, ORANGE), (b0, b1, .3, BLUE)) if u == u]; ax.scatter((a, b), (y, y), s=95, color=(ORANGE, BLUE), zorder=4, edgecolor="white", lw=1.5)
+        ax.text(-3, y - .13, where, ha="right", va="center", fontsize=11, color=INK, fontweight=bold); ax.text(-3, y + .2, how, ha="right", va="center", fontsize=9.3, color=SOFT); ax.text(115, y - .13, f"{s:+.0f}", va="center", fontsize=12, color=INK, fontweight="bold"); ax.text(115, y + .2, f"{s0:+.0f} to {s1:+.0f}" if s0 else f"0 to {s1:+.0f}", va="center", fontsize=9.3, color=SOFT)
+    a, b = R[0][2][0], R[0][2][3]; ax.text(a, -.38, "short pause", ha="center", color=INK, fontsize=9.8); ax.text(b, -.38, "long pause", ha="center", color=INK, fontsize=9.8); ax.text(115, -.6, "step, points", color=SOFT, fontsize=9.3); ax.set_xlabel("how often the same whale calls next", fontsize=10.5)
+    fig.text(.02, .935, "The rule shows off Dominica and off Hawaii, not at the recorders", fontsize=14, fontweight="bold", color=INK); fig.text(.02, .865, "Dominica's rule: orange (after .6 to 2.5 s) far to the left of blue (after 2.5 to 10 s). Thin lines: 95% limits", fontsize=10.2, color=SOFT); save(fig, "steps.png")
+
+
 if __name__ == "__main__":
-    a = sys.argv[1:]; words = nx.tables(a[3]); C = nx.Calls(a[0], a[1], None, nx.no_vote(words)); A = nx.Alone(a[2], nx.voters(words)); r = nx.step(C, A); next_calls(C, A, r); encounters(r, a[4] if a[4:] else None); print(*evening(C))
+    a = sys.argv[1:]; words = nx.tables(a[3]); C = nx.Calls(a[0], a[1], None, nx.no_vote(words)); A = nx.Alone(a[2], nx.voters(words)); r = nx.step(C, A); next_calls(C, A, r); encounters(r, a[4] if a[4:] else None); print(*evening(C)); steps()

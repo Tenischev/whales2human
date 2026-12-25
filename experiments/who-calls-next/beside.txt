@@ -25,6 +25,11 @@ The same count on parts of the calls, chosen after the count: a pair belongs to 
    less than 28 dB: 15 encounters, 77 and 185 pairs, the same whale next in 74% (54% to 97%) and 45%, step -30 (-60 to -5)
    a clear voice, halves alike by .5 or more: 24 encounters, 161 and 317 pairs, the same whale next in 64% (49% to 79%) and 56%, step -7 (-22 to +7)
 
+How many calls there are around: other calls within a minute of the two, in the middle of both
+   0 to 3: 21 encounters, 102 and 196 pairs, the same whale next in 68% and 44%, step -24 (-53 to -2)
+   4 to 8: 17 encounters, 111 and 218 pairs, the same whale next in 62% and 53%, step -9 (-29 to +9)
+   9 or more: 8 encounters, 67 and 111 pairs, the same whale next in 63% and 50%, step -12 (-44 to +18)
+
 How much of its voice would a caller have to lose? One that clicks alone keeps 0.83 over the short pauses and 0.79 over the long ones. If a caller kept over a long pause only
    0.79: the same whale next in 51% after long pauses, step -14 points (-32 to +2), no step like the one off Dominica
    0.75: the same whale next in 55% after long pauses, step -10 points (-28 to +6), no step like the one off Dominica
