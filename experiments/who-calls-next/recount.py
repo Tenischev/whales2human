@@ -21,10 +21,10 @@ def rows(names): return [r for n in names.split(",") for r in csv.DictReader(ope
 
 
 def struck(looks):
-    """Recorders without a vote, and the single calls that the eye struck out."""
+    """Recorders without a vote, the single calls that the eye struck out, and the recorders that vote."""
     n = defaultdict(list)
     for r in rows(looks) if looks else []: n[r["deployment"]].append((r["call"], r["eye"] == "not"))
-    return {d for d, v in n.items() if 3 * sum(x for _, x in v) > len(v)}, {(d, c) for d, v in n.items() for c, x in v if x}
+    no = {d for d, v in n.items() if 3 * sum(x for _, x in v) > len(v)}; return no, {(d, c) for d, v in n.items() for c, x in v if x}, set(n) - no
 
 
 # ---------------------------------------------------------------- calls and pairs
@@ -119,7 +119,7 @@ def whale(a):
 def read(calls, alone, out, procs, looks=None):
     import whale as w
     from multiprocessing import Pool
-    no = struck(looks)[0]; E = [C for C in encounters(calls, no) if all(pairs(C)[:2])]; C = [c for x in E for c in x]; A = sorted([r for r in rows(alone) if r["deployment"] not in no], key=lambda r: hashlib.sha256(f"{r['deployment']} {r['file']} {r['stretch']} {r['start']}".encode()).hexdigest())[:WHALES]
+    no, _, vote = struck(looks); E = [C for C in encounters(calls, no) if all(pairs(C)[:2])]; C = [c for x in E for c in x]; A = sorted([r for r in rows(alone) if not looks or r["deployment"] in vote], key=lambda r: hashlib.sha256(f"{r['deployment']} {r['file']} {r['stretch']} {r['start']}".encode()).hexdigest())[:WHALES]
     F = {(d, w.stamp(n)): (n, s) for d in {c[0] for c in C} | {r["deployment"] for r in A} for n, s, _ in w.recordings(d)}
     with Pool(int(procs)) as p: V = p.map(call, [(*F[c[0], c[2]], c[1] - c[1][0] + c[3]) for c in C], chunksize=4); K = p.map(whale, [(*F[r["deployment"], r["file"]], int(r["stretch"]), float(r["start"]), int(r["clicks"]), float(r["spacing"])) for r in A], chunksize=2)
     bad = [v for v in V + K if isinstance(v, str)]; good = [k for k, v in enumerate(V) if v is not None and not isinstance(v, str)]; K = [k for k in K if k is not None and not isinstance(k, str)]; print(len(C), "calls in", len(E), "encounters,", len(good), "with two voices,", len(K), "of", len(A), "whales alone,", len(bad), "failed", bad[:2])
@@ -128,7 +128,7 @@ def read(calls, alone, out, procs, looks=None):
 
 # ---------------------------------------------------------------- the count
 def count(calls, voices, looks=None):
-    no, bad = struck(looks); tally(calls, voices, no, set())
+    no, bad, _ = struck(looks); tally(calls, voices, no, set())
     if bad: print("Without the calls that the eye struck out:"); tally(calls, voices, no, bad)
 
 

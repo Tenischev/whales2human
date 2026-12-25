@@ -108,8 +108,11 @@ def no_vote(L):
     return {d for d, v in n.items() if sum(v) > len(v) / 3}
 
 
+def voters(L): return {r["deployment"] for r in L} - no_vote(L)
+
+
 def main(calls, voices, alone, looks=None):
-    L = tables(looks) if looks else []; words = {r["call"]: r["eye"] for r in L}; out = no_vote(L); C = Calls(calls, voices, None, out); A = Alone(alone, set(C.where) if L else None); r = step(C, A)
+    L = tables(looks) if looks else []; words = {r["call"]: r["eye"] for r in L}; out = no_vote(L); C = Calls(calls, voices, None, out); A = Alone(alone, voters(L) if L else None); r = step(C, A)
     if L: print("No vote, because the eye took more than a third of their calls for something else:", ", ".join(sorted(out)) or "none", "\n")
     print(f"{len(C.R)} calls in {C.n} encounters, {C.echoes} echoes left out, {A.n} runs of a whale that clicks alone\n\n{say(r)}\n   {verdict(r)}")
     big = np.argsort(-r["w"] * 1e6 - np.bincount(C.of[C.next & C.near((.6, 10.))], minlength=C.n))[0]; short = lambda q: f"step {100 * q['step'][0]:+.0f} points ({100 * limits(q['step'][1:])[0]:+.0f} to {100 * limits(q['step'][1:])[1]:+.0f}), flat reading {100 * q['flat'][0]:+.0f} ({100 * limits(q['flat'][1:])[0]:+.0f} to {100 * limits(q['flat'][1:])[1]:+.0f})"

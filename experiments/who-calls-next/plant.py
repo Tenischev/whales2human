@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """What could this study detect? Planted answers: the real times of the calls, callers put in by lot after a rule, likenesses drawn from the calls of the Gulf. No voice of the test is opened.
 
-    python3 plant.py calls.csv [calls.csv ...]      tables with the times of the calls of the test
+    python3 plant.py calls.csv [looks.csv]      a table with the times of the calls of the test, and the words of the blind look: recorders that lost their vote are left out
 """
 import sys, types
 import numpy as np
@@ -11,9 +11,9 @@ RULES = (("as off Dominica", .31, .67), ("as there, half of the calls missed", .
 TRIES, DRAWS = 200, 600
 
 
-def times(paths):
+def times(calls, out=()):
     """Pairs of calls up to five minutes apart: encounter, silence, whether one follows the other."""
-    R = sorted((r["deployment"], float(r["clock"]), sum(map(float, r["gaps"].split())) / 1e3) for p in paths for r in nx.tables(p)); e, of, q, one = -1, [], [], []
+    R = sorted((r["deployment"], float(r["clock"]), sum(map(float, r["gaps"].split())) / 1e3) for r in nx.tables(calls) if r["deployment"] not in out); e, of, q, one = -1, [], [], []
     for i, (d, a, long) in enumerate(R):
         if not i or R[i - 1][0] != d or a - R[i - 1][1] >= nx.APART: e += 1
         for j in range(i + 1, len(R)):
@@ -22,8 +22,8 @@ def times(paths):
     return e + 1, len(R), np.array(of), np.array(q), np.array(one)
 
 
-def main(paths):
-    n, calls, of, q, one = times(paths); G = nx.Calls("gulf.csv", "gulf-voices-1.csv,gulf-voices-2.csv"); A = nx.Alone("gulf-alone.csv"); keeps = A.keeps(); g = np.random.default_rng(0); later = {e: np.flatnonzero(G.near(nx.LATER) & (G.of == e)) for e in range(G.n)}; mine = {e: np.flatnonzero(G.at == e) for e in range(G.n)}; good = [e for e in range(G.n) if len(mine[e]) >= 5 and len(later[e]) >= 10]
+def main(table, looks=None):
+    n, calls, of, q, one = times(table, nx.no_vote(nx.tables(looks)) if looks else ()); G = nx.Calls("gulf.csv", "gulf-voices-1.csv,gulf-voices-2.csv"); A = nx.Alone("gulf-alone.csv"); keeps = A.keeps(); g = np.random.default_rng(0); later = {e: np.flatnonzero(G.near(nx.LATER) & (G.of == e)) for e in range(G.n)}; mine = {e: np.flatnonzero(G.at == e) for e in range(G.n)}; good = [e for e in range(G.n) if len(mine[e]) >= 5 and len(later[e]) >= 10]
     a, b = (np.bincount(of[one & (q >= x[0]) & (q < x[1])], minlength=n) for x in (nx.SHORT, nx.LONG)); print(f"{calls} calls in {n} encounters: {a.sum()} next calls after {nx.SHORT[0]} to {nx.SHORT[1]} s in {(a > 0).sum()} encounters, {b.sum()} after {nx.LONG[0]} to {nx.LONG[1]} s in {(b > 0).sum()}, both in {((a > 0) & (b > 0)).sum()}")
     use = ((a > 0) & (b > 0))[of] & ((one & (q >= nx.SHORT[0]) & (q < nx.LONG[1])) | ((q >= nx.LATER[0]) & (q < nx.LATER[1]))); of, q, one = of[use], q[use], one[use]; kept = keeps[np.minimum(np.searchsorted([c[1] for c in nx.CLASSES], q, "right"), len(keeps) - 1)]
     for name, s, l in RULES:
@@ -36,4 +36,4 @@ def main(paths):
         X = 100 * np.array(X); print(f"   {name + ':':36} true step {100 * (l - s):+.0f}, found {X[:, 0].mean():+.0f} (scatter {X[:, 0].std():.0f}, limits {np.diff(X[:, 1:]).mean() / 2:.0f} either way); " + ", ".join(f"{w.lower()} {W.count(w) / TRIES:.0%}" for w in sorted(set(W))))
 
 
-if __name__ == "__main__": main(sys.argv[1:])
+if __name__ == "__main__": main(*sys.argv[1:3])

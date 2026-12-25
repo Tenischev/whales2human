@@ -132,4 +132,20 @@ The table by pause as above, all pairs alike. By place. Without the biggest enco
 - **A call without a voice.** Rule B did not say what happens when the main pulse changes within a call, so that one of its clicks was listed 3 ms or more away from where it stands. Such a call has no voice and is not counted, here 57 of 2,745, in the Gulf 125 of 4,202.
 - **Programs.** [gather.py](gather.py) puts all calls into one table and leaves out the one across a rest. [alone.py](alone.py) now follows no whale across a rest at recorders that were read before. Calls off American Samoa are not shown to the eye again: the words of T-2994 have taken the vote from that recorder. In the count with all recorders the whales of rule D are the same as in the one that has the vote. [recount.py](recount.py) reads only the recorders that vote.
 
-*Note of 18:52 UTC, 25 December 2026, after the blind look and before its key was opened.* 120 pairs and 41 more calls gave 265 cards. The words are in [words.txt](words.txt): 230 "call", 35 "not". The key says which card belongs to which recorder, pause and partner. Its SHA-256 is `7b3dee3d36afdc467f3cf304df4f336b5b1231565ee84db60976b611f7b9ad92`. The rule of the eye, the same as in T-2994: "call" is a group that stands by itself. "Not" is a piece of a train, where evenly spaced clicks go on before or after, clicks of several animals, noise, or a part of a group of ten or more clicks.
+*Note of 18:45 UTC, 25 December 2026, after the blind look and before its key was opened.* 120 pairs and 41 more calls gave 265 cards. The words are in [words.txt](look/words.txt): 230 "call", 35 "not". The key says which card belongs to which recorder, pause and partner. Its SHA-256 is `7b3dee3d36afdc467f3cf304df4f336b5b1231565ee84db60976b611f7b9ad92`. The rule of the eye, the same as in T-2994: "call" is a group that stands by itself. "Not" is a piece of a train, where evenly spaced clicks go on before or after, clicks of several animals, noise, or a part of a group of ten or more clicks.
+
+*Note of 18:47 UTC, 25 December 2026. The key is open. No two calls of the Pacific have been compared by voice.*
+
+- **The eye struck out 35 of 265 calls:** 15 of the 114 in short pairs, 10 of the 117 in long pairs, 10 of the 41 that were drawn beside them ([look.txt](look.txt), [the cards](look/)).
+- **Three recorders lose their vote:** `hawaii_k_36` (7 of 7 are none), `saipan_a_07` (5 of 10) and `hawaii_k_33` (1 of 2), and `amsam_a_01` before them. The whales of rule D come from the recorders that were looked at and keep their vote.
+- **What the test can detect, with the real times.** 2,631 calls, 289 next calls after short pauses and 538 after long ones, both kinds in 28 encounters ([plant.txt](plant.txt)). The limits are 13 points either way, as with the six recorders in the table above.
+
+| If the truth were | step | the count says |
+| --- | ---: | --- |
+| as off Dominica | +36 | "as off Dominica" in 99 of 100 |
+| as there, but our finder misses half of the calls | +28 | "as off Dominica" in 92 |
+| half of Dominica's step | +18 | "as off Dominica" in 53, "undecided" in 42, "no step" in 6 |
+| no step | 0 | "no step" in 73, "undecided" in 26 |
+| as in the Gulf | −13 | "no step" in 100 |
+
+Now the voices are compared, with [next.py](next.py) as it stands here.
