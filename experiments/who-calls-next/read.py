@@ -11,6 +11,7 @@ import csv, pathlib, sys, time
 import numpy as np
 from multiprocessing import Pool
 import alone
+import rests as q
 import whale as w
 
 STEP, BEFORE, AFTER, NEAR, RATE = 240., 2., 7., 4., 50000.          # s, s, s, s, thinned samples a second
@@ -25,14 +26,17 @@ def keep(path, z, t0, T):
     path.parent.mkdir(parents=True, exist_ok=True); np.savez_compressed(path, t0=t0, L=L, **{k: v[near] for k, v in z.items() if k != "L"})
 
 
+def part(z, k): return {n: z[n][k] for n in ("t", "s", "w")}
+
+
 def read(a):
     dep, name, size, tile, out = a; b0 = tile * STEP
     try:
         total = w.length(name); b1 = min(total, b0 + STEP)
         if b1 - b0 < 1: return name, tile, 0, 0, [], []
-        x, t0 = w.sound(name, size, max(0., b0 - BEFORE), min(total, b1 + AFTER)); z = w.clicks(x); R = [r for r in w.groups(z) if b0 <= r["T"][0] + t0 < b1]; C = [(r, w.kind(r)) for r in R]; C = [(r, k) for r, k in C if k]
+        P = q.pieces(name); J = q.rests(P); x, t0 = w.sound(name, size, max(0., b0 - BEFORE), min(total, b1 + AFTER)); z = w.clicks(x); R = [r for r in w.groups(z) if b0 <= r["T"][0] + t0 < b1 and not q.across(J, r["T"][0] + t0, r["T"][-1] + t0)]; C = [(r, w.kind(r)) for r in R]; C = [(r, k) for r, k in C if k]
         if C: keep(pathlib.Path(out) / "keep" / dep / f"{w.stamp(name)}_{tile:02d}.npz", z, t0, [r["T"] for r, _ in C])
-        return name, tile, round(b1 - b0, 1), sum(w.hint(r) for r in R), [dict(file=w.stamp(name), start=float(r["T"][0]) + t0, kind=k, clicks=len(r["T"]), gaps=" ".join(f"{g:.1f}" for g in r["g"]), level=round(float(r["s"]), 1), colour=round(float(r["colour"]), 1)) for r, k in C], alone.alone(z, RATE)
+        return name, tile, round(b1 - b0, 1), sum(w.hint(r) for r in R), [dict(file=w.stamp(name), start=float(r["T"][0]) + t0, clock=q.when(P, float(r["T"][0]) + t0), kind=k, clicks=len(r["T"]), gaps=" ".join(f"{g:.1f}" for g in r["g"]), level=round(float(r["s"]), 1), colour=round(float(r["colour"]), 1)) for r, k in C], [a for i in range(len(J) + 1) for a in alone.alone(part(z, np.searchsorted(J - t0, z["t"], "right") == i), RATE)]
     except Exception as e: return name, tile, -1, 0, repr(e)[:200], []
 
 
@@ -43,10 +47,13 @@ def main(out, procs, deps):
         for d in deps or [r["deployment"] for r in csv.DictReader(open(HERE / "recorders.csv"))]:
             if (out / f"{d}.read.csv").exists(): continue
             t = time.time(); F = w.recordings(d); c = np.array([w.clock(n) for n, _, _ in F]); at = {n: i for i, (n, _, _) in enumerate(F)}; seen, calls, own, lost, todo = {}, [], [], [], set()
-            for u in S[d]:
-                i = int(np.searchsorted(c, u, "right")) - 1
-                if i >= 0 and u - c[i] < 7200: todo.add((i, int((u - c[i]) // STEP)))
-            print(time.strftime("%H:%M:%S", time.gmtime()), d, len(F), "files,", len(S[d]), "seeds in", len(todo), "stretches", flush=True)
+            I = np.searchsorted(c, S[d], "right") - 1; N = sorted({int(i) for i in I if i >= 0}); Q = dict(zip(N, pool.imap(q.pieces, [F[i][0] for i in N], chunksize=2))); away = 0
+            for u, i in zip(S[d], I):
+                if i < 0: away += 1; continue
+                P = Q[int(i)]; k = max(0, int(np.searchsorted(P[:-1, 1], u, "right")) - 1); s = P[k, 0] + u - P[k, 1]
+                if s < P[k + 1, 0] + 1: todo.add((int(i), int(min(s, P[k + 1, 0] - .01) // STEP)))
+                else: away += 1
+            print(time.strftime("%H:%M:%S", time.gmtime()), d, len(F), "files,", len(S[d]), "seeds in", len(todo), "stretches,", away, "seeds without sound,", sum(len(q.rests(P)) > 0 for P in Q.values()), "of", len(Q), "files with rests", flush=True)
             while todo:
                 more = set()
                 for n, k, sec, h, C, A in pool.imap_unordered(read, [(d, F[i][0], F[i][1], k, str(out)) for i, k in sorted(todo)]):
@@ -60,7 +67,7 @@ def main(out, procs, deps):
                 todo = {x for x in more if x not in seen and 0 <= x[0] < len(F)}
             def table(name, head, rows):
                 with open(out / f"{d}.{name}.csv", "w", newline="") as f: W = csv.writer(f, lineterminator="\n"); W.writerow(head); W.writerows(rows)
-            table("calls", "deployment file start clock kind clicks gaps level colour".split(), [(d, r["file"], f"{r['start']:.4f}", f"{w.clock('_' + r['file'][2:]) + r['start']:.3f}", r["kind"], r["clicks"], r["gaps"], r["level"], r["colour"]) for r in sorted(calls, key=lambda r: (r["file"], r["start"]))])
+            table("calls", "deployment file start clock kind clicks gaps level colour".split(), [(d, r["file"], f"{r['start']:.4f}", f"{r['clock']:.3f}", r["kind"], r["clicks"], r["gaps"], r["level"], r["colour"]) for r in sorted(calls, key=lambda r: (r["file"], r["start"]))])
             table("alone", alone.HEAD, [(d, *a) for a in sorted(own)]); table("read", "deployment file stretch seconds hints".split(), [(d, F[i][0], k, *v) for (i, k), v in sorted(seen.items())])
             print(time.strftime("%H:%M:%S", time.gmtime()), d, len(seen), "stretches,", len(lost), "failed,", len(calls), "calls,", round(time.time() - t), "s", lost[:2], flush=True)
 

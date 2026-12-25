@@ -114,3 +114,13 @@ The table by pause as above, all pairs alike. By place. Without the biggest enco
 ## How to run it
 
 `work.py WORK` puts everything into one folder. There: `read.py OUT 16` (new sound), `voice.py make KEEP calls.csv voices.csv 50000`, `alone.py KEEP 50000 alone.csv deployment ...` for what was read before, `plant.py calls.csv`, `next.py calls.csv voices.csv alone.csv looks.csv`. Python 3 with numpy, scipy, numba and soundfile.
+
+## Dated notes
+
+*Note of 18:26 UTC, 25 December 2026. Two recorders are read, a third one is being read. No two calls of the Pacific have been compared by voice.* What we have seen since the plan: the number of calls (`kauai_a_01` 0, `phr_a_04` 726, the same as in its practice run), and pictures of clicks off American Samoa.
+
+- **Rests inside the files.** A file of this collection is 30 pieces of 75 s put together. Many of the older recorders rest between them, `kauai_a_01` for 15 of every 20 minutes, and only the head of the file knows when each piece began. [read.py](read.py) took a file for one piece without rests. So at such recorders it read the wrong minutes, and its times were wrong. We saw this at 17:57, after `kauai_a_01`. Now it asks the head ([rests.py](../deep-callers/rests.py), found for this test and used in T-2994 too): it reads the right minutes, gives the right times, takes no call that lies across a rest and follows no whale across one. `kauai_a_01` was read again from 18:12. `phr_a_04` has no rests and stays. A call whose time at 10 kHz falls into a rest is passed over.
+- **American Samoa has no vote.** In its second round in T-2994 the eye looked at 112 of the 2,202 calls of `amsam_a_01`, and none is a call. They are pieces of evenly spaced clicking, about seven a second, and noise of the recorder.
+- **So the blind look decides which recorders vote.** The plan wanted to print the count without recorders where more than a third of the looked-at calls are none. This is now the count that has the vote, for pieces of the clicking of one whale would say "the same whale goes on". Besides the 60 short and 60 long pairs we look at calls of every recorder by lot until twelve of each are seen, or all that it has in pairs ([look.py](look.py)). The count with all recorders is printed too, and so is the one without the single calls that were struck out.
+- **Rule D takes its whales from the recorders that vote.** At a recorder without calls, evenly spaced clicks may be humpback song or a knocking mooring, and those keep their sound better than a whale does.
+- [recount.py](recount.py) is the second program. We tried it on 343 calls of the Gulf that everybody knows. The 300 whales of rule D are the ones with the smallest SHA-256 of recorder, file, stretch and start.
