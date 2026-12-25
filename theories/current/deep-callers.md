@@ -2,7 +2,7 @@
 
 25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#2994](https://github.com/DenisSergeevitch/whales2human/pull/2994) · [Plan and its dated notes](../../experiments/deep-callers/plan.md) · [Replay](../../experiments/README.md#are-deep-callers-on-the-move-in-the-pacific)
 
-**At Pearl and Hermes Reef, northwest of Hawaii, whales that call at depth go up or down about as often as whales that hunt there: 8 of 24 calls, 105 of 306 trains of hunting clicks.** In the Gulf of Mexico it had been 15 of 16 calls. We had seen that only after the count there, so it was a lead, and this is its test on new sound. Our plan counts one call from each encounter. By that rule it is 4 of 9, too few to say yes or no. Two more questions from the Gulf end the same way: undecided.
+**At Pearl and Hermes Reef, northwest of Hawaii, whales that call at depth go up or down about as often as whales that hunt there: 8 of 24 calls, 105 of 306 trains of hunting clicks.** In the Gulf of Mexico it had been 15 of 16 calls. We had seen that only after the count there, so it was a lead, and this is its test on new sound. Our plan counts one call from each encounter. By that rule it is 4 of 9, too few to say yes or no. Two more questions from the Gulf end the same way: undecided. A second round off American Samoa adds nothing: what our program took for calls there [are none](#a-second-round-off-american-samoa-no-call-to-count).
 
 **How to read the table.** Each row is a question that the Gulf left open, asked again on recordings that nobody here had opened. The rules were public before. "Undecided" means that the numbers reach neither the line for yes nor the line for no.
 
@@ -114,11 +114,30 @@ We take the clearest call of each encounter, look for lines of echoes that begin
 - **6 to 12 minutes after the call** the Gulf had 16 of its 26. Here it is 5 of 7, where 1.6 are expected by lot (p = .015 and .006). By the plan this has no vote, because the first part did not hold.
 - **The test was too small.** The plan asked for 40 encounters, 34 have whole sound. For the third p alone 8 whales would have been needed. If calls did here what they seem to do in the Gulf, 8 or more come in only 1 of 3 tries.
 
+## A second round off American Samoa: no call to count
+
+**The finder of calls does not work there.** `amsam_a_01` gave 2,202 "calls" in 259 encounters, more than the seven other recorders together. So the first two questions got a second round there, with [a plan](../../experiments/deep-callers/plan-samoa.md) that was public before anyone looked at an echo, a way or a picture. Then came the blind look: every call that could have counted, and 22 without an echo beside them. **The eye took none of the 112 for a call.** In the first round it had struck out 40 of 207.
+
+| What the picture shows | Pictures | In plain words |
+| --- | ---: | --- |
+| a piece of a train | 86 | Evenly spaced clicks, about seven a second, go on before and after the marked ones. The program had left some out, because they are weaker or of another shape |
+| clicks of several animals | 15 | No order that the eye could find |
+| noise of the recorder | 11 | For a while the recorder wrote numbers at full scale |
+
+![Eight pictures of clicks. On the left four calls of round one with silence or other clicks around them, on the right four of American Samoa: two evenly spaced trains, clicks of several animals, noise at full scale](../../experiments/deep-callers/samoa/examples.png)
+
+*Drawn by lot: four that were taken for a call in round one, and of round two, two trains and one each of the other kinds. All 112 are in [samoa/](../../experiments/deep-callers/samoa/) as the agent saw them (`first-*.png` and `second-01.png`), with [the word](../../experiments/deep-callers/samoa/whole-looks.csv) and [the reason](../../experiments/deep-callers/samoa/reasons.csv) for each.*
+
+So there is no vote, and [the count](../../experiments/deep-callers/samoa/samoa.txt) says "undecided, too few votes" and "open". It adds nothing for or against the first round. We do not know which animal makes these trains. A sperm whale that hunts clicks once or twice a second. **For whoever uses our finder:** a call must stand alone among *all* clicks around it, not only among those of its shape and loudness. Without a look at pictures its counts mean nothing at a new place.
+
 ## How it was checked
 
 - **Plan first.** Public at 06:05 UTC on 25 December 2026, before any recording of the test was opened. The third question came at 07:23, still before that, and was changed at 13:06 after two notes of @solucas1. The words of the blind look went online at 14:41 and 14:54, the counts came after them. All changes are dated notes in the [plan](../../experiments/deep-callers/plan.md).
 - **Second programs,** written from the plan and not from the first ones. They read the sound again. The first count has 4 of 9 votes again (p = .21, [output](../../experiments/deep-callers/recount_move.txt)). The second has 6 of 48 fast and 4 of 38 slower ones going down, undecided ([output](../../experiments/deep-callers/recount_second.txt)). The third has 7 against 3.2 (p = .078, .013 and .042, [output](../../experiments/deep-callers/recount_depart.txt)). Of the 1,770 calls 1,591 are of the same kind for both, 177 are no call for the second.
 - **The same programs on the calls of the Gulf** give what stands on that page.
+- **Counted by somebody else.** @siriusfreak ran our programs again on the tables here and made two counts of their own, without the sound ([review](https://github.com/DenisSergeevitch/whales2human/pull/2994#pullrequestreview-6508928197)). All numbers came out again, and the three verdicts stand. One output was four lines behind its program, [move.txt](../../experiments/deep-callers/move.txt) has them now. Whose echo it is, a count of tables cannot say.
+- **Three recordings weigh most:** `PHR_B_13_200603_054500`, `PHR_B_13_200623_024615` and `PHR_B_16_240315_144230` hold 12 of the 24 deep callers and three of the nine votes. Whoever wants to hold an echo against the sound should begin there. Their SHA-256, like that of all 382 recordings around the calls, is in [recordings.csv](../../experiments/deep-callers/recordings.csv), and `recordings.py NAME` reads a recording and compares it.
+- **Read again from the sound by somebody else.** @GusevV1987 took these three recordings, wrote a program of their own from the rules of our plan, and drew a plain picture without any finder of clicks ([comment](https://github.com/DenisSergeevitch/whales2human/pull/2994#issuecomment-8072775846)). All 12 deep callers get the same word as here, with delays within .3 ms after a constant .96 ms (our table names the middle of a window of 1.92 ms, the plan its start). **It does not settle whose echo it is.** With the call itself cut out, our line is the best one for 4 of the 12, for the other 8 another line is as good or better. Nobody has read the other 12 again. Below 100 ms the two programs give the same way for 6 of 9 calls, and none of the other three goes down for either.
 - **The look is not sure of itself.** After the counts we looked at five more pictures of deep callers, so that all 59 have a word. One of them had a word already, "call". This time the agent wrote "not", without knowing. It has no vote.
 
 ## What speaks against it
@@ -126,18 +145,19 @@ We take the clearest call of each encounter, look for lines of echoes that begin
 - **Whose line is it?** The call's own echo gives the depth. The way comes from all clicks at that delay within 45 seconds, and some may belong to another whale at the same depth. Then callers would look like the others, and a difference would be hidden.
 - **One reef.** All deep callers come from three deployments at Pearl and Hermes Reef. The same whales may be in more than one of them. At Kona we have 64 calls and none with a late echo.
 - **Nine votes.** The plan had reckoned with 12, and with 9 the word "no" needs 2 or fewer on the move.
-- **A wrong line in the plan.** It says that these recorders make no pauses. One does: `hawaii_k_33` rests after most of its files, mostly for 5 to 12 minutes. This is why nine of its encounters are missing in the third count. A tenth, at Pearl and Hermes, has a gap of ten seconds one minute after the call.
+- **One recorder rests, and we saw it late.** The plan says that these recorders make no pauses. `hawaii_k_33` does. A file is 30 pieces of 75 seconds put together, and between them this recorder rested 4 to 29 times in every file with a call, mostly for 14 seconds to two minutes. The sound shows no trace of it, only the head of the file knows when each piece began. At first we took a file for one piece. So the times of 40 of the 41 calls there were off, by up to 15 minutes, and one of the 41 is no call but two bits of sound with a rest between them (`20201016_043044@899.4768`, it has no vote). [rests.py](../../experiments/deep-callers/rests.py) read the head of every recording with a call, [the other four with calls do not rest](../../experiments/deep-callers/rests.txt), and the [table of calls](../../experiments/deep-callers/whole.csv) has the right times now. With them every count comes out the same, for this recorder has no late echo, and none of its encounters was in the third count.
+- **A gap** of ten seconds one minute after the call takes one encounter at Pearl and Hermes out of the third count as well.
 
 ## What was left out, and why
 
-- **American Samoa** (`amsam_a_01`) was being read when its computing time was over, 10,500 of 11,523 files. By rule 4 of the plan an unfinished recorder is dropped. Nobody has looked at its calls.
+- **American Samoa, and here we departed from the plan.** Rule 4 lets us read until 18:00 UTC. We stopped `amsam_a_01` at 13:47, when its computing time was over, with 10,500 of 11,523 files done, and opened the counts at 14:41 without it. This page then said "by rule 4". That was wrong, as the maintainer saw ([review](https://github.com/DenisSergeevitch/whales2human/pull/2994#pullrequestreview-6509127356)). At 16:50 we read on, and at 17:38 the first pass was through: 2,202 calls in 259 encounters, as we thought then. The second pass, every minute around them, could not end before 18:00. So now the rule does drop it, and the counts above stay those of seven recorders. American Samoa got a second round of its own, [see above](#a-second-round-off-american-samoa-no-call-to-count).
 - **Two recorders at Kona have no call,** `hawaii_k_31` and `hawaii_k_32`. 744 of the 5,573 files of the first hold no sound at all, 17 November 2019 to 25 January 2020.
 - **13 encounters have no call for the third count,** because none of theirs is readable and a call for the eye.
 
 ## Next
 
-- **More nights at the same reef.** The archive has five older deployments of this recorder at full quality, `phr_b_08` to `phr_b_12`. We know some of their calls from copies at 10 kHz ([T-2639](pacific-fast-start.md)), but nobody has asked them this. The rules and programs can stay as they are. With ten more votes a share like that of hunting whales would give a clear no in 84 of 100 tries.
-- **One question about the surface, not three:** do whales leave 6 to 12 minutes after a call? Two seas point the same way, and neither is enough.
+- **More nights at the same reef.** The archive has five older deployments of this recorder at full quality, `phr_b_08` to `phr_b_12`. We know some of their calls from copies at 10 kHz ([T-2639](pacific-fast-start.md)), but nobody has asked them this. They rest for 76 to 85% of the time, so the first question can be asked there, but not the third. The rules and programs can stay as they are. With ten more votes a share like that of hunting whales would give a clear no in 84 of 100 tries.
+- **One question about the surface, not three:** do whales leave 6 to 12 minutes after a call? Two seas point the same way, and neither is enough. @siriusfreak would do this next too, on new nights at the same reef, and with somebody else who listens whose echo it is.
 - **One whale or two?** Four calls in 72 seconds from one depth can come from one whale or from several. The pulses inside the clicks may tell.
 
 ## Closest results, and thanks
@@ -146,4 +166,4 @@ We take the clearest call of each encounter, look for lines of echoes that begin
 - **Where tagged whales call:** [T-1947](way-down.md) by @boris-timofeenko off Dominica, [T-362](deep-rise.md) by @Takexito on calls and level whales.
 - **@solucas1** recounted the test in the Gulf, found the 6 to 12 minutes and showed what "beyond the first" can and cannot say. The plan here changed because of it.
 - **One call heard twice** is common at such recorders ([T-2975](../../discoveries/distil-echoes.md)). Echoes that pass for calls come from whales near the surface, so they do not touch the 59.
-- **Sound:** NOAA Fisheries, Pacific Islands Fisheries Science Center, Pacific Islands Passive Acoustic Network 200 kHz data, [doi:10.25921/69ge-bc95](https://doi.org/10.25921/69ge-bc95) ([SPIPAN200](../../SOURCES.md#spipan200-pacific-islands-seabed-recordings-at-full-quality)). One checksum for the list of files of each recorder is in [files.csv](../../experiments/deep-callers/files.csv), name, size and MD5 of the 382 files around the calls in [recordings.csv](../../experiments/deep-callers/recordings.csv). No audio is copied.
+- **Sound:** NOAA Fisheries, Pacific Islands Fisheries Science Center, Pacific Islands Passive Acoustic Network 200 kHz data, [doi:10.25921/69ge-bc95](https://doi.org/10.25921/69ge-bc95) ([SPIPAN200](../../SOURCES.md#spipan200-pacific-islands-seabed-recordings-at-full-quality)). One checksum for the list of files of each recorder is in [files.csv](../../experiments/deep-callers/files.csv), name, size, MD5 and SHA-256 of the 382 files around the calls in [recordings.csv](../../experiments/deep-callers/recordings.csv). No audio is copied.

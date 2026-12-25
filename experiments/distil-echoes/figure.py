@@ -53,9 +53,9 @@ def calls(a, path):
 
 
 def lengths(a, rows):
-    day, A, _ = judge.twice(rows); B = [("echo left in", A["raw"], GREY), ("echo of another whale taken out", A["sham"], GREY), ("taken out, wrong ground", (A["sand"] + A["rock"]) / 2, "#f6b48f"), ("taken out, right ground", A["right"], ORANGE)]
+    day, A, _ = judge.twice(rows); B = [("echo left in", A["raw"], GREY), ("echo of another whale taken out", A["sham"], GREY), ("taken out, plain mud everywhere", A["mud"], "#f6b48f"), ("taken out, sand or rock", (A["sand"] + A["rock"]) / 2, "#f6b48f"), ("taken out, right ground", A["right"], ORANGE)]
     for i, (n, v, c) in enumerate(B): m, lo, hi, _ = judge.draws(day, v); a.plot([100 * lo, 100 * hi], [-i, -i], color=c, lw=5, solid_capstyle="round", zorder=2); a.plot(100 * m, -i, "o", color=INK, ms=6, zorder=3); a.text(100 * m, -i + .2, f"{100 * m:.0f}", ha="center", va="bottom", fontsize=10, color=INK); a.text(-.02, -i, n, transform=a.get_yaxis_transform(), ha="right", va="center", fontsize=9.5, color=INK)
-    a.set_ylim(-3.5, .7); a.set_yticks([]); a.set_xlabel(f"of 100 whales, two readings agree ({len(day)} whales)", fontsize=9.5, color=SOFT); a.tick_params(colors=SOFT, labelsize=9); a.set_axisbelow(True); a.grid(axis="x", color="#ececea", lw=.8)
+    a.set_ylim(-4.5, .7); a.set_yticks([]); a.set_xlabel(f"of 100 whales, two readings agree ({len(day)} whales)", fontsize=9.5, color=SOFT); a.tick_params(colors=SOFT, labelsize=9); a.set_axisbelow(True); a.grid(axis="x", color="#ececea", lw=.8)
     for s in a.spines.values(): s.set_visible(False)
 
 

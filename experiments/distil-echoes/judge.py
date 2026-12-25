@@ -38,7 +38,7 @@ def dense(v): v = np.sort(v); n = np.searchsorted(v, v + 2 * RIGHT, "right") - n
 
 
 def minutes(R, a, b):
-    """Share of the minutes read right by the way a and by the way b."""
+    """Share of the minutes whose reading agrees with that of the whale's other minutes, by the way a and by the way b."""
     W = {}; [W.setdefault((r["deployment"], r["file"], r["whale"]), []).append(r) for r in R]; day, out = [], []
     for k, M in W.items():
         T = np.array([float(m["minute"]) for m in M]); Q = np.array([[float(m[w].split()[0]) for m in M] for w in (a, b)])
@@ -102,8 +102,8 @@ if __name__ == "__main__":
     for long in (0., 10.):
         day, A, C = twice(V, long); print(f"\nLENGTH, whales{' followed for 10 minutes or more' if long else ''}: {len(day)}, {len(set(day))} days. The two readings agree for so many of 100 (by chance)")
         for k in WAYS + ("sham",): print(f"   {NAME[k]:32s} {100 * A[k].mean():5.1f} ({100 * C[k]:4.1f})   less echo left in: {pct(draws(day, A[k] - A['raw']))}")
-        wrong = (A["sand"] + A["rock"]) / 2; print(f"   RULE 1  right ground less echo left in:              {pct(draws(day, A['right'] - A['raw']))}\n           right ground less the echo of another whale: {pct(draws(day, A['right'] - A['sham']))}\n   RULE 2  right ground less wrong ground (sand, rock): {pct(draws(day, A['right'] - wrong))}")
-    print("\nMINUTES read right, of 100")
+        wrong = (A["sand"] + A["rock"]) / 2; print(f"   RULE 1  right ground less echo left in:              {pct(draws(day, A['right'] - A['raw']))}\n           right ground less the echo of another whale: {pct(draws(day, A['right'] - A['sham']))}\n   RULE 2  right ground less wrong ground (sand, rock): {pct(draws(day, A['right'] - wrong))}\n           right ground less plain mud everywhere:      {pct(draws(day, A['right'] - A['mud']))}\n           right ground less no ground:                 {pct(draws(day, A['right'] - A['cut']))}")
+    print("\nMINUTES that agree with the other minutes of the whale, of 100")
     for a, b in (("raw", "right"), ("raw", "cut"), ("sand", "right"), ("rock", "right"), ("raw", "early2"), ("raw", "early1"), ("raw", "late1"), ("raw", "late2")): x = minutes(M, a, b); print(f"   {NAME[a]} {100 * x[0]:.1f}, {NAME[b]} {100 * x[1]:.1f}: {pct(x[3:])}; {x[2]} minutes, {x[6]} days")
     print("\nDISTANCE by the echo against the tones that the water swallows")
     for t, h, o in (("RULE 3  25 to 40 kHz less 10 to 16 kHz", 4, 2), ("16 to 25 less 10 to 16 kHz", 3, 2), ("10 to 16 less 6 to 10 kHz", 2, 1)): c = corr(tones(M, h, o)); print(f"   {t}: rank {c[0]:+.2f} ({c[1]:+.2f} to {c[2]:+.2f}), {c[3]:+.2f} dB a km; {c[4]} whales, {c[5]} days")
