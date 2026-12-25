@@ -133,3 +133,11 @@ All 260 hours are read, the last one at 13:53:12 UTC. The first count followed a
 ## Note of 15:17 UTC: checksums
 
 [recordings.csv](recordings.csv) has name, size and MD5 of the 260 hours of the Gulf and of the 122 Pacific recordings with a call, as the public bucket gives them. The maintainer had asked for this on the page of the sea floor. Nothing else has changed.
+
+## Note of 19:54 UTC: read again by somebody else, and a fault of our call finder
+
+@GusevV1987 [read](https://github.com/DenisSergeevitch/whales2human/pull/2975#issuecomment-8074478069) all 24 recordings with the 34 pairs again from the sound, with a program of their own. The same 19 of 34, each lag within .2 ms, and no copy in 65 pairs that start 1 to 3 s apart.
+
+- **One pair should not be in the list.** The second call at 660.58 s of `PHR_B_13_200623_151615` is about 10 dB over the noise, and rule C asks for 24. We measured it again and got 9.5. The reason is in our finder (`_energy` in whale.py, taken over from the test in the Gulf): it adds up the energy in a running sum of 32 bits, and after a very loud moment an error of rounding stays in it until the piece of four minutes ends. The noise is then read too low or too high.
+- [faint.py](faint.py) was written after this. It counts the pairs without the calls whose level no recording can hold and that are too faint when measured again (4 of 6 such calls, [faint.csv](faint.csv)), without the call that is listed twice, and with all 449 stretches of four minutes read again with a sum of 64 bits ([mended-calls.csv](mended-calls.csv), made with [mend.py](https://github.com/Tenischev/whales2human/blob/who-calls-next/experiments/who-calls-next/mend.py) of our next test). [Output](faint.txt): 18 of 33, 17 of 32, and with the mended finder, where 10 of the 1,260 calls fall out and 12 come in, 20 of 35.
+- **The rule of job 1 stays met in every one of these counts,** and the count of the page stays the one that has the vote. No rule was changed.
