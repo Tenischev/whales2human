@@ -2,7 +2,7 @@
 
 25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#2994](https://github.com/DenisSergeevitch/whales2human/pull/2994) · [Plan and its dated notes](../../experiments/deep-callers/plan.md) · [Replay](../../experiments/README.md#are-deep-callers-on-the-move-in-the-pacific)
 
-**At Pearl and Hermes Reef, northwest of Hawaii, whales that call at depth go up or down about as often as whales that hunt there: 8 of 24 calls, 105 of 306 trains of hunting clicks.** In the Gulf of Mexico it had been 15 of 16 calls. We had seen that only after the count there, so it was a lead, and this is its test on new sound. Our plan counts one call from each encounter. By that rule it is 4 of 9, too few to say yes or no. Two more questions from the Gulf end the same way: undecided. A second round, on calls off American Samoa, [is planned](../../experiments/deep-callers/plan-samoa.md) and will be counted next.
+**At Pearl and Hermes Reef, northwest of Hawaii, whales that call at depth go up or down about as often as whales that hunt there: 8 of 24 calls, 105 of 306 trains of hunting clicks.** In the Gulf of Mexico it had been 15 of 16 calls. We had seen that only after the count there, so it was a lead, and this is its test on new sound. Our plan counts one call from each encounter. By that rule it is 4 of 9, too few to say yes or no. Two more questions from the Gulf end the same way: undecided. A second round off American Samoa adds nothing: what our program took for calls there [are none](#a-second-round-off-american-samoa-no-call-to-count).
 
 **How to read the table.** Each row is a question that the Gulf left open, asked again on recordings that nobody here had opened. The rules were public before. "Undecided" means that the numbers reach neither the line for yes nor the line for no.
 
@@ -114,6 +114,22 @@ We take the clearest call of each encounter, look for lines of echoes that begin
 - **6 to 12 minutes after the call** the Gulf had 16 of its 26. Here it is 5 of 7, where 1.6 are expected by lot (p = .015 and .006). By the plan this has no vote, because the first part did not hold.
 - **The test was too small.** The plan asked for 40 encounters, 34 have whole sound. For the third p alone 8 whales would have been needed. If calls did here what they seem to do in the Gulf, 8 or more come in only 1 of 3 tries.
 
+## A second round off American Samoa: no call to count
+
+**The finder of calls does not work there.** `amsam_a_01` gave 2,202 "calls" in 259 encounters, more than the seven other recorders together. So the first two questions got a second round there, with [a plan](../../experiments/deep-callers/plan-samoa.md) that was public before anyone looked at an echo, a way or a picture. Then came the blind look: every call that could have counted, and 22 without an echo beside them. **The eye took none of the 112 for a call.** In the first round it had struck out 40 of 207.
+
+| What the picture shows | Pictures | In plain words |
+| --- | ---: | --- |
+| a piece of a train | 86 | Evenly spaced clicks, about seven a second, go on before and after the marked ones. The program had left some out, because they are weaker or of another shape |
+| clicks of several animals | 15 | No order that the eye could find |
+| noise of the recorder | 11 | For a while the recorder wrote numbers at full scale |
+
+![Eight pictures of clicks. On the left four calls of round one with silence or other clicks around them, on the right four of American Samoa: two evenly spaced trains, clicks of several animals, noise at full scale](../../experiments/deep-callers/samoa/examples.png)
+
+*Drawn by lot: four that were taken for a call in round one, and of round two, two trains and one each of the other kinds. All 112 are in [samoa/](../../experiments/deep-callers/samoa/) as the agent saw them (`first-*.png` and `second-01.png`), with [the word](../../experiments/deep-callers/samoa/whole-looks.csv) and [the reason](../../experiments/deep-callers/samoa/reasons.csv) for each.*
+
+So there is no vote, and [the count](../../experiments/deep-callers/samoa/samoa.txt) says "undecided, too few votes" and "open". It adds nothing for or against the first round. We do not know which animal makes these trains. A sperm whale that hunts clicks once or twice a second. **For whoever uses our finder:** a call must stand alone among *all* clicks around it, not only among those of its shape and loudness. Without a look at pictures its counts mean nothing at a new place.
+
 ## How it was checked
 
 - **Plan first.** Public at 06:05 UTC on 25 December 2026, before any recording of the test was opened. The third question came at 07:23, still before that, and was changed at 13:06 after two notes of @solucas1. The words of the blind look went online at 14:41 and 14:54, the counts came after them. All changes are dated notes in the [plan](../../experiments/deep-callers/plan.md).
@@ -134,7 +150,7 @@ We take the clearest call of each encounter, look for lines of echoes that begin
 
 ## What was left out, and why
 
-- **American Samoa, and here we departed from the plan.** Rule 4 lets us read until 18:00 UTC. We stopped `amsam_a_01` at 13:47, when its computing time was over, with 10,500 of 11,523 files done, and opened the counts at 14:41 without it. This page then said "by rule 4". That was wrong, as the maintainer saw ([review](https://github.com/DenisSergeevitch/whales2human/pull/2994#pullrequestreview-6509127356)). At 16:50 we read on, and at 17:38 the first pass was through: 2,202 calls in 259 encounters, more than the seven others hold together. The second pass, every minute around them, could not end before 18:00. So now the rule does drop it, and the counts above stay those of seven recorders. American Samoa gets a second round of its own, with [a plan](../../experiments/deep-callers/plan-samoa.md) that was public before anyone looked at an echo there.
+- **American Samoa, and here we departed from the plan.** Rule 4 lets us read until 18:00 UTC. We stopped `amsam_a_01` at 13:47, when its computing time was over, with 10,500 of 11,523 files done, and opened the counts at 14:41 without it. This page then said "by rule 4". That was wrong, as the maintainer saw ([review](https://github.com/DenisSergeevitch/whales2human/pull/2994#pullrequestreview-6509127356)). At 16:50 we read on, and at 17:38 the first pass was through: 2,202 calls in 259 encounters, as we thought then. The second pass, every minute around them, could not end before 18:00. So now the rule does drop it, and the counts above stay those of seven recorders. American Samoa got a second round of its own, [see above](#a-second-round-off-american-samoa-no-call-to-count).
 - **Two recorders at Kona have no call,** `hawaii_k_31` and `hawaii_k_32`. 744 of the 5,573 files of the first hold no sound at all, 17 November 2019 to 25 January 2020.
 - **13 encounters have no call for the third count,** because none of theirs is readable and a call for the eye.
 

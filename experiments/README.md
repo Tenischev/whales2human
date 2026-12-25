@@ -26529,6 +26529,8 @@ python3 figure.py $H/../gulf-fast-start figure.png
 
 Expect [move.txt](deep-callers/move.txt): 4 of 9 votes on the move, p = .21, undecided, then 9 of 49 fast and 7 of 45 slower callers that go down, undecided. And [depart.txt](deep-callers/depart.txt): 7 whales leave where 3.2 were forecast, undecided.
 
+**The second round,** American Samoa, with its own tables: `cd $H; python3 work.py /tmp/samoa samoa; cd /tmp/samoa; python3 samoa.py`. Expect [samoa.txt](deep-callers/samoa/samoa.txt): 112 pictures, all struck out by the eye, no vote. [The pictures](deep-callers/samoa/), [the words](deep-callers/samoa/whole-looks.csv), [the reasons](deep-callers/samoa/reasons.csv), [the plan](deep-callers/plan-samoa.md).
+
 **From the sound.** The commands for the reader, the blind look and the second programs are at the end of the [plan](deep-callers/plan.md), with their dated corrections. They read [NOAA's public bucket](../SOURCES.md#spipan200-pacific-islands-seabed-recordings-at-full-quality), need numba and soundfile, and take hours on four cores.
 
 ## Another voice during the wearer's opening
