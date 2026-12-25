@@ -32,7 +32,7 @@ There is a use for it. The copy tells at what angle the sound came in. The echo 
 | Place | The sound said | Known ground, by the rule of the plan | Ship's sonar at the spot itself | In plain words |
 | --- | --- | --- | --- | --- |
 | Seven places in the Gulf | soft, all seven | mud, all seven | not looked at | right, but anyone would have said mud there |
-| Pearl and Hermes B | rock | rock: volcanic boulders, dredged 10 and 12 km away | a little weaker than its surroundings, so rather soft | right by the rule. The closer look does not back it |
+| Pearl and Hermes B | rock | rock: volcanic boulders dredged 10 km away, more volcanic rock 12 km away | a little weaker than its surroundings, so rather soft | right by the rule. The closer look does not back it |
 | Saipan | rock | rock: 100 kg of it, dredged 2 km away | the map ends before the spot | right |
 | Kona | rock | sediment, by a world map that is only 45% sure. Submersibles on the same slope saw lava and sediment | stronger than four fifths of its surroundings, so hard | wrong by the rule, right at the spot |
 | Pearl and Hermes A | soft | rock: the same boulders, 4 km away | a little weaker than its surroundings, so rather soft | wrong by the rule, right at the spot |
@@ -146,4 +146,4 @@ If the ground is mud, the angle at which nothing comes back tells how fast sound
 - **The lines of echoes** go back to @crimeacs in [#2730](https://github.com/DenisSergeevitch/whales2human/pull/2730) and [#2800](https://github.com/DenisSergeevitch/whales2human/pull/2800).
 - **The physics:** [Holland 2002](https://pure.psu.edu/en/publications/geoacoustic-inversion-for-fine-grained-sediments/) read speed and weight of mud from the angle at which nothing comes back, with sound of his own. [Sternlicht and de Moustier 2003](https://doi.org/10.1121/1.1608018) print the numbers for each kind of ground. We found nobody who did it with the clicks of whales.
 - **Sound:** BOEM, Cornell University and WHOI ([SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings)), NOAA Pacific Islands Fisheries Science Center ([SPIPAN200](../../SOURCES.md#spipan200-pacific-islands-seabed-recordings-at-full-quality)).
-- **Known ground:** the collections, maps and dives in [SSEAFLOOR](../../SOURCES.md#sseafloor-known-sea-floor-at-the-recorders).
+- **Known ground:** the collections, maps and dives in [SSEAFLOOR](../../SOURCES.md#sseafloor-known-sea-floor-at-the-recorders), each with its terms and version. For the ten places that samples or photos decide the exact query is there too. After the review of 25 December we ran these queries again and every count was the same. One name was wrong in our table: the second dredge at Pearl and Hermes B is `KK720702` station 10. It also brought up volcanic rock.

@@ -72,8 +72,15 @@ If something else than the sea surface made these echoes, the tail would not kno
 
 - **The late second arrival of a click is worth using** at this kind of recorder. On average it is an echo off the sea surface. For a depth in metres one also needs the distance. Do not ask for its sign. Look at its length.
 - **How wide to look.** Half of the energy of an echo comes in the first 3.0 ms when the sea is calm and in 4.3 ms when it is rough, nine tenths in 10.6 and 13.3 ms. A program that looks for a spike of one millisecond throws most of it away.
-- **Every minute of every echo line** is in [pieces.csv](../experiments/echo-and-waves/pieces.csv), 14,565 in all, with its delay, drift and tail. [waves.csv](../experiments/echo-and-waves/waves.csv) and [weather.csv](../experiments/echo-and-waves/weather.csv) have the 83 encounters.
-- **The curves behind the lengths** are in [courses.csv](../experiments/echo-and-waves/courses.csv): for each of the 83 encounters the mean course of the click and of the echo, step by step. Anybody can fit them again. Our own fit to these mean curves alone gives +0.60 with the wind and +0.67 with the waves, a little less than minute by minute ([output](../experiments/echo-and-waves/courses.txt)).
+- **Every minute of every echo line** is in [pieces.csv](../experiments/echo-and-waves/pieces.csv), 14,565 in all, with its delay, drift and tail. The recordings around the encounters are pinned by SHA-256 in [recordings.csv](../experiments/gulf-fast-start/recordings.csv), so anybody can open them and measure again. [waves.csv](../experiments/echo-and-waves/waves.csv) and [weather.csv](../experiments/echo-and-waves/weather.csv) have the 83 encounters.
+- **The curves behind the lengths** are in [courses.csv](../experiments/echo-and-waves/courses.csv): for each of the 83 encounters the mean course of the click and of the echo, step by step. Anybody can fit them again. So far there are four such fits, two of ours ([output](../experiments/echo-and-waves/courses.txt)) and two by the maintainer ([review](https://github.com/DenisSergeevitch/whales2human/pull/2891#pullrequestreview-6508937526)):
+
+  | Fit to the mean curves | with the wind, ours | theirs | with the waves, ours | theirs |
+  | --- | ---: | ---: | ---: | ---: |
+  | each echo where its line is | +0.60 | +0.63 | +0.67 | +0.69 |
+  | the beginnings of all echoes laid together | +0.47 | +0.57 | +0.64 | +0.73 |
+
+  All four are lower than minute by minute (+0.66 and +0.78). The link with the wind loses most when the beginnings are laid together. Its sign never changes.
 
 ## Next
 
