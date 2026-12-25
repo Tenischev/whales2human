@@ -9,7 +9,7 @@ import csv, pathlib, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent; work = pathlib.Path(sys.argv[1]); work.mkdir(parents=True, exist_ok=True)
 for p in ("deep-callers/whale.py", "deep-callers/rests.py", "distil-echoes/who.py", "gulf-fast-start/cards.py", "gulf-fast-start/score.py", "deep-callers/deployments.csv"): shutil.copy(HERE.parent / p, work / pathlib.Path(p).name)
-for p, name in (("deep-callers/whole.csv", "read-before.csv"), ("deep-callers/samoa/whole.csv", "read-before-samoa.csv")): shutil.copy(HERE.parent / p, work / name)
+for p, name in (("deep-callers/whole.csv", "read-before.csv"), ("deep-callers/samoa/whole.csv", "read-before-samoa.csv"), ("gulf-fast-start/calls.csv", "gulf-echoes-1.csv"), ("gulf-fast-start/whole.csv", "gulf-echoes-2.csv")): shutil.copy(HERE.parent / p, work / name)
 for p in [*HERE.glob("*.py"), *HERE.glob("*.csv")]: shutil.copy(p, work / p.name)
 with open(work / "samoa-looks.csv", "w", newline="") as f: W = csv.writer(f, lineterminator="\n"); W.writerow(["deployment", "call", "eye"]); W.writerows(("amsam_a_01", r["call"], r["eye"]) for r in csv.DictReader(open(HERE.parent / "deep-callers" / "samoa" / "whole-looks.csv")))
 name = {r["recorder"]: r["deployment"] for r in csv.DictReader(open(HERE / "recorders.csv"))}; S = [(name[r["recorder"]], r["utc"]) for r in csv.DictReader(open(HERE.parent / "pacific-fast-start" / "calls.csv")) if r["recorder"] in name] + [(r["deployment"], r["clock"]) for r in csv.DictReader(open(HERE / "practice.csv"))]

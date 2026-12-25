@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""A third way to tell callers apart: the direction. Off Hawaii a ship towed a line of hydrophones in 2017, and T-1539 lists the calls with the time between the two ends of the line (../hawaii-codas.csv). One whale stays at one delay, two whales mostly have two.
+
+    python3 direction.py            needs only the two tables of T-1539 in the folder above
+
+The rules stood in the dated note of plan.md before we put a delay beside a pause. No vote: these are few encounters, and the calls were found by another program.
+"""
+import csv, pathlib, sys
+import numpy as np
+from collections import defaultdict
+
+UP = pathlib.Path(__file__).resolve().parent.parent
+SHORT, LONG, LATER, SAME, MOST = (.6, 2.5), (2.5, 10.), (60., 300.), .3, 5.        # s, s, s, ms between the delays of two calls from one direction (T-2686), highest weight of an encounter
+
+
+def tables(): return [list(csv.DictReader(open(UP / f"hawaii-codas{n}.csv"))) for n in ("", "-encounters")]
+
+
+def pairs(R, E, ok, same=SAME):
+    """Next calls and calls minutes apart: encounter, pause, from one direction or not. The next call is the next of the rows that are taken, and a pair counts if the angle of both can be used."""
+    group = {r["encounter"]: r["field_encounter"] for r in E}; by = defaultdict(list); P, far = [], []
+    for r in R:
+        if ok(r): by[r["encounter"]].append(r)
+    for e, v in by.items():
+        v.sort(key=lambda r: float(r["start"])); a, b, d = (np.array([float(r[k]) for r in v]) for k in ("start", "end", "delay_ms")); use = np.array([not {"endfire", "turning"} & set(r["flags"].split()) for r in v])
+        P += [(group[e], a[i + 1] - b[i], abs(d[i + 1] - d[i]) <= same) for i in range(len(v) - 1) if use[i] and use[i + 1]]
+        for i in np.flatnonzero(use): far += [(group[e], abs(d[j] - d[i]) <= same) for j in np.flatnonzero(use & (a - b[i] >= LATER[0]) & (a - b[i] < LATER[1]))]
+    return P, far
+
+
+def count(name, P, far, drop=None):
+    T = defaultdict(lambda: [[], []])
+    for e, p, s in P:
+        for k, (lo, hi) in enumerate((SHORT, LONG)):
+            if lo <= p < hi and e != drop: T[e][k].append(s)
+    both = {e: v for e, v in T.items() if v[0] and v[1]}; N = np.array([[len(v[0]), len(v[1])] for v in both.values()]); X = np.array([[np.mean(v[0]), np.mean(v[1])] for v in both.values()]); W = np.minimum(MOST, N.prod(1) / N.sum(1)); f = lambda k: (W[k][..., None] * X[k]).sum(-2) / W[k].sum(-1)[..., None]; x = f(np.arange(len(W))); D = f(np.random.default_rng(0).integers(0, len(W), (10000, len(W)))); lim = lambda v: "{:.0f} to {:.0f}".format(*(100 * np.percentile(v, (2.5, 97.5)))); s, l = ([q for v in T.values() for q in v[k]] for k in (0, 1)); m = [q for e, q in far if e != drop]
+    print(f"{name}: {len(both)} encounters with both kinds of pairs, {N[:, 0].sum()} after .6 to 2.5 s and {N[:, 1].sum()} after 2.5 to 10 s\n   from the same direction {x[0]:.0%} ({lim(D[:, 0])}) after short pauses, {x[1]:.0%} ({lim(D[:, 1])}) after long ones, step {100 * (x[1] - x[0]):+.0f} points ({lim(D[:, 1] - D[:, 0])}). All pairs alike, whatever the encounter: {np.sum(s)} of {len(s)} ({np.mean(s):.0%}) and {np.sum(l)} of {len(l)} ({np.mean(l):.0%}). Calls 1 to 5 minutes apart: {np.mean(m):.0%} of {len(m)}"); return both
+
+
+def main():
+    R, E = tables(); fine = [r for r in R if "double" not in r["flags"].split() and float(r["likely"] or 0) >= .5]; q = lambda k, p: np.percentile([float(r[k]) for r in fine], p); lo, hi = q("sharp_db", 10), q("delay_sd_ms", 90)
+    first = lambda r: "double" not in r["flags"].split() and float(r["likely"] or 0) >= .5
+    clear = lambda r: "double" not in r["flags"].split() and float(r["sharp_db"] or 0) >= lo and float(r["delay_sd_ms"]) <= hi          # does not look at what comes from there before and after, as likely does
+    P, far = pairs(R, E, first); both = count("Likely calls (the rule of the card of T-1539)", P, far); big = max(both, key=lambda e: len(both[e][0]) * len(both[e][1]) / (len(both[e][0]) + len(both[e][1]))); count(f"Without the biggest encounter, {big}", P, far, big)
+    for e, (a, b) in sorted(both.items()): print(f"      {e}: {sum(a)} of {len(a)} and {sum(b)} of {len(b)}")
+    count(f"Calls by their clearness alone ({lo:.0f} dB or more, delay steady to {hi:.3f} ms)", *pairs(R, E, clear))
+    for same in (.15, .6): count(f"Likely calls, one direction is up to {same} ms", *pairs(R, E, first, same))
+    print("By pause, likely calls, all pairs alike:"); [print(f"   {a:4.1f} to {b:4.1f} s: {sum(s for _, p, s in P if a <= p < b)} of {sum(a <= p < b for _, p, _ in P)}") for a, b in ((0, .6), (.6, 1.5), (1.5, 2.5), (2.5, 4), (4, 6), (6, 10), (10, 30))]
+
+
+if __name__ == "__main__": main()
