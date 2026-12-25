@@ -1,12 +1,12 @@
-# NEW · Does the pause tell who calls next? (Pacific, callers told apart by voice, planned test, undecided)
+# T-3086 · Does the pause tell who calls next? (Pacific, callers told apart by voice, planned test, undecided)
 
-25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan](../../experiments/who-calls-next/plan.md) · [Replay](../../experiments/README.md#who-calls-next-in-the-pacific-by-voice)
+25 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#3086](https://github.com/DenisSergeevitch/whales2human/pull/3086) · [Plan](../../experiments/who-calls-next/plan.md) · [Replay](../../experiments/README.md#who-calls-next-in-the-pacific-by-voice)
 
 **This count cannot rule out that the pause before a call tells who makes it in the Pacific too, because our way to know the callers did not pass its own check.** Off Dominica a quick next call mostly comes from another whale and a later one mostly from the same whale ([T-1268](shared-pause.md)). Here we tell the callers apart by the sound of their clicks, their *voice*.
 
 - **At the recorders of the test the rule does not show.** After a short pause the same whale calls next in 65 of 100 cases, after a long one in 51. A second program says the same, and so does the place of the callers. But 24 of the 27 encounters come from one place, Pearl and Hermes Reef.
-- **Off Hawaii it does show.** A ship towed microphones there in 2017, and the direction of the sound tells who calls. The voices find the step there too, but a larger one than the direction does: 19 points more, where our own rule allowed 15.
-- **So the voices do not miss such a step, but they are not exact.** And two collections from one ocean do not agree. We do not know why.
+- **Off Hawaii it does show.** A ship towed microphones there in 2017, and the direction of the sound tells who calls. The voices find the step there too, but a larger one than the direction does: 19 points more, where our own rule allowed 15. Much of the step comes from one day on which three groups called far from each other. Without that day the direction gives +21 (0 to +51).
+- **So the voices did see the step where there is one, but they are not exact.** And two collections from one ocean do not agree. We do not know why.
 
 ![Seven rows, each with an orange dot for short and a blue dot for long pauses. Off Dominica and off Hawaii orange lies far to the left of blue. At the recorders of the Pacific and the Gulf it lies to the right of blue](../../experiments/who-calls-next/steps.png)
 
@@ -68,7 +68,7 @@ But there people had written down who called, and that page warns: they "may hav
 *Likely* calls are the ones to take by the card of T-1539. But a call becomes less likely there when more clicks come from its direction within three seconds, and that alone pushes the table towards Dominica's rule. So we also count *clear* calls, chosen by loudness and a steady direction only. *On 19 July* three groups called 7 km or more from each other ([T-1090](../failed/distant-groups.md)), so on that day a direction is a group and not a whale.
 
 - **Not passed.** 60 is 19 points from 41, and 15 were allowed. The plan says what follows from it, and that is the first sentence of this page. The rule did not ask how sure the two numbers are. That was careless, but it is the rule.
-- **The voices miss nothing there.** In all four rows they show a large step. If the recorders had one like it, the voices should have seen it.
+- **The voices do not miss the step there.** They show a large one in all four rows, though in the first two the limits reach down to 0 or below. If the recorders had one like it, the voices should have seen it.
 - **A caller keeps its voice.** Two next calls from one direction are alike by .87 after 2.5 to 10 s (.79 to .95). For the recorders we had to borrow this number from whales that click alone, .79. With .87 the recorders would have 44% after long pauses instead of 51%. So a voice that fades does not hide the rule there.
 - **Why the voices go further, a guess made afterwards.** Two whales side by side share a direction. We took delays up to .3 ms apart for one direction, as [T-2686](../../discoveries/who-clicks.md) does. Looked at more closely, the clear calls say:
 
