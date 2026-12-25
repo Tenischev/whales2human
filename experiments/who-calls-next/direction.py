@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A third way to tell callers apart: the direction. Off Hawaii a ship towed a line of hydrophones in 2017, and T-1539 lists the calls with the time between the two ends of the line (../hawaii-codas.csv). One whale stays at one delay, two whales mostly have two.
 
-    python3 direction.py            needs only the two tables of T-1539 in the folder above
+    python3 direction.py            needs only the two tables of T-1539, here or in the folder above
 
 The rules stood in the dated note of plan.md before we put a delay beside a pause. No vote: these are few encounters, and the calls were found by another program.
 """
@@ -9,7 +9,8 @@ import csv, pathlib, sys
 import numpy as np
 from collections import defaultdict
 
-UP = pathlib.Path(__file__).resolve().parent.parent
+HERE = pathlib.Path(__file__).resolve().parent
+UP = HERE if (HERE / "hawaii-codas.csv").exists() else HERE.parent       # the tables of T-1539
 SHORT, LONG, LATER, SAME, MOST = (.6, 2.5), (2.5, 10.), (60., 300.), .3, 5.        # s, s, s, ms between the delays of two calls from one direction (T-2686), highest weight of an encounter
 
 
@@ -37,14 +38,17 @@ def count(name, P, far, drop=None):
     print(f"{name}: {len(both)} encounters with both kinds of pairs, {N[:, 0].sum()} after .6 to 2.5 s and {N[:, 1].sum()} after 2.5 to 10 s\n   from the same direction {x[0]:.0%} ({lim(D[:, 0])}) after short pauses, {x[1]:.0%} ({lim(D[:, 1])}) after long ones, step {100 * (x[1] - x[0]):+.0f} points ({lim(D[:, 1] - D[:, 0])}). All pairs alike, whatever the encounter: {np.sum(s)} of {len(s)} ({np.mean(s):.0%}) and {np.sum(l)} of {len(l)} ({np.mean(l):.0%}). Calls 1 to 5 minutes apart: {np.mean(m):.0%} of {len(m)}"); return both
 
 
+def rules(R):
+    """Two ways to choose calls: likely ones, as the card of T-1539 asks, and clear ones, by loudness over the sound around and steady delay alone. `likely` looks at what comes from there before and after, clearness does not."""
+    likely = lambda r: "double" not in r["flags"].split() and float(r["likely"] or 0) >= .5; q = lambda k, p: np.percentile([float(r[k]) for r in R if likely(r)], p); rules.db, rules.ms = q("sharp_db", 10), q("delay_sd_ms", 90)
+    return likely, lambda r: "double" not in r["flags"].split() and float(r["sharp_db"] or 0) >= rules.db and float(r["delay_sd_ms"]) <= rules.ms
+
+
 def main():
-    R, E = tables(); fine = [r for r in R if "double" not in r["flags"].split() and float(r["likely"] or 0) >= .5]; q = lambda k, p: np.percentile([float(r[k]) for r in fine], p); lo, hi = q("sharp_db", 10), q("delay_sd_ms", 90)
-    first = lambda r: "double" not in r["flags"].split() and float(r["likely"] or 0) >= .5
-    clear = lambda r: "double" not in r["flags"].split() and float(r["sharp_db"] or 0) >= lo and float(r["delay_sd_ms"]) <= hi          # does not look at what comes from there before and after, as likely does
-    P, far = pairs(R, E, first); both = count("Likely calls (the rule of the card of T-1539)", P, far); big = max(both, key=lambda e: len(both[e][0]) * len(both[e][1]) / (len(both[e][0]) + len(both[e][1]))); count(f"Without the biggest encounter, {big}", P, far, big)
+    R, E = tables(); likely, clear = rules(R); P, far = pairs(R, E, likely); both = count("Likely calls (the rule of the card of T-1539)", P, far); big = max(both, key=lambda e: len(both[e][0]) * len(both[e][1]) / (len(both[e][0]) + len(both[e][1]))); count(f"Without the biggest encounter, {big}", P, far, big)
     for e, (a, b) in sorted(both.items()): print(f"      {e}: {sum(a)} of {len(a)} and {sum(b)} of {len(b)}")
-    count(f"Calls by their clearness alone ({lo:.0f} dB or more, delay steady to {hi:.3f} ms)", *pairs(R, E, clear))
-    for same in (.15, .6): count(f"Likely calls, one direction is up to {same} ms", *pairs(R, E, first, same))
+    count(f"Calls by their clearness alone ({rules.db:.0f} dB or more, delay steady to {rules.ms:.3f} ms)", *pairs(R, E, clear))
+    for same in (.15, .6): count(f"Likely calls, one direction is up to {same} ms", *pairs(R, E, likely, same))
     print("By pause, likely calls, all pairs alike:"); [print(f"   {a:4.1f} to {b:4.1f} s: {sum(s for _, p, s in P if a <= p < b)} of {sum(a <= p < b for _, p, _ in P)}") for a, b in ((0, .6), (.6, 1.5), (1.5, 2.5), (2.5, 4), (4, 6), (6, 10), (10, 30))]
 
 

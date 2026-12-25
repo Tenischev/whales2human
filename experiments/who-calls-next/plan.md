@@ -162,3 +162,12 @@ Now the voices are compared, with [next.py](next.py) as it stands here.
   - **A trap.** `likely` falls when more clicks come from there within three seconds. So it throws out calls that the same whale follows quickly, and that makes the table look more like Dominica. We count once more with calls chosen by their clearness alone (`sharp_db` and `delay_sd_ms` as good as in 9 of 10 likely calls).
   - There are fewer than 12 encounters, so by the rule of this plan it could only be "undecided". It can say which way it points.
 
+*Note of 19:15 UTC, 25 December 2026. The directions off Hawaii have been counted, no voice from there has been made yet.*
+
+- **By direction it does not come out like by voice** ([direction.txt](direction.txt)). The next call comes from the same direction in 60% after short pauses and in 75% after long ones, +15 points (−15 to +34), 8 encounters. Clear calls: 69% and 76%, +7 (−2 to +14). By our rule this is undecided, but it leans to Dominica's side. Most of it comes from one day, 19 July 2017: 12 of 46 and 57 of 102.
+- **So either the whales differ, or our voices cannot see such a step.** The second can be tested, for these callers are known by their direction and the sound is public. This is the test, fixed before any voice from there is made ([known.py](known.py)):
+  - All calls of T-1539 that are likely or clear and whose angle can be used, 1,105 in 395 minutes. Voices by rule B, from one hydrophone, with the filter of the reader.
+  - The share of the same whale by voice as in the count above, with what whales that click alone keep (rule D), and beside it the share by direction, on the very same pairs. Same direction: .3 ms or less. Two whales: 1 ms or more. Pairs between the two are left out here.
+  - **The voices pass if their step lies within 15 points of the step by direction,** in likely calls of all encounters. If they do not pass, the count of this page cannot rule out a step like Dominica's, and the page will say so in its first sentence.
+  - We also get what a caller keeps of its voice over short and long pauses, the number that we had to borrow from hunting whales. One warning before the look: this line hangs some metres below the surface and moves. So an echo off the surface follows each click after a few thousandths of a second and changes with the angle. Voices should fade faster there than at a recorder on the ground.
+
