@@ -11,6 +11,8 @@ We counted three or more adults side by side as a gathering. At equal time follo
 
 **The rise for four or more is a weak lead and no result.** The verdict was not tied to it, it is one of four sizes we looked at, and chance alone gives one as strong in about 4% of tries.
 
+**Added on 25 December 2026: tried off the Azores, no rise by half up to early afternoon.** [T-2842](../failed/azores-afternoon.md) compared 756 mornings and afternoons of the same day and firm. Whale-watch crews had 1.09 times the odds of meeting four or more sperm whales at once after 14:00 as before 12:00 (0.84 to 1.39). By the sun that is about 12:30 to 16 h against 8 to 10 h, so **late afternoon stays open**. So do clusters of adults side by side, because those crews count all whales around the boat. The lead above would look like 1.2 to 2.2 there by the clock, each with a wide range. It is weaker now, not refuted.
+
 **For tests of calls this is a precaution, not a finding:** the hour of the day may matter, so compare moments with and without calls at similar hours.
 
 ## Why ask
