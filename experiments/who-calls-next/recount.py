@@ -3,7 +3,8 @@
 The voice is the plain envelope after the main pulse, in dB, without matching.
 
     python3 recount.py read calls.csv alone.csv recount.npz PROCESSES [looks.csv]     from the archive: every call of an encounter with both kinds of pairs, and 300 whales that click alone, by lot
-    python3 recount.py count calls.csv recount.npz [looks.csv]                        the count, without sound
+    python3 recount.py pack recount.npz recount-voices.csv recount-alone.csv          the same as text: 103 numbers for each voice, two letters each, in 4,096 steps from -.6 to .6
+    python3 recount.py count calls.csv recount.npz [looks.csv]                        the count, without sound. Instead of the .npz the two tables: recount-voices.csv,recount-alone.csv
 
 looks.csv, the words of the blind look: recorders with more than a third of "not" are left out. Then the count once more without the single calls that were struck out. Several tables of a kind are given with commas between them. The reader of the archive (whale.sound) is the one thing that both programs share.
 """
@@ -126,6 +127,22 @@ def read(calls, alone, out, procs, looks=None):
     np.savez_compressed(out, name=np.array([f"{C[k][0]} {C[k][2]}@{C[k][3]:.4f}" for k in good]), odd=np.array([V[k][0] for k in good], "f4"), even=np.array([V[k][1] for k in good], "f4"), alone=np.array(K, "f4"))
 
 
+# ---------------------------------------------------------------- text, for replaying without sound
+LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+
+
+def pack(npz, voices, alone):
+    Z = np.load(npz); f = lambda v: "".join(LETTERS[k // 64] + LETTERS[k % 64] for k in np.clip(np.round((v + .6) / 1.2 * 4095), 0, 4095).astype(int))
+    with open(voices, "w", newline="") as o: W = csv.writer(o, lineterminator="\n"); W.writerow(["call", "odd", "even"]); W.writerows((n, f(a), f(b)) for n, a, b in zip(Z["name"], Z["odd"], Z["even"]))
+    with open(alone, "w", newline="") as o: W = csv.writer(o, lineterminator="\n"); W.writerow([f"{k}_{a:g}_{b:g}" for a, b in zip(EDGES, EDGES[1:]) for k in ("alike", "halves")]); W.writerows([f"{x:.5f}" for x in r.ravel()] for r in Z["alone"])
+
+
+def load(path):
+    if "," not in path: return np.load(path)
+    voices, alone = path.split(","); R = rows(voices); at = {c: i for i, c in enumerate(LETTERS)}; f = lambda s: np.array([64 * at[a] + at[b] for a, b in zip(s[::2], s[1::2])]) * 1.2 / 4095 - .6
+    return dict(name=np.array([r["call"] for r in R]), odd=np.array([f(r["odd"]) for r in R]), even=np.array([f(r["even"]) for r in R]), alone=np.array([[float(x) for x in r.values()] for r in rows(alone)]).reshape(-1, len(EDGES) - 1, 2))
+
+
 # ---------------------------------------------------------------- the count
 def count(calls, voices, looks=None):
     no, bad, _ = struck(looks); tally(calls, voices, no, set())
@@ -133,7 +150,7 @@ def count(calls, voices, looks=None):
 
 
 def tally(calls, voices, no, bad):
-    Z = np.load(voices); at = {n: i for i, n in enumerate(Z["name"])}; O, E = Z["odd"].astype(float), Z["even"].astype(float); half = np.maximum((O * E).sum(1), 0); T = []
+    Z = load(voices); at = {n: i for i, n in enumerate(Z["name"])}; O, E = Z["odd"].astype(float), Z["even"].astype(float); half = np.maximum((O * E).sum(1), 0); T = []
     for C in encounters(calls, no):
         C = [c for c in C if (c[0], f"{c[2]}@{c[3]:.4f}") not in bad]; k = [at.get(f"{c[0]} {c[2]}@{c[3]:.4f}") for c in C]; row = []
         for P in pairs(C):
@@ -149,4 +166,4 @@ def tally(calls, voices, no, bad):
     low, high = np.percentile(D[:, 2] - D[:, 0], 2.5), np.percentile(D[:, 1] - D[:, 0], 97.5); print("  ", "UNDECIDED, TOO FEW ENCOUNTERS" if len(T) < 12 else "AS OFF DOMINICA" if low > 0 else "NO STEP LIKE THE ONE OFF DOMINICA" if high < .18 else "UNDECIDED")
 
 
-if __name__ == "__main__": {"read": read, "count": count}[sys.argv[1]](*sys.argv[2:])
+if __name__ == "__main__": {"read": read, "pack": pack, "count": count}[sys.argv[1]](*sys.argv[2:])

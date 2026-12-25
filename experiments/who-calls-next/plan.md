@@ -149,3 +149,5 @@ The table by pause as above, all pairs alike. By place. Without the biggest enco
 | as in the Gulf | −13 | "no step" in 100 |
 
 Now the voices are compared, with [next.py](next.py) as it stands here.
+
+*Note of 18:52 UTC, 25 December 2026, after both counts.* The count that has the vote ran at 18:47 ([next.txt](next.txt)): **no step like the one off Dominica.** The same whale calls next in 65% after short pauses and in 51% after long ones, step −14 points (−32 to +2), 27 encounters. The second program read the sound of 2,290 calls and 300 whales again from 18:47 to 18:49 and comes to the same verdict ([recount.txt](recount.txt)): 67% and 52%, step −15 (−26 to −5), 28 encounters. In the first program the upper limit is above 0, so we do not say that after a long pause more often another whale calls. `recount.py pack` was added afterwards. It writes the voices of the second program as text, so that its count can be run again without the sound.
