@@ -12,6 +12,8 @@ Without the biggest encounter, 1706-58: 7 encounters with both kinds of pairs, 1
       1706-77: 1 of 1 and 6 of 9
 Calls by their clearness alone (10 dB or more, delay steady to 0.039 ms): 8 encounters with both kinds of pairs, 126 after .6 to 2.5 s and 314 after 2.5 to 10 s
    from the same direction 69% (53 to 86) after short pauses, 76% (66 to 84) after long ones, step +7 points (-2 to 14). All pairs alike, whatever the encounter: 61 of 126 (48%) and 216 of 314 (69%). Calls 1 to 5 minutes apart: 8% of 8769
+The same without 1706-58: 7 encounters with both kinds of pairs, 55 after .6 to 2.5 s and 211 after 2.5 to 10 s
+   from the same direction 76% (63 to 90) after short pauses, 80% (76 to 86) after long ones, step +4 points (-5 to 13). All pairs alike, whatever the encounter: 40 of 55 (73%) and 165 of 211 (78%). Calls 1 to 5 minutes apart: 13% of 3037
 Likely calls, one direction is up to 0.15 ms: 8 encounters with both kinds of pairs, 64 after .6 to 2.5 s and 253 after 2.5 to 10 s
    from the same direction 50% (26 to 88) after short pauses, 52% (40 to 65) after long ones, step +3 points (-32 to 30). All pairs alike, whatever the encounter: 21 of 64 (33%) and 133 of 253 (53%). Calls 1 to 5 minutes apart: 3% of 4864
 Likely calls, one direction is up to 0.6 ms: 8 encounters with both kinds of pairs, 64 after .6 to 2.5 s and 253 after 2.5 to 10 s

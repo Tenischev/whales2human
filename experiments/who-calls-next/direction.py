@@ -47,7 +47,7 @@ def rules(R):
 def main():
     R, E = tables(); likely, clear = rules(R); P, far = pairs(R, E, likely); both = count("Likely calls (the rule of the card of T-1539)", P, far); big = max(both, key=lambda e: len(both[e][0]) * len(both[e][1]) / (len(both[e][0]) + len(both[e][1]))); count(f"Without the biggest encounter, {big}", P, far, big)
     for e, (a, b) in sorted(both.items()): print(f"      {e}: {sum(a)} of {len(a)} and {sum(b)} of {len(b)}")
-    count(f"Calls by their clearness alone ({rules.db:.0f} dB or more, delay steady to {rules.ms:.3f} ms)", *pairs(R, E, clear))
+    P2, far2 = pairs(R, E, clear); count(f"Calls by their clearness alone ({rules.db:.0f} dB or more, delay steady to {rules.ms:.3f} ms)", P2, far2); count(f"The same without {big}", P2, far2, big)
     for same in (.15, .6): count(f"Likely calls, one direction is up to {same} ms", *pairs(R, E, likely, same))
     print("By pause, likely calls, all pairs alike:"); [print(f"   {a:4.1f} to {b:4.1f} s: {sum(s for _, p, s in P if a <= p < b)} of {sum(a <= p < b for _, p, _ in P)}") for a, b in ((0, .6), (.6, 1.5), (1.5, 2.5), (2.5, 4), (4, 6), (6, 10), (10, 30))]
 

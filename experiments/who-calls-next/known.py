@@ -2,6 +2,7 @@
 """Can voices find a step like Dominica's where there is one? And how much of its voice does a caller keep? Both are asked of callers that are known by their direction: the calls of T-1539 on a towed line of hydrophones off Hawaii.
 
     python3 known.py voices FOLDER PROCESSES known-voices.csv       reads the minutes that hold these calls, 170 MB each, one hydrophone, and keeps no sound (FOLDER: room for one minute per process)
+    python3 known.py sums known-recordings.csv PROCESSES             reads these minutes once more: size, MD5 and SHA-256 of each, with the number of its calls
     python3 known.py count known-voices.csv alone.csv looks.csv     without sound, needs the tables of T-1539 in ../ (work.py copies them)
 
 The voices are made as in voice.py, from the same filter and the same 444 samples of each click. The rules stood in the dated note of plan.md before we compared two voices from there.
@@ -48,9 +49,35 @@ def read(a):
     return o, n
 
 
+def minutes():
+    """The minutes that hold the chosen calls: {name: calls}, and the lists of T-1539: {name: (path, its MD5 or SHA-256)}."""
+    by = defaultdict(list); [by[c["file"]].append(c) for c in chosen()]
+    return by, {pathlib.Path(n).stem: (n, s) for f in ("far-groups.sha256", "beat-clicks.md5", "hawaii-codas.md5") for s, n, *_ in (l.split(maxsplit=2) for l in (d.UP / f).read_text().splitlines())}
+
+
+def total(a):
+    import urllib.request
+    name, digest, n = a
+    for k in range(5):
+        try:
+            m, h, size = hashlib.md5(), hashlib.sha256(), 0
+            with urllib.request.urlopen(BUCKET + name, timeout=60) as r:
+                while b := r.read(1 << 20): m.update(b); h.update(b); size += len(b)
+            if digest not in (m.hexdigest(), h.hexdigest()): raise ValueError(f"{name} is not the file of T-1539")
+            return [name, size, m.hexdigest(), h.hexdigest(), n]
+        except OSError as e: err = e
+    raise err
+
+
+def sums(out, procs):
+    by, known = minutes()
+    with Pool(int(procs)) as pool: T = pool.map(total, [(*known[f], len(C)) for f, C in sorted(by.items())], chunksize=1)
+    with open(out, "w", newline="") as f: W = csv.writer(f, lineterminator="\n"); W.writerow(["file", "bytes", "md5", "sha256", "calls"]); W.writerows(T)
+    print(len(T), "minutes,", sum(t[4] for t in T), "calls,", round(sum(t[1] for t in T) / 1e9, 1), "GB, each as in the lists of T-1539")
+
+
 def voices(folder, procs, out):
-    sums = {pathlib.Path(n).stem: (n, s) for f in ("far-groups.sha256", "beat-clicks.md5", "hawaii-codas.md5") for s, n, *_ in (l.split(maxsplit=2) for l in (d.UP / f).read_text().splitlines())}; by = defaultdict(list); O = []; size = 0
-    for c in chosen(): by[c["file"]].append(c)
+    by, sums = minutes(); O = []; size = 0
     pathlib.Path(folder).mkdir(parents=True, exist_ok=True); w.clicks(np.random.default_rng(0).normal(size=w.FS).astype("f4"))
     with Pool(int(procs)) as pool:
         for k, (o, n) in enumerate(pool.imap_unordered(read, [(*sums[f], C, folder) for f, C in sorted(by.items())])): O += o; size += n; k % 40 or print(k, "of", len(by), "minutes,", len(O), "voices", flush=True)
@@ -75,7 +102,7 @@ def count(voices, alone, looks):
                     if q >= d.LATER[1]: break
                     part = 0 if j == i + 1 and d.SHORT[0] <= q < d.SHORT[1] else 1 if j == i + 1 and d.LONG[0] <= q < d.LONG[1] else 2 if q >= d.LATER[0] else None
                     if part is not None and u[i] is not None and u[j] is not None: T.append((part, abs(m[i] - m[j]), voice.alike(O, Q, np.array([u[i]]), np.array([u[j]]))[0], np.sqrt(half[u[i]] * half[u[j]]), K[min(len(K) - 1, max(0, np.searchsorted(edge, q, "right") - 1))], hash_(e, b[i]), group[e] == "1706-58"))
-        T = np.array(T); say(name + ", all encounters", T); say(name + ", 19 July 2017", T[T[:, 6] == 1]); say(name + ", the other encounters", T[T[:, 6] == 0])
+        T = np.array(T); say(name + ", all encounters", T); say(name + ", 19 July 2017", T[T[:, 6] == 1]); say(name + ", the other encounters", T[T[:, 6] == 0]); apart(name, T)
 
 
 def hash_(e, t): return int(hashlib.md5(f"{e} {int(t // 300)}".encode()).hexdigest()[:12], 16)
@@ -92,7 +119,14 @@ def say(name, T):
     for lab, v in (("by direction", X), ("by voice, as in the count", Y), ("by voice, if callers keep what those from one direction do here", Z)): print(f"   the same whale next, {lab}: {f(v[0], 100, 0)} after short pauses, {f(v[1], 100, 0)} after long ones, step {f(v[1] - v[0], 100, 0)}")
 
 
+def apart(name, T):
+    """Looked at after the count: does a neighbour hide within the .3 ms that pass for one direction?"""
+    B = np.unique(T[:, 5], return_inverse=True)[1]; n = B.max() + 1; D = np.random.default_rng(0).integers(0, n, (2000, n)); c = np.vstack([np.ones(n), np.stack([np.bincount(v, minlength=n) for v in D])]); s = lambda k, v: c @ np.bincount(B[k], v[k], n); r = lambda k: s(k, T[:, 2]) / np.maximum(s(k, T[:, 3]), 1e-9); print(f"\n{name}, how alike next calls sound by how far their directions lie apart")
+    for p, lab in ((0, PARTS[0][0]), (1, PARTS[1][0])): print(f"   {lab}: " + ". ".join(f"{a:g} to {b:g} ms {k.sum()} pairs, alike {v[0]:.2f} ({np.nanpercentile(v[1:], 2.5):.2f} to {np.nanpercentile(v[1:], 97.5):.2f})" for a, b in ((0, .05), (.05, d.SAME), (.05, .1), (.1, .2), (.2, d.SAME)) for k in [(T[:, 0] == p) & (T[:, 1] >= a) & (T[:, 1] < b)] for v in [r(k)]))
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["voices"]: voices(*sys.argv[2:5])
+    elif sys.argv[1:2] == ["sums"]: sums(*sys.argv[2:4])
     elif sys.argv[1:2] == ["count"]: count(*sys.argv[2:5])
     else: sys.exit(__doc__)
