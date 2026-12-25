@@ -26523,6 +26523,7 @@ python3 depart.py after.csv $H/surface departures.csv             # depart.txt, 
 python3 every_call.py                                             # every_call.txt and two tables: where every call went
 python3 on_the_move.py                                            # on_the_move.txt, callers beside hunting whales
 python3 aside.py $H/../gulf-fast-start after.csv departures.csv   # aside.txt, what the page says beside the counts
+python3 rests.py $H/whole.csv                                     # rests.txt, reads the head of 212 recordings: where the recorders rested, and the right times
 python3 figure.py $H/../gulf-fast-start figure.png
 ```
 
