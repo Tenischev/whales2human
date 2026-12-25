@@ -141,3 +141,15 @@ All 260 hours are read, the last one at 13:53:12 UTC. The first count followed a
 - **One pair should not be in the list.** The second call at 660.58 s of `PHR_B_13_200623_151615` is about 10 dB over the noise, and rule C asks for 24. We measured it again and got 9.5. The reason is in our finder (`_energy` in whale.py, taken over from the test in the Gulf): it adds up the energy in a running sum of 32 bits, and after a very loud moment an error of rounding stays in it until the piece of four minutes ends. The noise is then read too low or too high.
 - [faint.py](faint.py) was written after this. It counts the pairs without the calls whose level no recording can hold and that are too faint when measured again (4 of 6 such calls, [faint.csv](faint.csv)), without the call that is listed twice, and with all 449 stretches of four minutes read again with a sum of 64 bits ([mended-calls.csv](mended-calls.csv), made with [mend.py](https://github.com/Tenischev/whales2human/blob/who-calls-next/experiments/who-calls-next/mend.py) of our next test). [Output](faint.txt): 18 of 33, 17 of 32, and with the mended finder, where 10 of the 1,260 calls fall out and 12 come in, 20 of 35.
 - **The rule of job 1 stays met in every one of these counts,** and the count of the page stays the one that has the vote. No rule was changed.
+
+## Note of 22:09 UTC: all 260 hours read again with the finder mended
+
+The [review of 20:57 UTC](https://github.com/DenisSergeevitch/whales2human/pull/2975#pullrequestreview-6510317354) asked for the 260 hours again with a 64-bit sum, and for rules 1 to 4 beside the planned counts.
+
+- **How.** [mended.py](mended.py) puts the mended sum in the place of the old one and calls [lengths.py](lengths.py), which is unchanged. The first hour was read at 21:10 UTC, the last one at 21:58. The same programs then judged both readings. No rule, no hour and no program of the count was changed.
+- **How wrong was the noise?** By more than 1 dB in 197 of 1,820 pieces of sound, in 87 of the 260 hours: too low in 1.7% of the time, too high in 1.1% ([mended-noise.csv](mended-noise.csv)).
+- **Rule 1, length:** planned +3.0 (+.9 to +5.3), held. Mended +1.9 (−.2 to +4.1), so undecided by the words of the plan. The second difference, less the echo of another whale, is +2.7 (+.6 to +4.8).
+- **Rule 2, the right ground:** planned +.1 (−2.4 to +2.6), mended +.6 (−1.7 to +2.9). Undecided both times.
+- **Rule 3, distance:** planned −.77 (−.82 to −.70), mended −.77 (−.82 to −.71). Held both times.
+- **Rule 4, depth:** planned −.16 (−.27 to −.06), mended −.11 (−.24 to −.01), none of 200 shams as low. Held both times, the second time only just.
+- **Which one counts?** The plan has no rule for two readings of the same hours. The mended one is the better reading, and it was made after we knew the planned count. So we take the more careful answer of the two: a rule counts as held only if it is met in both. That makes three of five, not four, and the page and its title say so.

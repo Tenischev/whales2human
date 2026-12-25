@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The picture at the top of the page: the three ways of a click, one call without its echoes, and what a listener gains.
 
-    python3 figure.py top example.csv pacific_pairs.csv whales.csv minutes.csv.gz OUT.png
+    python3 figure.py top example.csv pacific_pairs.csv whales.csv minutes.csv.gz mended-whales.csv OUT.png
     python3 figure.py whale CURVES.npz "deployment file whale" minutes.csv.gz whales.csv one_whale.csv      one whale minute by minute as a table (CURVES: what lengths.py keeps of a recording)
     python3 figure.py draw_whale one_whale.csv OUT.png
     python3 figure.py water every_distance.csv OUT.png      every whale with a depth, in the water
@@ -52,11 +52,17 @@ def calls(a, path):
     a.axvline(len(O) / 3, color=INK, lw=1, ls=":", ymin=.32, ymax=.68); a.text(len(O) / 3, .62, "a third, the line of the plan", fontsize=8.8, color=SOFT, ha="center", va="bottom"); a.set_xlim(0, len(O)); a.set_ylim(-.95, 1.1); a.axis("off"); return len(O)
 
 
-def lengths(a, rows):
-    day, A, _ = judge.twice(rows); B = [("echo left in", A["raw"], GREY), ("echo of another whale taken out", A["sham"], GREY), ("taken out, plain mud everywhere", A["mud"], "#f6b48f"), ("taken out, sand or rock", (A["sand"] + A["rock"]) / 2, "#f6b48f"), ("taken out, right ground", A["right"], ORANGE)]
-    for i, (n, v, c) in enumerate(B): m, lo, hi, _ = judge.draws(day, v); a.plot([100 * lo, 100 * hi], [-i, -i], color=c, lw=5, solid_capstyle="round", zorder=2); a.plot(100 * m, -i, "o", color=INK, ms=6, zorder=3); a.text(100 * m, -i + .2, f"{100 * m:.0f}", ha="center", va="bottom", fontsize=10, color=INK); a.text(-.02, -i, n, transform=a.get_yaxis_transform(), ha="right", va="center", fontsize=9.5, color=INK)
-    a.set_ylim(-4.5, .7); a.set_yticks([]); a.set_xlabel(f"of 100 whales, two readings agree ({len(day)} whales)", fontsize=9.5, color=SOFT); a.tick_params(colors=SOFT, labelsize=9); a.set_axisbelow(True); a.grid(axis="x", color="#ececea", lw=.8)
+def lengths(a, planned, mended):
+    """Thick: as planned. Thin: the same with the call finder mended."""
+    n = []
+    for rows, up, thick, face in ((planned, .16, 5, INK), (mended, -.16, 2, "white")):
+        day, A, _ = judge.twice(rows); n.append(len(day)); B = [("echo left in", A["raw"], GREY), ("echo of another whale taken out", A["sham"], GREY), ("taken out, plain mud everywhere", A["mud"], "#f6b48f"), ("taken out, sand or rock", (A["sand"] + A["rock"]) / 2, "#f6b48f"), ("taken out, right ground", A["right"], ORANGE)]
+        for i, (words, v, c) in enumerate(B):
+            m, lo, hi, _ = judge.draws(day, v); y = up - i; a.plot([100 * lo, 100 * hi], [y, y], color=c, lw=thick, solid_capstyle="round", zorder=2); a.plot(100 * m, y, "o", color=INK, mfc=face, ms=5.5, zorder=3); a.text(1.02, y, f"{100 * m:.0f}", transform=a.get_yaxis_transform(), ha="left", va="center", fontsize=9.5, color=INK)
+            if up > 0: a.text(-.02, -i, words, transform=a.get_yaxis_transform(), ha="right", va="center", fontsize=9.5, color=INK)
+    a.set_ylim(-4.6, .7); a.set_yticks([]); a.set_xlabel("of 100 whales, two readings agree", fontsize=9.5, color=SOFT); a.tick_params(colors=SOFT, labelsize=9); a.set_axisbelow(True); a.grid(axis="x", color="#ececea", lw=.8)
     for s in a.spines.values(): s.set_visible(False)
+    return n
 
 
 def far(a, minutes):
@@ -77,10 +83,11 @@ def water(path, out):
     fig.savefig(out, facecolor="white"); plt.close(fig); Image.open(out).convert("RGB").quantize(256).save(out); print(len(R), "whales", [(n, w) for n, _, w in N])
 
 
-def top(example, pairs, whales, minutes, out):
-    M, V = (list(csv.DictReader(judge.text(f))) for f in (minutes, whales)); fig = plt.figure(figsize=(14, 9.6), dpi=110); sketch(fig.add_axes([.02, .50, .47, .42])); one_call(fig.add_axes([.54, .545, .44, .385]), example)
-    n = calls(fig.add_axes([.02, .06, .27, .31]), pairs); lengths(fig.add_axes([.485, .10, .165, .27]), V); k = far(fig.add_axes([.725, .10, .26, .27]), M)
+def top(example, pairs, whales, minutes, mended, out):
+    M, V, W = (list(csv.DictReader(judge.text(f))) for f in (minutes, whales, mended)); fig = plt.figure(figsize=(14, 9.6), dpi=110); sketch(fig.add_axes([.02, .50, .47, .42])); one_call(fig.add_axes([.54, .545, .44, .385]), example)
+    n = calls(fig.add_axes([.02, .06, .27, .31]), pairs); both = lengths(fig.add_axes([.485, .10, .16, .255]), V, W); k = far(fig.add_axes([.725, .10, .26, .27]), M)
     for x, y, words in ((.02, .965, "Every click arrives three times"), (.54, .965, "One call, before and after"), (.02, .40, f"Who is calling? {n} pairs of overlapping calls"), (.32, .40, "How long is the whale?"), (.72, .40, f"How far away is it? {k} whales")): fig.text(x, y, words, fontsize=13, fontweight="bold", color=INK)
+    fig.text(.32, .378, "Thick: as planned, {} whales. Thin: call finder mended, {}".format(*both), fontsize=9.5, color=SOFT)
     fig.savefig(out, facecolor="white"); plt.close(fig); Image.open(out).convert("RGB").quantize(256).save(out)
 
 
