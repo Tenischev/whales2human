@@ -171,3 +171,8 @@ Now the voices are compared, with [next.py](next.py) as it stands here.
   - **The voices pass if their step lies within 15 points of the step by direction,** in likely calls of all encounters. If they do not pass, the count of this page cannot rule out a step like Dominica's, and the page will say so in its first sentence.
   - We also get what a caller keeps of its voice over short and long pauses, the number that we had to borrow from hunting whales. One warning before the look: this line hangs some metres below the surface and moves. So an echo off the surface follows each click after a few thousandths of a second and changes with the angle. Voices should fade faster there than at a recorder on the ground.
 
+
+*Note of 19:22 UTC, 25 December 2026. The sound off Hawaii is still being read, no two voices from there have been compared.* We have now read [T-1090](../../theories/failed/distant-groups.md), which used the same recording of 19 July 2017. Three groups called through that hour, 17 to 29 km from the ship and 7 km or more from each other. So on that day one direction is a group and not a whale, and a quick next call from another direction cannot be an answer: over 7 km sound needs nearly five seconds. The step by direction on that day says that groups far apart call independently of each other. It says nothing about who calls next within a group.
+
+- The rule of the control stays as it is, all encounters together. But a failure there could come from that day alone. So we print the control for the other encounters beside it, as [known.py](known.py) already does, and the page gives both.
+- [direction.txt](direction.txt) has the count without that day: 72% and 81%, +10 points (−22 to +36), 18 and 151 pairs in 7 encounters.
