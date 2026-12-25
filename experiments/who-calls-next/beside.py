@@ -42,6 +42,14 @@ def encounters(C, r):
     return o
 
 
+def copies(C):
+    """Next calls within ten seconds that repeat the call before click by click at one lag, all clicks but one: a late echo, sent to and fro between sea floor and surface once more, would do that."""
+    from who import lag
+    o = []
+    for k in np.flatnonzero(C.next & C.near((nx.SHORT[0], nx.LONG[1]))): a, b = C.R[C.i[k]], C.R[C.j[k]]; n, _ = lag(a, b); o.append(n >= max(4, min(len(a["t"]), len(b["t"])) - 1))
+    return sum(o), len(o)
+
+
 def dominica(path):
     """Steps off Dominica by tag, with calls of 4 clicks or more and with 5 to 9 only, as the finder takes them."""
     import dominica as d
@@ -75,6 +83,8 @@ def main(calls, voices, alone, looks, table=None):
     # how fast would a voice have to change
     print(f"\nHow much of its voice would a caller have to lose? One that clicks alone keeps {own['short'][0]:.2f} over the short pauses and {own['long'][0]:.2f} over the long ones. If a caller kept over a long pause only")
     for k in (own["long"][0], .75, .7, .65, .6, .55, .5): z = (R["long"] - R["later"]) / np.maximum(k * own["long"] / own["long"][0] - R["later"], .05); s = z - r["short"]; print(f"   {k:.2f}: the same whale next in {z[0]:.0%} after long pauses, step {100 * s[0]:+.0f} points ({lim(s)}), {'no step like the one off Dominica' if nx.limits(s[1:])[1] < nx.HALF else 'undecided'}")
+    # late echoes
+    print("\nIs the next call the call before once more? Next calls .6 to 10 s later that repeat it click by click: {} of {} in the Pacific, {} of {} in the Gulf".format(*copies(C), *copies(nx.Calls("gulf.csv", "gulf-voices-1.csv,gulf-voices-2.csv"))))
     # one whale?
     L = np.array([e["like_minutes"] for e in E]); L = np.where(np.isnan(L), 0, L); one = L > .5; q = [C.near(nx.LATER), C.next & C.near(nx.SHORT), C.next & C.near(nx.LONG)]; f = lambda k: f"{C.like[k & one[C.of]].sum() / max(C.top[k & one[C.of]].sum(), 1e-9):.2f} ({(k & one[C.of]).sum()} pairs)"; print(f"\nCan a caller keep its voice for minutes? In {one.sum()} encounters calls 1 to 5 minutes apart have more than half of the likeness of two halves, perhaps because one whale calls there: {f(q[0])}, next calls after short pauses {f(q[1])}, after long ones {f(q[2])}")
     # how many sound alike

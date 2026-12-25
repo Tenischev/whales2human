@@ -14,6 +14,11 @@ Calls by their clearness alone (10 dB or more, delay steady to 0.039 ms): 8 enco
    from the same direction 69% (53 to 86) after short pauses, 76% (66 to 84) after long ones, step +7 points (-2 to 14). All pairs alike, whatever the encounter: 61 of 126 (48%) and 216 of 314 (69%). Calls 1 to 5 minutes apart: 8% of 8769
 The same without 1706-58: 7 encounters with both kinds of pairs, 55 after .6 to 2.5 s and 211 after 2.5 to 10 s
    from the same direction 76% (63 to 90) after short pauses, 80% (76 to 86) after long ones, step +4 points (-5 to 13). All pairs alike, whatever the encounter: 40 of 55 (73%) and 165 of 211 (78%). Calls 1 to 5 minutes apart: 13% of 3037
+24 of 2802 rows repeat an earlier one within 8 s, 10 of them likely calls and 16 clear ones. Without them:
+Likely calls, no late copies: 7 encounters with both kinds of pairs, 61 after .6 to 2.5 s and 227 after 2.5 to 10 s
+   from the same direction 58% (37 to 93) after short pauses, 75% (60 to 85) after long ones, step +16 points (-14 to 36). All pairs alike, whatever the encounter: 24 of 61 (39%) and 182 of 250 (73%). Calls 1 to 5 minutes apart: 6% of 4692
+Clear calls, no late copies: 8 encounters with both kinds of pairs, 120 after .6 to 2.5 s and 308 after 2.5 to 10 s
+   from the same direction 67% (52 to 83) after short pauses, 75% (64 to 84) after long ones, step +8 points (0 to 15). All pairs alike, whatever the encounter: 56 of 120 (47%) and 210 of 308 (68%). Calls 1 to 5 minutes apart: 8% of 8527
 Likely calls, one direction is up to 0.15 ms: 8 encounters with both kinds of pairs, 64 after .6 to 2.5 s and 253 after 2.5 to 10 s
    from the same direction 50% (26 to 88) after short pauses, 52% (40 to 65) after long ones, step +3 points (-32 to 30). All pairs alike, whatever the encounter: 21 of 64 (33%) and 133 of 253 (53%). Calls 1 to 5 minutes apart: 3% of 4864
 Likely calls, one direction is up to 0.6 ms: 8 encounters with both kinds of pairs, 64 after .6 to 2.5 s and 253 after 2.5 to 10 s

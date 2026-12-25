@@ -44,10 +44,24 @@ def rules(R):
     return likely, lambda r: "double" not in r["flags"].split() and float(r["sharp_db"] or 0) >= rules.db and float(r["delay_sd_ms"]) <= rules.ms
 
 
+def late(R):
+    """Rows that repeat a row of the 8 s before click by click at one lag, all clicks but one, within 3 ms: far whales come back from the sea floor after 1.5 s and more, from the same direction. T-1539 marks echoes up to 1.5 s."""
+    by, o = defaultdict(list), set(); [by[r["encounter"]].append((float(r["start"]) + np.r_[0, np.cumsum([float(g) for g in r["gaps_ms"].split()])] / 1e3, r["start"])) for r in R]
+    for e, v in by.items():
+        v.sort(key=lambda x: x[0][0])
+        for j, (b, name) in enumerate(v):
+            for a, _ in v[:j]:
+                x = b[None] - a[:, None]
+                if b[0] - a[0] <= 8 and any((np.abs(x - q).min(1) <= .003).sum() >= max(4, min(len(a), len(b)) - 1) for q in x[x > .02]): o.add((e, name)); break
+    return o
+
+
 def main():
     R, E = tables(); likely, clear = rules(R); P, far = pairs(R, E, likely); both = count("Likely calls (the rule of the card of T-1539)", P, far); big = max(both, key=lambda e: len(both[e][0]) * len(both[e][1]) / (len(both[e][0]) + len(both[e][1]))); count(f"Without the biggest encounter, {big}", P, far, big)
     for e, (a, b) in sorted(both.items()): print(f"      {e}: {sum(a)} of {len(a)} and {sum(b)} of {len(b)}")
     P2, far2 = pairs(R, E, clear); count(f"Calls by their clearness alone ({rules.db:.0f} dB or more, delay steady to {rules.ms:.3f} ms)", P2, far2); count(f"The same without {big}", P2, far2, big)
+    L = late(R); first = lambda ok: lambda r: ok(r) and (r["encounter"], r["start"]) not in L; print(f"{len(L)} of {len(R)} rows repeat an earlier one within 8 s, {sum(likely(r) for r in R if (r['encounter'], r['start']) in L)} of them likely calls and {sum(clear(r) for r in R if (r['encounter'], r['start']) in L)} clear ones. Without them:")
+    count("Likely calls, no late copies", *pairs(R, E, first(likely))); count("Clear calls, no late copies", *pairs(R, E, first(clear)))
     for same in (.15, .6): count(f"Likely calls, one direction is up to {same} ms", *pairs(R, E, likely, same))
     print("By pause, likely calls, all pairs alike:"); [print(f"   {a:4.1f} to {b:4.1f} s: {sum(s for _, p, s in P if a <= p < b)} of {sum(a <= p < b for _, p, _ in P)}") for a, b in ((0, .6), (.6, 1.5), (1.5, 2.5), (2.5, 4), (4, 6), (6, 10), (10, 30))]
 

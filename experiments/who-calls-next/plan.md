@@ -190,3 +190,8 @@ Now the voices are compared, with [next.py](next.py) as it stands here.
 - **Lines added** to [beside.py](beside.py): how many other calls there are within a minute of a pair, at the recorders and off Dominica. They were written to see whether many whales at once hide the rule. They do not.
 - **Cells left empty** in [encounters.csv](encounters.csv): the share of an encounter whose voices are too weak to be a scale. There stood numbers without a meaning. No count reads these cells.
 - **Added:** [steps.png](steps.png), which draws the table on top of the page from the outputs, and [known-recordings.csv](known-recordings.csv), the checksums of the 395 minutes off Hawaii. They are the same as in the lists of T-1539.
+
+*Note of 21:00 UTC, 25 December 2026, after the count.* None of this has a vote, and no rule was changed.
+
+- **The silence around a call.** @solucas1 [asked](https://github.com/DenisSergeevitch/whales2human/pull/3086#issuecomment-8076127866) whether our rule of .6 s without a like click could remove a step like Dominica's, and counted that it does not. [dominica.py](dominica.py) now counts the same by its own way and finds the same numbers.
+- **Late echoes.** [beside.py](beside.py) now asks whether a next call is the call before once more, and [direction.py](direction.py) counts off Hawaii without the 24 rows that repeat an earlier one. We looked at this after we had found such echoes, 1.5 s late, in the sound of 4 September 2017.

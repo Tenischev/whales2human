@@ -39,6 +39,8 @@ How much of its voice would a caller have to lose? One that clicks alone keeps 0
    0.55: the same whale next in 96% after long pauses, step +31 points (+7 to +55), undecided
    0.50: the same whale next in 118% after long pauses, step +52 points (+25 to +89), undecided
 
+Is the next call the call before once more? Next calls .6 to 10 s later that repeat it click by click: 0 of 805 in the Pacific, 5 of 1715 in the Gulf
+
 Can a caller keep its voice for minutes? In 9 encounters calls 1 to 5 minutes apart have more than half of the likeness of two halves, perhaps because one whale calls there: 0.60 (396 pairs), next calls after short pauses 0.76 (19 pairs), after long ones 0.63 (20 pairs)
 
 Next calls by likeness, in parts of what two halves have (only pairs whose halves have .3 or more, in encounters that count)

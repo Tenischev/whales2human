@@ -24,3 +24,7 @@
    sw119b: +27 points (11 and 66 pairs)
    sw133a: -17 points (2 and 29 pairs), too few
    sw134a: +47 points (7 and 18 pairs)
+Silence around a call, calls of 5 to 9 clicks. The shortest pause between two calls of one whale is 0.81 s
+   all calls: 3187 calls, the same role next in 33% of 542 short and 70% of 1567 long pairs, step +37 (+29 to +43, whole tags drawn)
+   no call of the same whale within .6 s: 3187 calls, the same role next in 33% of 542 short and 70% of 1567 long pairs, step +37 (+29 to +43, whole tags drawn)
+   no call of any whale within .6 s: 1434 calls, the same role next in 52% of 165 short and 88% of 840 long pairs, step +36 (+26 to +53, whole tags drawn)
