@@ -1,0 +1,116 @@
+# Plan · Names for callers: does the pause tell who calls next in the Pacific?
+
+@Tenischev with Claude Code (Claude Opus 5.6) · 25 December 2026, 17:50 UTC · fixed before two calls of the Pacific were compared by their voices, and before any of the new recordings was opened
+
+## The question
+
+Off Dominica the pause before a call tells who makes it ([T-1268](../../theories/current/shared-pause.md)). After less than 2.5 s it is mostly another whale, after more than that mostly the same one. The callers there are labels given by people, and that page says what is missing: "Annotators may have used timing to split roles". It asks for a test of the 2.5 s step on new recordings with callers that are known in another way.
+
+**We know the callers by their voice.** A click of a sperm whale is a row of pulses, because the sound runs back and forth in the head. Copies off the ground and the surface come on top. So the first 7 thousandths of a second after the main pulse differ from caller to caller. We call this row the *voice*. It knows nothing of the pauses.
+
+**Does the same whale call next more often after a pause of 2.5 to 10 s than after one of .6 to 2.5 s?** With the limits of this plan the table behind T-1268 says yes: the same role calls next in 31% after short pauses and in 67% after long ones (676 and 1,649 pairs, calls of four clicks or more), a step of +36 points ([dominica.py](dominica.py)). It is above 0 on all 15 tags that have five pairs or more of both kinds (+6 to +94).
+
+The acoustic event is a call, the outcome is who makes the next one. The unit is the encounter. No answer of a listener can be shown this way, so no check of the progress bar is at stake.
+
+## What was seen before this plan
+
+**The Gulf, all of it known sound.** Voices were made up and tuned there, on the 4,202 calls of [T-2871](../../theories/failed/gulf-fast-start.md) ([gulf.csv](gulf.csv), 4,077 of them with a voice, 75 left out as echoes): the window of 1.5 to 6.6 ms, the smoothing, the likeness. The measure for this was how well one half of a call finds the other half, not who calls next. One half finds its own call in 95 of 100 tries against another call at the same moment and in 97 against one of another day. Then we looked at who calls next there:
+
+| Pause | Next calls | Likeness, two halves of a call = 1 | One whale alone | The same whale |
+| --- | ---: | ---: | ---: | ---: |
+| .6 to 1.5 s | 232 | .57 | .84 | 57% (47 to 67) |
+| 1.5 to 2.5 s | 388 | .56 | .82 | 57% (50 to 65) |
+| 2.5 to 4 s | 418 | .53 | .81 | 54% (47 to 60) |
+| 4 to 6 s | 297 | .48 | .78 | 47% (37 to 55) |
+| 6 to 10 s | 380 | .43 | .75 | 41% (33 to 47) |
+
+*How to read it:* the column "one whale alone" is what a whale keeps of its own voice over such a pause. The last column puts the likeness between that and the likeness of calls that are minutes apart (.22).
+
+- **By the count of this plan the Gulf shows no step like Dominica's:** 58% after short pauses, 45% after long ones, −13 points (−20 to −6), 60 encounters.
+- **A trap that we nearly fell into.** At first we compared calls with the halves of one call. Then every longer pause looked as if another whale called. But one whale that clicks alone also sounds less like itself after a few seconds: it keeps .84 of its likeness over a second and .75 over eight. Half of the fall comes from this. Rule D takes it out.
+- Calls 1 to 5 minutes apart are less alike than two calls at the same moment, which are two whales for sure (.22 against .26, 42 pairs). Calls of other days have .07. So the place that callers share adds little.
+
+**The Pacific.** Five recorders of [T-2994](../../theories/current/deep-callers.md) with calls, its practice recorder `phr_a_04`, and `amsam_a_01`, which gets a second round there: their calls, times, gaps and loudness are known, and [T-2975](../../discoveries/distil-echoes.md) listened to 18 of them. For this plan we counted from the times alone how many calls follow each other: 275 after .6 to 2.5 s and 498 after 2.5 to 10 s at the first six, 25 and 83 off American Samoa. No two calls were compared by voice. The other 32 recorders: the times of calls in copies at 10 kHz, from [T-2639](../../theories/current/pacific-fast-start.md). Many of those are humpback song and mooring noise, as that page says.
+
+**Our bet:** no step like Dominica's.
+
+## Recordings
+
+NOAA Pacific Islands Fisheries Science Center, *Pacific Islands Passive Acoustic Network (PIPAN) 200 kHz Data*, [doi:10.25921/69ge-bc95](https://doi.org/10.25921/69ge-bc95), CC0 1.0, folder `pifsc/audio/pipan_200` of the public bucket `noaa-passive-bioacoustic`.
+
+1. **Already read** for T-2994: `phr_b_13`, `phr_b_15`, `phr_b_16`, `hawaii_k_33`, `hawaii_k_36` with all calls of its second pass ([whole.csv](../deep-callers/whole.csv), 1,770 calls), and `amsam_a_01` with all calls of its first pass (2,202).
+2. **New** ([read.py](read.py)): all recorders of T-2639 that this collection also holds at full quality, 33 of 51 ([recorders.csv](recorders.csv)), in the order of the number of their calls at 10 kHz. We read the four-minute stretches in which such a call lies, 3,055 of them, and at `phr_a_04` also those of the practice run. While a stretch holds something like a call (a hint, rule C of T-2994), the stretches on both sides are read too, also across files.
+3. **End:** when the list is done, or at 21:00 UTC on 25 December. Recorders that are not finished then are dropped, by the order of the list. While reading we look only at how many calls there are.
+
+## Rules
+
+**A. Calls:** rules A to C of [T-2994](../deep-callers/plan.md), with the same program. A call has 5 to 9 clicks and stands alone: no click of its shape and loudness lies up to .6 s before its first or after its last click.
+
+**B. Voice** ([voice.py](voice.py)). The reader keeps 444 samples of each click at 50,000 samples a second. The main pulse is the largest one of samples 24 to 95. Take 20 samples before it to 400 after it. Match them with their own first 80 samples (the outer 12 on either side faded with half a Hann window) at shifts of 0 to 339 samples, and divide by the value at shift 0. Take the mean over the odd clicks of a call, and over the even ones. Of each mean the envelope (analytic signal), a running mean of 5 samples, the natural logarithm of it plus .001, less its running mean over 81 samples. The voice is what this curve shows at 128 delays from 1.50 to 6.58 ms, in steps of .05, 0 for all that is below. So every call has two voices, an odd and an even one.
+
+**C. Likeness.** Take the mean from a voice and scale it to length 1. The likeness of two calls is the mean of two products: odd of the first with even of the second, and the other way round. The likeness of two halves is the product of the two voices of one call, not below 0. A group of pairs is given *in parts of what two halves have*: the sum of the likenesses over the sum of the roots of (halves of the first × halves of the second).
+
+**D. One whale alone** ([alone.py](alone.py)). A run of 12 or more clicks in the stretches that were read: each click .2 to 1.6 s after the last one, within 6 dB of their running level (a fifth of the new one, four fifths of the old), gaps that change by a factor of .7 to 1.43 at most, nothing between them but clicks 10 dB weaker or less than 60 ms after a click of the run. All pairs of groups of five clicks that do not overlap are compared like calls, by the silence between them: .6 to 1.5, 1.5 to 2.5, 2.5 to 4, 4 to 6 and 6 to 10 s. For each run and class the mean, then over all runs the sum of the likenesses over the sum of the roots. This is what one whale *keeps*. These whales mostly hunt and swim on, and they click during the silence that we compare over. So callers may keep more, hardly less.
+
+**E. Echoes out.** Two calls that start within .5 s are one call and its echo if at least four clicks, and all but one of the shorter call, stand at one lag within 1.5 ms ([who.py](../distil-echoes/who.py), T-2975). The later one is left out.
+
+**F. Next calls.** Calls less than 6 h apart at one recorder are an encounter. The next call is the one that starts next. The pause runs from the last click of a call to the first click of the next one. *Short:* .6 up to 2.5 s. *Long:* 2.5 up to 10 s. Under .6 s the finder cannot hear two calls of one whale (rule A), so these are left out.
+
+## The count ([next.py](next.py))
+
+1. Encounters with both kinds of pairs count, with the weight ab/(a + b) for a short and b long pairs, at most 5.
+2. In each the mean likeness and the mean root of the halves, for short pairs, long pairs and all pairs of calls 1 to 5 minutes apart. Over the encounters the sums with these weights give r (short or long) and o (minutes apart), in parts of what two halves have.
+3. k is what one whale keeps (rule D) over the pauses of these pairs, each pair by its class.
+4. **The same whale calls next** in the share (r − o) / (k − o). The *step* is the share after long pauses less the share after short ones.
+5. *Limits:* 2.5% and 97.5% of 10,000 drawings of whole encounters, each with one of 200 drawings of the runs of rule D.
+6. *The flat reading:* the same with k of the short pauses for both, as if a whale kept its voice over ten seconds as well as over one.
+
+The truth lies between the two readings. So each verdict must hold in the one that goes against it:
+
+| Verdict | Condition |
+| --- | --- |
+| **As off Dominica** | the lower limit of the step is above 0 in the flat reading |
+| **No step like the one off Dominica** | the upper limit of the step is below +18 points, half of Dominica's, with rule D |
+| **Undecided** | anything else, or fewer than 12 encounters with both kinds of pairs |
+
+If the upper limit is below 0 as well, the page says so: after a long pause more often another whale. The second program has to come to the same verdict, else it is undecided.
+
+## The blind look
+
+Pieces of the clicking of one whale can pass for calls, and then "the same whale goes on" is no finding. 120 pairs by lot, 60 short and 60 long, at most three of a kind from an encounter, give up to 240 calls. Each is shown alone, in an order drawn by lot, without date, place, pause or partner, as in T-2994. The agent writes "call" or "not". The words go online before the count. We print the share of "not" for short and for long pairs, the count without the calls that were struck out, and the count that is left if every recorder with more than a third of "not" is dropped.
+
+## Second program
+
+Written from this text, not from our programs. It reads the sound around every call of a short or long pair from the archive again, with a filter of its own (3 to 22 kHz), finds the clicks near the given times itself and takes as voice the plain envelope of each click in dB from 1.5 to 6.6 ms after its main pulse, without matching. Encounters, pairs, weights, shares and limits are its own code. Runs of rule D it reads for 300 whales by lot.
+
+## What could this study detect?
+
+We put callers into the real times of the 2,496 calls of the recorders of T-2994 (five recorders and `phr_a_04`, without American Samoa) by lot, with likenesses drawn from the Gulf ([plant.py](plant.py), 200 tries each). The limits are 13 points either way.
+
+| If the truth were | step | the count says |
+| --- | ---: | --- |
+| as off Dominica | +36 | "as off Dominica" in 99 of 100 |
+| as there, but our finder misses half of the calls | +28 | "as off Dominica" in 90 |
+| half of Dominica's step | +18 | "as off Dominica" in 57, "undecided" in 40 |
+| no step | 0 | "no step" in 74, "undecided" in 26 |
+| as in the Gulf | −13 | "no step" in 100 |
+
+Our finder misses calls. If only 35 of 100 calls are heard, the step off Dominica still is +24 points (.35 and .59, from the same table with calls taken out by lot). The new recorders add pairs. Before any voice is opened we print this table again with the times of all calls of the test.
+
+## Strongest rivals
+
+- **The place and not the whale.** Whales in one place share the copy off the ground. Then two calls at the same moment, two whales for sure, would be nearly as alike as next calls. We print both.
+- **A voice changes with time.** Rule D, and two readings that bracket the truth. We also say how fast a caller would have to change for the verdict to fall.
+- **One whale alone in an encounter** can show no step. We print the count without encounters whose calls 1 to 5 minutes apart have more than half of the likeness of two halves.
+- **Missed calls** make a step smaller, see above.
+- **Whales of one size** look like one whale. That lifts the share after short and long pauses alike.
+
+## What we show, whatever comes out
+
+The table by pause as above, all pairs alike. By place. Without the biggest encounter. The step of every encounter in the picture, none left out. Two calls at once, other days. Every recorder that was read, with its number of calls, also those with none. Every call with the reason why it counts or not. How well the voice works in the Pacific: how often one half of a call finds the other half. And one evening with names: every call a dot, a row for each voice, without a vote, saying that a name holds for minutes and not for days. SHA-256 of every recording that holds a call of a pair that counts.
+
+**One question has a vote.** Everything else is there to read and to doubt.
+
+## How to run it
+
+`work.py WORK` puts everything into one folder. There: `read.py OUT 16` (new sound), `voice.py make KEEP calls.csv voices.csv 50000`, `alone.py KEEP 50000 alone.csv deployment ...` for what was read before, `plant.py calls.csv`, `next.py calls.csv voices.csv alone.csv looks.csv`. Python 3 with numpy, scipy, numba and soundfile.

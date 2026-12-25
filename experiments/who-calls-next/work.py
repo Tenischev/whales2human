@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Puts the programs and lists together that this test runs.
+
+    python3 work.py WORK        fills the folder WORK. Then run everything there
+
+The reader comes from ../deep-callers, the finder of echoes from ../distil-echoes. seeds.csv: the times of the calls that copies at 10 kHz had shown (../pacific-fast-start/calls.csv) at every recorder of recorders.csv, and the calls of the practice recorder of ../deep-callers (practice.csv).
+"""
+import csv, pathlib, shutil, sys
+
+HERE = pathlib.Path(__file__).resolve().parent; work = pathlib.Path(sys.argv[1]); work.mkdir(parents=True, exist_ok=True)
+for p in ("deep-callers/whale.py", "distil-echoes/who.py", "gulf-fast-start/cards.py", "gulf-fast-start/score.py", "deep-callers/deployments.csv"): shutil.copy(HERE.parent / p, work / pathlib.Path(p).name)
+for p in [*HERE.glob("*.py"), *HERE.glob("*.csv")]: shutil.copy(p, work / p.name)
+name = {r["recorder"]: r["deployment"] for r in csv.DictReader(open(HERE / "recorders.csv"))}; S = [(name[r["recorder"]], r["utc"]) for r in csv.DictReader(open(HERE.parent / "pacific-fast-start" / "calls.csv")) if r["recorder"] in name] + [(r["deployment"], r["clock"]) for r in csv.DictReader(open(HERE / "practice.csv"))]
+with open(work / "seeds.csv", "w", newline="") as f: W = csv.writer(f, lineterminator="\n"); W.writerow(["deployment", "clock"]); W.writerows(S)
+print(len(S), "seeds,", len(list(work.glob("*.py"))), "programs in", work)
