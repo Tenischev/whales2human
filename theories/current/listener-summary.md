@@ -45,6 +45,8 @@ Most near companions hunt in the same minutes (+.39, [T-1351](hunt-together.md))
 | A planted startle after 30 of 100 remarks of people, in 87% ([sudden move](nod-control.md)) | People who nod: found in only 1% of samples ([the same test](nod-control.md)) and in 6 of 100 ([alike moves](alike-control.md)) |
 | A planted 40° turn after codas with a slow opening ([turn](injected-response.md)) | A planted 20° turn after every such coda: found in 0 of 200 ([the same test](injected-response.md)) |
 
+**A control where hearing is certain.** *Added 25 December 2026 in [#2814](https://github.com/DenisSergeevitch/whales2human/pull/2814):* for hunting beaked whales the companions were counted on the listener's own tag. One more of them foretells less than 0.15 SD of change in the listener's depth in the next minute. For its pauses that holds only just, and its click level is undecided ([T-2814](../failed/heard-company.md)).
+
 ## These are not hundreds of separate answers
 
 Of 318 pages picked by topic and title and read in full, 303 ask the question at least in part: 131 after buzzes, 108 after codas. **275 of the 303 (91%) use, at least in part, the Dominica tags of 2014 to 2016 or the Norwegian tags.** 56 name one and the same table, of four pairs tagged in 2019.
