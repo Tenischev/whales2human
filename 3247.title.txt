@@ -1,0 +1,1 @@
+[T-3247] Does the echo off the ground tell who made the call? It marks the place, but that it names the whale is not shown (Pearl and Hermes Reef, planned test, main rule failed)
