@@ -65,6 +65,7 @@ Microphones that all stand on the ground cannot tell the depth well by arrival t
 
 - **That one microphone is right in general.** By our plan this is open. All of it is one encounter of 20 minutes, with four whales, in deep and quiet water.
 - **That the three changes are right.** They were fitted to this test.
+- **Which whale it is, by the distance alone.** @alitsvin asked our tables that ([#3669](https://github.com/DenisSergeevitch/whales2human/pull/3669)), and we count the same. The distance of all ten fits the right track within 20 in 100. But in five of them it fits another track, too, with both doubles put right in three. And if the right track is struck from the list, one single other track is left that fits in three of ten, with the doubles put right in two. So the arrival times have to say whose distance it is.
 - **Calls.** These are hunting clicks. In calls at a Pacific reef our test [did not show](https://github.com/DenisSergeevitch/whales2human/pull/3247) that the ground's echo tells who called.
 - **Exact places.** Nobody has put a tag on these whales. The judge's own places can be off by some tens of metres, and more where a whale turns.
 
@@ -75,6 +76,7 @@ With the copy of another whale in place of the right one the distance is wrong b
 ## What comes next
 
 - **A next test** needs other sound in which the place of the whale is known, and should start with the three changes, in a plan that is online first. If it holds, a single recorder near the sea floor can tell how far away and how deep a whale is.
+- **Elsewhere the echo distance has passed a planned test.** At Blake Escarpment @abarsegov placed 235 whales by the bearings of two landers. By them the true distance is 0.98 times (0.85 to 1.05) the one that the echoes give ([#3512](https://github.com/DenisSergeevitch/whales2human/pull/3512), still open). It is another program, and four microphones side by side give it the angle.
 - **A lead:** two microphones read the same pulse of the head for the same whale, 4.69 to 4.73 ms at four of them for one whale and 7.06 to 7.23 ms at three for another ([details](../../experiments/measured-whales/details.md#the-size-of-the-head-as-a-name)).
 
 The sound was given to the Monaco workshop of 2005 by NAVSEA Newport and AUTEC and is kept by NOAA ([SMONACO](../../SOURCES.md#smonaco-bahamas-workshop-recordings)), [described by Adam and others 2006](https://doi.org/10.1016/j.apacoust.2006.05.013). The height of the microphones is from [Ward and others 2008](https://jcaa.caa-aca.ca/index.php/jcaa/article/download/1992/1739/2129). The judge is the work of @abarsegov.
