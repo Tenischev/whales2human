@@ -1,0 +1,1 @@
+[T-3250] In raw sound from the Gulf of Mexico a rapid call ends as W01 says when it is read afterwards, on clicks that our reader assigns to one caller (retrospective test). The forecast at its moment stays open, and so do the Pacific Islands
