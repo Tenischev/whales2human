@@ -1,6 +1,6 @@
 # Details: who calls next in the Pacific, by voice
 
-What stands behind the [page](../../theories/current/who-calls-next.md) and would make it too long: the calls pause by pause, the check in four counts, every encounter, every call and every recorder with a reason, and all that speaks against it. The other pictures are on the page. 25 December 2026, @Tenischev with Claude Code (Claude Opus 5.6), [#3086](https://github.com/DenisSergeevitch/whales2human/pull/3086). [Plan](plan.md) · [Replay](../README.md#who-calls-next-in-the-pacific-by-voice)
+What stands behind the [page](../../theories/current/who-calls-next.md) and would make it too long: the calls pause by pause, the check in twelve counts, every collection in three ways of counting, every encounter, every call and every recorder with a reason, and all that speaks against it. The other pictures are on the page. 25 December 2026, @Tenischev with Claude Code (Claude Opus 5.6), [#3086](https://github.com/DenisSergeevitch/whales2human/pull/3086). [Plan](plan.md) · [Replay](../README.md#who-calls-next-in-the-pacific-by-voice)
 
 ## How to tell callers apart that nobody sees
 
@@ -30,15 +30,26 @@ What stands behind the [page](../../theories/current/who-calls-next.md) and woul
 
 | Calls | Pairs, short and long | By direction: short, long, step | By voice: short, long, step |
 | --- | ---: | --- | --- |
-| **likely calls, the rule** | 62 and 224 | 40%, 81%, **+41 (+23 to +56)** | 42%, 102%, **+60 (0 to +108)** |
-| the same without 19 July 2017 | 18 and 136 | 72%, 93%, +21 (0 to +51) | 50%, 116%, +65 (−36 to +141) |
-| clear calls | 116 and 273 | 53%, 78%, +25 (+9 to +37) | 22%, 95%, +73 (+37 to +107) |
-| the same without 19 July 2017 | 50 and 183 | 80%, 88%, +8 (−5 to +21) | 44%, 107%, +63 (+1 to +118) |
+| **likely calls, the rule** | 62 and 224 | 40%, 81%, **+41 (−1 to +49)** | 42%, 102%, **+60 (−25 to +104)** |
+| the same without 19 July 2017 | 18 and 136 | 72%, 93%, +21 (−6 to +45) | 50%, 116%, +65 (−36 to +114) |
+| clear calls | 116 and 273 | 53%, 78%, +25 (0 to +30) | 22%, 95%, +73 (+11 to +103) |
+| the same without 19 July 2017 | 50 and 183 | 80%, 88%, +8 (−4 to +17) | 44%, 107%, +63 (−4 to +114) |
+
+*Every pair counts the same here, and whole encounters were drawn by lot for the limits ([output](same_weight.txt)). Until 26 December this table had limits from stretches of five minutes ([output](known.txt)). For the likely calls they were narrower, +23 to +56 by direction and 0 to +108 by voice.*
 
 *Likely* calls are the ones to take by the card of T-1539. But a call becomes less likely there when more clicks come from its direction within three seconds, and that alone pushes the table towards Dominica's rule. So we also count *clear* calls, chosen by loudness and a steady direction only. *On 19 July* three groups called 7 km or more from each other ([T-1090](../../theories/failed/distant-groups.md)), so on that day a direction is a group and not a whale.
 
-- **Not passed.** 60 is 19 points from 41, and 15 were allowed. The plan says what follows from it, and that is the first sentence of this page. The rule did not ask how sure the two numbers are. That was careless, but it is the rule.
-- **The voices do not miss the step there.** They show a large one in all four rows, though in the first two the limits reach down to 0 or below. If the recorders had one like it, the voices should have seen it.
+**The same pairs in two other ways.** The plan did not say how much an encounter weighs in this check, and our program took every pair the same. This is what comes out otherwise:
+
+| Step by direction, step by voice | as in the test | every encounter the same |
+| --- | --- | --- |
+| **likely calls** | +25 (−2 to +42), +45 (−27 to +88) | +9 (−6 to +27), +13 (−27 to +52) |
+| the same without 19 July 2017 | +21 (−8 to +44), +45 (−35 to +95) | +5 (−10 to +25), +10 (−37 to +54) |
+| clear calls | +10 (0 to +19), +61 (+6 to +110) | +7 (−3 to +16), +63 (+14 to +110) |
+| the same without 19 July 2017 | +7 (−4 to +16), +60 (−4 to +114) | +4 (−5 to +14), +62 (+6 to +115) |
+
+- **Not passed.** 60 is 19 points from 41, and 15 were allowed. The plan says what follows from it, and that is the first sentence of this page. The rule did not ask how sure the two numbers are. That was careless, but it is the rule. With the weights of the test it is 20 points and not passed either. Only with every encounter the same the two lie 4 points apart, but there the limits by voice go from −27 to +52, and that says little.
+- **The voices do not hide a step.** In all twelve counts theirs is the larger one. So nothing here says that they would miss one like Dominica's at the recorders. How large the step off Hawaii is, they cannot say.
 - **A caller keeps its voice.** Two next calls from one direction are alike by .87 after 2.5 to 10 s (.79 to .95). For the recorders we had to borrow this number from whales that click alone, .79. With .87 the recorders would have 44% after long pauses instead of 51%. So a voice that fades does not hide the rule there.
 - **Why the voices go further, a guess made afterwards.** Two whales side by side share a direction. We took delays up to .3 ms apart for one direction, as [T-2686](../../discoveries/who-clicks.md) does. Looked at more closely, the clear calls say:
 
@@ -60,20 +71,46 @@ The echo off the sea surface comes later the deeper a whale is and the nearer. T
 | --- | ---: | ---: | ---: |
 | Pacific | 20 of 24 | 22 of 29 | 125 of 210 |
 | Gulf of Mexico | 6 of 8 | 15 of 27 | 10 of 249 |
+| both together | 26 of 32, 81% (63 to 92) | 37 of 56, 66% (45 to 79) | 135 of 459 |
 | both, only where an echo comes after 40 ms or more | 10 of 12 | 10 of 27 | 8 of 290 |
 
-Whales near the surface nearly all have the same short delay, and so 125 of 210 calls that are minutes apart agree in the Pacific as well. The last row leaves them out. There too the quick next call comes from the place of the last one, in 10 of 12 cases. Two whales side by side at one depth would look the same.
+The step of both together is −15 points (−37 to +4), every pair the same. Whales near the surface nearly all have the same short delay, and so 125 of 210 calls that are minutes apart agree in the Pacific as well. The last row leaves them out. There too the quick next call comes from the place of the last one, in 10 of 12 cases. Two whales side by side at one depth would look the same.
 
-## Why do two collections of one ocean differ?
+## Every collection in three ways of counting
 
-We do not know. This is what it could be:
+Some encounters have more than a hundred pairs, others two. So one has to say how much each of them weighs. The plan says: an encounter with a short and b long pairs weighs ab / (a + b), at most 5, and that is what ten pairs of each kind give. Two other ways stand beside it here. Whole encounters were drawn by lot for all limits ([program](same_weight.py), [output](same_weight.txt)).
+
+| The step, in points | as in the test | every encounter the same | every pair the same |
+| --- | ---: | ---: | ---: |
+| Dominica, labels given by people, 21 tags | +36 (+26 to +46) | +33 (+21 to +46) | +36 (+31 to +41) |
+| **Pacific recorders, by voice: the test,** 27 encounters | **−14 (−32 to +2)** | −11 (−37 to +12) | −11 (−30 to +1) |
+| Gulf of Mexico, by voice, 60 encounters | −13 (−20 to −6) | −3 (−16 to +12) | −10 (−17 to −3) |
+| **Off Hawaii, by direction, likely calls,** 64 and 253 pairs, 8 encounters | **+15 (−15 to +34)** | −3 (−23 to +18) | +34 (−10 to +43) |
+| the same without 19 July 2017, 18 and 151 pairs | +10 (−22 to +36) | −8 (−27 to +14) | +13 (−14 to +38) |
+| Off Hawaii, by direction, clear calls, 126 and 314 pairs, 8 encounters | +7 (−2 to +15) | +4 (−4 to +13) | +20 (−2 to +25) |
+| the same without 19 July 2017, 55 and 211 pairs | +4 (−5 to +13) | +2 (−6 to +11) | +5 (−5 to +15) |
+
+- **At the recorders the answer does not hang on it.** The plan's line for "no step like the one off Dominica" is an upper limit below +18, half of Dominica's step. All three ways keep to it, in the Pacific and in the Gulf.
+- **Off Hawaii it does.** The step goes from −3 to +34. 46 of the 64 quick next calls and 102 of the 253 late ones come from 19 July 2017. No way of counting has a lower limit above 0. And by the plan an answer needs 12 encounters, there are 8.
+- **Off Dominica** two tags of one day can hear the same whales. With whole days instead of tags, 14 of them, the step is +38 (+27 to +51).
+
+## Do two collections of one ocean differ?
+
+**That is open.** By direction the step off Hawaii is larger than the one by voice at the recorders, by this much:
+
+| Calls off Hawaii | as in the test | every encounter the same | every pair the same |
+| --- | ---: | ---: | ---: |
+| likely | +29 (−5 to +55) | +8 (−23 to +41) | +45 (0 to +65) |
+| clear | +20 (+3 to +40) | +15 (−9 to +43) | +31 (+5 to +50) |
+
+Two of the six lower limits lie above 0, both with the clear calls. So it leans to "they differ", but it does not settle it. If they do, we do not know why. This is what it could be:
 
 - **The whales.** Off Hawaii 8 encounters of 2017 have both kinds of pairs, at the recorders 27 encounters of 2010 to 2024. They can be other whales, other clans, or the same ones on another day.
 - **How many call at once?** That does not seem to be it. Where many whales call, the next call after a long pause is more often another whale's, and that would hide the rule at the recorders. But in their quiet minutes, with at most 3 other calls within a minute, it shows least of all: 68% and 44%, step −24 (−53 to −2) ([output](beside.txt)).
 - **The way to find calls.** Off Hawaii a call is a row of four clicks or more from one direction, and the card of T-1539 says that many are missed. At the recorders a call has 5 to 9 clicks and .6 s of silence around it. Neither of the two hides a step like Dominica's, as @solucas1 [counted there](https://github.com/DenisSergeevitch/whales2human/pull/3086#issuecomment-8076127866) and we counted again ([output](dominica.txt)). With calls of 5 to 9 clicks it is +37 (+29 to +43). By the labels no whale calls twice within .6 s, so our silence drops nothing there. And with silence from every whale, which is harder than our rule, it is still +36 (+26 to +53). What the labels cannot show is a call that our program lost because hunting clicks or an echo came too close.
 - **Late echoes?** The sea floor sends the call of a far whale back seconds later, and that would pass for the same whale calling again. So we laid each next call on the one before it. None of 805 repeats it click by click in the Pacific, 5 of 1,715 do in the Gulf ([output](beside.txt)). Off Hawaii 24 of the 2,802 rows of T-1539 repeat an earlier one. Six of them came 1.5 s later on 4 September 2017, from the same direction, and only one of these is marked there as an echo. Without all 24 the two counts by direction alone move by one point ([output](direction.txt)).
 
-They differ both ways. By voice the same whale makes 65% of the quick next calls at the recorders and 22 to 50% off Hawaii. Of the late ones it makes 51% at the recorders and nearly all off Hawaii.
+By voice alone, every pair the same, the same whale makes 59% of the quick next calls at the recorders and 22 to 50% off Hawaii. Of the late ones it makes 48% at the recorders and nearly all off Hawaii. But off Hawaii the limits of these shares are very wide.
 
 ## Every encounter
 
@@ -148,7 +185,7 @@ No call in what we read: `kauai_a_01` (3386 min), `phr_a_05` (1795 min), `howlan
 ## How it was checked
 
 - **Plan first.** Question, rules and programs were public at 17:50 UTC on 25 December 2026, before two calls of the Pacific were compared by voice and before any of the new recordings was opened. The words of the blind look went online at 18:45, the count ran at 18:47. The rule for the direction and the rule for the check came after the count, but before the look that each is for. All changes are dated notes in the [plan](plan.md).
-- **A second program,** written from the plan and not from the first one. It read the sound of 2,290 calls and 300 whales again and makes the voice in a simpler way. The same verdict ([output](recount.txt)).
+- **A second program,** written from the plan and not from the first one. It read the sound of 2,290 calls and 300 whales again and makes the voice in a simpler way. 28 encounters, 287 and 499 pairs, 67% and 52%, step −15 (−26 to −5): the same verdict ([output](recount.txt)).
 - **A blind look.** 265 calls as pictures in an order drawn by lot, without date, place or pause. The agent took 35 of them for no call. Without these the step is −19 (−38 to −4). Three recorders lost their vote by it, and with them in it is −14 (−33 to +1) ([output](next.txt), [the pictures](look/)).
 - **What the test can detect.** With callers put into the real times by lot a step like Dominica's would have been found in 99 of 100 tries, half of it in 53 ([output](plant.txt)).
 - **SHA-256 of every recording behind the count** is in [recordings.csv](recordings.csv), 312 files, and of the 395 minutes of the check in [known-recordings.csv](known-recordings.csv). Five weigh most: `PHR_A_04_110618_145000`, `_133500`, `_141230`, `_152730` and `PHR_B_16_240626_211230` hold 230 of the 1,189 calls that count.
@@ -157,6 +194,7 @@ No call in what we read: `kauai_a_01` (3386 min), `phr_a_05` (1795 min), `howlan
 
 - **The check was not passed.** See above. Until the voices are tried on more callers that are known, nobody should lean on the size of a step here.
 - **One reef.** 24 of the 27 encounters come from Pearl and Hermes Reef. The same whales may be in several of them.
+- **What this page said before.** Until 26 December it said that the rule shows off Hawaii, +41 (+23 to +56). See [three ways of counting](#every-collection-in-three-ways-of-counting). The plan had fixed the weights of the test for the count by direction, and its note of 25 December, 19:15 UTC, has the number: +15 (−15 to +34), undecided.
 - **Few encounters carry it.** By day there are 26. Without the biggest encounter the step is −15 (−33 to +1).
 - **Loud calls show no step at all.** Of 28 dB or more over the noise: −1 (−15 to +14). Fainter ones: −30 (−60 to −5). So we do not say that a quick call is more often the same whale's. We only say that Dominica's rule does not show.
 - **Pieces of clicking that pass for calls** would say "the same whale goes on". The blind look took 13 of 100 out and nothing changed.

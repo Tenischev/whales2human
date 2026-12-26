@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """The four pictures of the page.
 
-    python3 pictures.py calls.csv voices.csv alone.csv looks.csv [dswp-2014-2016-retagged-maor-2025.csv]      after beside.py
+    python3 pictures.py calls.csv voices.csv alone.csv looks.csv [dswp-2014-2016-retagged-maor-2025.csv]      after beside.py and same_weight.py
 
 next-calls.png   every next call after .6 to 10 s
 encounters.png   the step of every encounter, and with source S19A of SOURCES.md that of every tag off Dominica
 evening.png      the ten minutes with the most calls, a row for each voice
-steps.png        the table on top of the page, read from next.txt, recount.txt, gulf.txt, place.txt, beside.txt and known.txt
+steps.png        the table on top of the page and the check, read from same_weight.txt
 """
 import csv, datetime, pathlib, re, sys
 import numpy as np
@@ -74,16 +74,18 @@ def evening(C):
 
 
 def steps():
-    """The share of the same whale after short and after long pauses in every collection, as the outputs give them."""
-    n = r"(-?\+?\d+)%?"; lim = rf"\({n} to {n}[^)]*\)"; text = lambda f: pathlib.Path(f).read_text(); one = lambda f, p, k=0: [float(v) for v in re.findall(p, text(f), re.S)[k]]
-    test = rf"after a short pause in {n} {lim}, after a long one in {n} {lim}\s+step {n} points {lim}"; known = rf": {n} {lim} after short pauses, {n} {lim} after long ones, step {n} {lim}"; q = one("recount.txt", rf"calls next: {n} after short pauses, {n} after long ones\s+step {n} points {lim}")
-    R = [("Dominica", "labels given by people", one("beside.txt", rf"four clicks or more: the same role next in {n} after short pauses {lim} and in {n} after long ones {lim}, step {n} points {lim}")), ("Recorders of the Pacific", "by voice: the test", one("next.txt", test)), ("the same", "by voice, second program", [q[0], np.nan, np.nan, q[1], np.nan, np.nan, *q[2:]]), ("Recorders, Pacific and Gulf", "by the place of the caller", one("place.txt", rf"after a short pause \d+ of \d+, {n} {lim}, after a long one \d+ of \d+, {n} {lim}, step {n} points {lim}", 1)), ("Gulf of Mexico", "by voice, sound we knew", one("gulf.txt", test)), ("Off Hawaii", "by direction: the check", one("known.txt", "by direction" + known)), ("the same", "by voice", one("known.txt", "as in the count" + known))]
-    fig, ax = plt.subplots(figsize=(10.4, 5.6)); fig.subplots_adjust(.29, .11, .82, .8); ax.set_xlim(0, 112); ax.set_ylim(len(R) - .4, -.75); ax.set_xticks(range(0, 101, 25)); ax.set_xticklabels([f"{v}%" for v in range(0, 101, 25)]); ax.set_yticks([]); ax.grid(axis="x", color=GRID, lw=.8); plain(ax)
-    for y, (where, how, (a, a0, a1, b, b0, b1, s, s0, s1)) in enumerate(R):
-        bold = "bold" if "test" in how else "normal"; ax.plot((a, b), (y, y), color=BASE, lw=5, solid_capstyle="butt", zorder=2); [ax.plot((max(0, u), min(112, v)), (y + d, y + d), color=c, lw=1.3, alpha=.75, zorder=3) for u, v, d, c in ((a0, a1, .2, ORANGE), (b0, b1, .3, BLUE)) if u == u]; ax.scatter((a, b), (y, y), s=95, color=(ORANGE, BLUE), zorder=4, edgecolor="white", lw=1.5)
-        ax.text(-3, y - .13, where, ha="right", va="center", fontsize=11, color=INK, fontweight=bold); ax.text(-3, y + .2, how, ha="right", va="center", fontsize=9.3, color=SOFT); ax.text(115, y - .13, f"{s:+.0f}", va="center", fontsize=12, color=INK, fontweight="bold"); ax.text(115, y + .2, f"{s0:+.0f} to {s1:+.0f}" if s0 else f"0 to {s1:+.0f}", va="center", fontsize=9.3, color=SOFT)
-    a, b = R[0][2][0], R[0][2][3]; ax.text(a, -.38, "short pause", ha="center", color=INK, fontsize=9.8); ax.text(b, -.38, "long pause", ha="center", color=INK, fontsize=9.8); ax.text(115, -.6, "step, points", color=SOFT, fontsize=9.3); ax.set_xlabel("how often the same whale calls next", fontsize=10.5)
-    fig.text(.02, .935, "The rule shows off Dominica and off Hawaii, not at the recorders", fontsize=14, fontweight="bold", color=INK); fig.text(.02, .865, "Dominica's rule: orange (after .6 to 2.5 s) far to the left of blue (after 2.5 to 10 s). Thin lines: 95% limits", fontsize=10.2, color=SOFT); save(fig, "steps.png")
+    """The share of the same whale after short and after long pauses in every collection, as same_weight.txt gives them. Below it the check: the same pairs off Hawaii, both ways."""
+    n = r"([-+]?\d+)"; lim = rf"\({n} to {n}\)"; T = pathlib.Path("same_weight.txt").read_text().split("\n\n")[1:]; of = lambda name, way: next([float(v) for v in m] for part in T if part.startswith(name) for m in re.findall(rf"^   {way} .* in {n}% {lim} after short pauses and in {n}% {lim} after long ones, step {n} {lim}", part, re.M))
+    known = "Off Hawaii, by {}, likely calls, the pairs of the check"; R = [("Dominica", "labels given by people", "Dominica, by the labels, whole tags"), ("Recorders of the Pacific", "by voice: the test", "Recorders of the Pacific, by voice"), ("Gulf of Mexico", "by voice, sound we knew", "Gulf of Mexico, by voice"), ("Off Hawaii", "by direction, 8 encounters", "Off Hawaii, by direction, likely calls, all pairs"), ("By direction", "the callers are known", known.format("direction")), ("By voice", "19 points more, 15 were allowed", known.format("voice"))]
+    fig, ax = plt.subplots(figsize=(10.4, 6.1)); fig.subplots_adjust(.25, .1, .73, .83); ax.set_xlim(0, 112); at = (0, 1, 2, 3, 5, 6); ax.set_ylim(6.6, -.75); ax.set_xticks(range(0, 101, 25)); ax.set_xticklabels([f"{v}%" for v in range(0, 101, 25)]); ax.set_yticks([]); ax.grid(axis="x", color=GRID, lw=.8); plain(ax); told = lambda s, s0, s1: (f"{s:+.0f}", " to ".join("0" if v == 0 else f"{v:+.0f}" for v in (s0, s1)))
+    for y, (where, how, name) in zip(at, R):
+        check = y > 4; a, a0, a1, b, b0, b1, *s = of(name, "pairs" if check else "test"); bold = "bold" if "test" in how else "normal"; ax.plot((a, b), (y, y), color=BASE, lw=5, solid_capstyle="butt", zorder=2); [ax.plot((max(0, u), min(112, v)), (y + d, y + d), color=c, lw=1.3, alpha=.75, zorder=3) for u, v, d, c in ((a0, a1, .2, ORANGE), (b0, b1, .3, BLUE))]; ax.scatter((a, b), (y, y), s=95, color=(ORANGE, BLUE), zorder=4, edgecolor="white", lw=1.5)
+        ax.text(-3, y - .13, where, ha="right", va="center", fontsize=11, color=INK, fontweight=bold); ax.text(-3, y + .2, how, ha="right", va="center", fontsize=9.3, color=SOFT)
+        for x, v, first in ((115, of(name, "pairs")[6:] if check else s, True), (139, None if check else of(name, "pairs")[6:], False)):
+            if v: big, small = told(*v); ax.text(x, y - .13, big, va="center", fontsize=12, color=INK if first else SOFT, fontweight="bold" if first else "normal"); ax.text(x, y + .2, small, va="center", fontsize=9.3, color=SOFT)
+    a, b = of(R[0][2], "test")[:4:3]; ax.text(a, -.38, "short pause", ha="center", color=INK, fontsize=9.8); ax.text(b, -.38, "long pause", ha="center", color=INK, fontsize=9.8); ax.text(115, -.62, "step, points", color=SOFT, fontsize=9.3); ax.text(139, -.62, "every pair\nthe same", color=SOFT, fontsize=9.3, va="center"); ax.set_xlabel("how often the same whale calls next", fontsize=10.5)
+    ax.plot((-48, 160), (3.75, 3.75), color=GRID, lw=1.2, clip_on=False); ax.text(-48, 4.2, "The check: 286 pairs off Hawaii counted both ways, every pair the same", fontsize=11, color=INK, va="center", bbox=dict(facecolor="white", edgecolor="none", pad=2))
+    fig.text(.02, .945, "The rule shows off Dominica, not at the recorders. Off Hawaii it is open", fontsize=14, fontweight="bold", color=INK); fig.text(.02, .895, "Dominica's rule: orange (after .6 to 2.5 s) far to the left of blue (after 2.5 to 10 s). Thin lines: 95% limits", fontsize=10.2, color=SOFT); save(fig, "steps.png")
 
 
 if __name__ == "__main__":
