@@ -45,7 +45,7 @@ To follow a talk one has to know who speaks. If Dominica's rule were one for all
 
 - **Not passed.** 60 is 19 points from 41, and 15 were allowed. The plan says what follows from it, and that is the first sentence of this page. The rule did not ask how sure the two numbers are. That was careless, but it is the rule.
 - **The voices do not miss the step there.** They show a large one in every count that we made, though in two of four the limits reach down to 0 or below. If the recorders had one like it, the voices should have seen it.
-- **They may even be nearer to the truth than their yardstick.** Two whales side by side share a direction, and a quick next call often comes from such a neighbour. That is a guess made afterwards ([all four counts](../../experiments/who-calls-next/details.md#the-check-callers-whose-direction-is-known)).
+- **They may even be nearer to the truth than their yardstick.** Two whales side by side share a direction, and a quick next call may often come from such a neighbour. That is a guess made afterwards. @abarsegov [found the same numbers behind it](https://github.com/DenisSergeevitch/whales2human/pull/3086#issuecomment-8089328053) and went one step further: if two neighbours take turns, the third call should come back towards the first direction. It does in 12 of 23 cases, no better than a coin. So the guess stays a guess ([all four counts](../../experiments/who-calls-next/details.md#the-check-callers-whose-direction-is-known)).
 
 ## Every encounter
 
