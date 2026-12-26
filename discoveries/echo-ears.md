@@ -64,7 +64,7 @@ Where the Toulon team shows its track number 2, from 688 to 947 s, we find no wh
 
 **The microphone that was not asked knows nothing of it.** At E each of the 298 clicks should come 307 ms after that of whale 1. E hears something then in 3 of 100 cases, less than beside that time (12).
 
-A US Navy report of 2010 counts four whales in this sound, too. We have not found it said that this track is an echo, and we have not asked the team. The two false tracks of the usual way, the lone circles in the picture, are whale 1 as well ([details](../experiments/echo-ears/details.md#four-whales)). The finding of T-1254 does not rest on them.
+A US Navy report of 2010 counts four whales in this sound, too. We have not found it said that this track is an echo, and we have not asked the team. The two false tracks of the usual way, the lone circles in the picture, are whale 1 as well ([details](../experiments/echo-ears/details.md#the-second-track-of-the-toulon-team)). The finding of T-1254 does not rest on them.
 
 **So a smooth track is no proof of a whale.** Four microphones give three differences of time, and a place has three numbers. So every mixture fits some place exactly, and it moves as smoothly as the whale does. What proves a whale is an ear that had no part in placing it.
 
