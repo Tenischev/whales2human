@@ -5,6 +5,9 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+    inputs:
+      since:
+        description: Look back to this time instead, such as 2026-12-26T08:00:00Z
 permissions:
   contents: read
   issues: write
@@ -25,3 +28,4 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           BELL_PR: '1'
+          SINCE: ${{ inputs.since }}

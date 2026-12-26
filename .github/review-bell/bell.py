@@ -117,7 +117,9 @@ def find(since):
 def main():
     bell = call(f"repos/{FORK}/issues/{BELL}")
     now = dt.datetime.now(dt.timezone.utc)
-    since = max(bell["created_at"], (now - WINDOW).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    since = os.environ.get("SINCE") or max(
+        bell["created_at"], (now - WINDOW).strftime("%Y-%m-%dT%H:%M:%SZ")
+    )
     rung = set()
     for comment in pages(f"repos/{FORK}/issues/{BELL}/comments", since=since):
         rung.update(re.findall(r"<!-- rung (\S+) -->", comment["body"] or ""))
