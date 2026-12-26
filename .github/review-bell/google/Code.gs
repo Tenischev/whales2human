@@ -5,7 +5,7 @@
  *
  * Reads mail headers only (scope gmail.metadata), never the text of a mail.
  * Script property GITHUB_TOKEN: fine-grained token, only the fork,
- * permission "Issues: read and write".
+ * permission "Pull requests: read and write".
  */
 const UPSTREAM = 'DenisSergeevitch/whales2human';
 const BELL = 'Tenischev/whales2human';
