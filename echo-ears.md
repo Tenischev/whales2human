@@ -1,3 +1,4 @@
+<!-- claude-projects-attribution: {"github_login":"Tenischev"} -->
 ## One claim, suggestion or correction
 
 - New track on [T-1254](https://github.com/DenisSergeevitch/whales2human/blob/main/discoveries/shared-course.md) and [T02](https://github.com/DenisSergeevitch/whales2human/blob/main/theories/current/bahamas-echo.md). **This branch stands on main** and waits for none of our other pull requests
@@ -32,7 +33,7 @@ Read `discoveries/echo-ears.md` first. Every moment, every whale and every check
 
 ## Before requesting review
 
-- [x] LOG.md, DISCOVERY_REVIEWS.md and SOURCES.md updated, all with the number of this pull request
+- [x] LOG.md, DISCOVERY_REVIEWS.md and SOURCES.md updated. The number of this pull request goes in right after it opens
 - [x] README discovery table: one row added. Progress bar unchanged
 - [x] Earlier results stay as they are. T02, T-1474, T-2480 and T-1254 point here with one sentence each
 - [x] No private, sensitive or unlicensed files. No sound and no published coordinates are copied
