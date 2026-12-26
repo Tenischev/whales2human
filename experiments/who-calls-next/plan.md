@@ -195,3 +195,7 @@ Now the voices are compared, with [next.py](next.py) as it stands here.
 
 - **The silence around a call.** @solucas1 [asked](https://github.com/DenisSergeevitch/whales2human/pull/3086#issuecomment-8076127866) whether our rule of .6 s without a like click could remove a step like Dominica's, and counted that it does not. [dominica.py](dominica.py) now counts the same by its own way and finds the same numbers.
 - **Late echoes.** [beside.py](beside.py) now asks whether a next call is the call before once more, and [direction.py](direction.py) counts off Hawaii without the 24 rows that repeat an earlier one. We looked at this after we had found such echoes, 1.5 s late, in the sound of 4 September 2017.
+
+*Note of 09:10 UTC, 26 December 2026, after the count.* No vote, and no rule was changed.
+
+- **The third call off Hawaii.** @abarsegov [asked](https://github.com/DenisSergeevitch/whales2human/pull/3086#issuecomment-8089328053) whether two neighbours take turns there, as we had guessed. Then the third call should come back towards the first direction. It does so in 12 of 23 cases. [third.py](third.py) counts it again in its own way and finds the same ([third.txt](third.txt)).

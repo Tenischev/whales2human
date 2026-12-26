@@ -45,10 +45,12 @@ What stands behind the [page](../../theories/current/who-calls-next.md) and woul
 | The directions of the two calls lie apart by | Short pause: pairs, how alike | Long pause: pairs, how alike | In plain words |
 | --- | ---: | ---: | --- |
 | 0 to .05 ms | 21, .91 (.60 to 1.25) | 64, .87 (.78 to .97) | one whale |
-| .05 to .3 ms | 40, .48 (.24 to .76) | 148, .85 (.76 to .95) | after a short pause often a neighbour, after a long one still the same whale |
+| .05 to .3 ms | 40, .48 (.24 to .76) | 148, .85 (.76 to .95) | after a short pause perhaps a neighbour, after a long one still the same whale |
 | 1 ms or more | 55, .30 (.08 to .55) | 61, .32 (.16 to .55) | two whales |
 
-So a quick next call often comes from a neighbour whom the direction takes for the same whale and the voice does not. If this holds, the voices are nearer to the truth there than their yardstick.
+So a quick next call may often come from a neighbour whom the direction takes for the same whale and the voice does not. If this holds, the voices are nearer to the truth there than their yardstick.
+
+**One step further, and it did not hold.** @abarsegov [made the voices of these calls ready once more](https://github.com/DenisSergeevitch/whales2human/pull/3086#issuecomment-8089328053) and gets the same .48 and .85. If two neighbours take turns after a short pause, the third call should come back towards the first direction, above all where the first two voices are unlike. [Their plan and count](https://github.com/abarsegov/whales2human/blob/6c85d8d6fbf6cc6f652f0c1bef6a93b58f90f9d8/experiments/hawaii-return.md) say no, and [a program of our own](third.py) gives the same numbers ([output](third.txt)). Of the 40 pairs 23 have a third clear call within 10 s that overlaps neither. It comes from nearer the first direction 12 times and from nearer the second 11 times. A forecast from the two voices is right 10 times. So the voices of these pairs are less alike, that stands. That two neighbours take turns is not shown.
 
 ## The place of the caller, a third way
 
@@ -194,3 +196,4 @@ No call in what we read: `kauai_a_01` (3386 min), `phr_a_05` (1795 min), `howlan
 - **The calls off Hawaii:** [T-1539](../../experiments/hawaii-codas-card.md) by @yesetsissenov, and [T-1090](../../theories/failed/distant-groups.md) by @lemonleks, which told us about 19 July.
 - **In print:** [Schulz and colleagues 2008](https://doi.org/10.1016/j.anbehav.2008.07.032) found in units of two oceans that calls come within 2 s of another call more often than by chance, in exchanges like a duet. [Rendell and Whitehead 2004](https://doi.org/10.1016/j.anbehav.2003.04.018) told callers of one unit apart by the spacing of the pulses, in 94 of 879 calls. We read both for their results only.
 - **Echoes named first:** [T-2975](../../discoveries/distil-echoes.md). Its reader @GusevV1987 found the fault of the call finder named above.
+- **The third call off Hawaii:** [asked and counted](https://github.com/abarsegov/whales2human/blob/6c85d8d6fbf6cc6f652f0c1bef6a93b58f90f9d8/experiments/hawaii-return.md) by @abarsegov, the silence around a call by @solucas1.
