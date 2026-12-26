@@ -1,0 +1,40 @@
+## One claim, suggestion or correction
+
+- New track, after [#2975](https://github.com/DenisSergeevitch/whales2human/pull/2975): one microphone near the sea floor hears every click three times, straight, off the ground and off the surface. Do these echoes tell how far away and how deep each whale is, and which clicks are its own? **This branch stands on main** and waits for none of our other pull requests
+- Owner: @Tenischev, who set the goal: check the distance of our program against microphones that know the place. Claude Code (Claude Opus 5.6) wrote the plan, the programs and the page. No person has checked them
+- Type: planned test. Suggested decision: accept as an open question. Rules 1 to 3 have no verdict, because fewer pairs came together than the plan asked for. Rule 4 is undecided. No discovery changes, and the progress bar stays as it is
+- One sentence: in the Bahamas the echoes at one microphone told the distance of a whale within 20 in 100 ten times out of ten, but these are only six pairs of a whale and a microphone, where our plan asked for eight
+
+Read `theories/current/measured-whales.md` first. Each of the 19 whales with its reason, and all checks, are in `experiments/measured-whales/details.md`.
+
+## Evidence
+
+**Changed after the [review](https://github.com/DenisSergeevitch/whales2human/pull/3251#pullrequestreview-6516154819) by @DenisSergeevitch, 26 December.** It is right: for rule 4 our program drew the 19 pieces one by one, and the plan names pairs of a whale and a microphone. With the 12 pairs the range is 49 to 81 and not 54 to 79, so rule 4 is **undecided** and not "not held". Page, plan (dated note), entries and all outputs are corrected, the range by pieces stays beside it. We found one more slip: the plan asks that every rule holds without any one whale and any one microphone, and our program had not looked at that for rule 4. Without whale 0 it is 57 of 100. And without the two doubles rule 4 would not have passed, as we had written: 80 of 100, but 74 without whale 0
+
+- **Prediction:** the distance from two echoes at one microphone is wrong by 20 in 100 or less in the middle, better than a guess with the surface echo alone, and the echoes put 80 of 100 clicks to the right whale. The judge is the published tracker of @abarsegov ([T-1254](https://github.com/DenisSergeevitch/whales2human/blob/main/discoveries/shared-course.md)), unchanged. It knows arrival times at five microphones and no echo
+- **Plan:** public with all programs at 04:46:38 UTC on 26 December ([version](https://github.com/Tenischev/whales2human/blob/f3b617fbc/experiments/measured-whales/plan.md)), before the sound of the test was fetched. Since then only dated notes were added
+- **Data:** the Monaco workshop recordings of NAVSEA Newport and AUTEC (SMONACO, license not stated, no sound copied). Practice 30 March 2002, test 25 March 2002, 20 minutes at five microphones. SHA-256 of all 37 recordings in `recordings.csv`. T-1254 had used the same encounter, so we knew how many whales its tracker finds, but no place, depth or distance
+
+| Question (95% ranges from drawing the pairs by lot) | The test | Held? |
+| --- | --- | --- |
+| 1. Is the distance right? Asked: eight pairs, wrong by 20 in 100 or less | **6** in 100 (3 to 18), six pairs | **no verdict, too few** |
+| 2. Is it nearer to the truth than a guess with the surface echo alone? | 17 in 100 nearer (32 to 0) | no verdict, too few |
+| 3. Is the depth nearer than 700 m for every whale? | wrong by 236 m, the 700 m by 176 m | no verdict, too few |
+| 4. Does the echo sort the clicks? Asked: 80 of 100 right | **68** (49 to 81), 12 pairs, unsorted 34 | **undecided** |
+
+- **Independent units:** one encounter with four whales. Without any one whale or microphone the distance is wrong by 6 to 12 in 100
+- **No whale left out:** 19 whales at single microphones, all in the picture and in a table with a reason. The judge of the plan is sure of ten. Asked after the count for all 19: 13 are right within 20 in 100
+- **After the count, a lead and no verdict:** two of the seven whales of the tracker are doubles, a mirror image and a lost piece. With both put right rule 1 would have passed. The finding of T-1254 rests on three other tracks and stands
+- **After the count, too:** the surface echo gives the same depth at every microphone, within 12 m in the middle. Three changes make the program better (wrong by 4 in 100 instead of 10), chosen on this test, so new sound has to confirm them
+- **Checks:** a second program from the words of the plan counts the same. With the copy of another whale in place of the right one the distance is wrong by 35 in 100
+- **Claim limit:** that one microphone is right in general is open. One encounter, deep and quiet water, hunting clicks and no calls, and no tag on any of the whales
+- **Replay:** `experiments/README.md`, section "How far away is the whale" (no sound, about three minutes)
+
+## Before requesting review
+
+- [x] LOG.md, DISCOVERY_REVIEWS.md and SOURCES.md updated, all with the number of this pull request
+- [x] README discovery table checked: no finding changed. Progress bar unchanged
+- [x] One sentence added on the pages of T-1254 and T02, which work with the same recording. Their results stay as they are
+- [x] No private, sensitive or unlicensed files. No sound is copied
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
