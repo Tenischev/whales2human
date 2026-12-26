@@ -42986,7 +42986,7 @@ D=$(mktemp -d); mkdir "$D/adeon"; cp experiments/adeon/bahamas.py "$D/adeon"; cp
 python3 count.py practice > "$D/practice.txt"; python3 count.py chance practice >> "$D/practice.txt"; python3 count.py halves >> "$D/practice.txt"
 python3 count.py test > "$D/test.txt"; python3 count.py chance test >> "$D/test.txt"
 python3 simple.py > "$D/simple.txt"
-for what in several teams cuts wide tracker mixture "fewer ears" "fewer full" "fewer clean"; do printf '$ python3 after.py %s\n' "$what"; python3 after.py $what; echo; done > "$D/after.txt"
+for what in several teams cuts wide third tracker mixture "fewer ears" "fewer full" "fewer clean"; do printf '$ python3 after.py %s\n' "$what"; python3 after.py $what; echo; done > "$D/after.txt"
 python3 figure.py                                                               # test.png, whales.png, echo.png
 for f in practice test simple after; do cmp "$D/$f.txt" $f.txt && echo "$f.txt is the same"; done
 ```

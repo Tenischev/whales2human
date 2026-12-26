@@ -48,6 +48,8 @@ A place in the sea has three numbers. Three microphones that know only straight 
 
 A second, very simple program gives the same, 53 m. For each moment it tries every place and takes the one that most ears agree on ([simple.py](../experiments/echo-ears/simple.py)). So the gain comes from asking six ears together, and not from our fine print.
 
+**A microphone that had no part in it agrees.** Two of the three with their echoes place the whale, too, if they are told the side. The third one then hears 19 to 31 of 100 clicks at the time due, and by chance 3 or 4 ([details](../experiments/echo-ears/details.md#every-moment)). @eugeneasib asked for such a check on the same recordings ([#3313](https://github.com/DenisSergeevitch/whales2human/pull/3313)).
+
 ## Four whales and five microphones
 
 On 25 March 2002 five microphones on the same sea floor recorded several whales for 20 minutes. @abarsegov has placed them ([T-1254](shared-course.md)). We had used this sound before, so nothing here is a test. The program of the plan ran on it unchanged.
