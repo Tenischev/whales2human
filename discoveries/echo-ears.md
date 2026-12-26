@@ -25,13 +25,13 @@
 | **Echoes as ears** | **40** | **54 m** (65) | 100 | nobody tells the depth, the echoes do |
 | Echoes as ears, mended numbers | 41 | 21 m (32) | 100 | ten earlier minutes of the whale told how far the given places of the microphones are off |
 
-**The four rules, public before the count.** 1. Echoes as ears are 100 m off or less and place 80 of 100 moments: 54 m and 91, **held**. 2. The usual way is twice as far off or more: 23 times, **held**. 3. The mended numbers bring it to two thirds or less: 21 of 54 m, **held**. 4. The depth fits those of the four teams, give or take 20 m, in 80 of 100 moments: 100, **held**.
+**The four rules, public before the count.** 1. Echoes as ears are 100 m off or less and place 80 of 100 moments: 54 m and 91, **held**. 2. The usual way is twice as far off or more: 23 times, **held**. 3. The mended numbers bring it to two thirds or less: 21 of 54 m, **held**. 4. The depth fits those of the four teams, give or take 20 m, in 80 of 100 moments: all 40 with a place, 91 of 100 if the four without one count as misses, **held**.
 
 ## How an echo becomes an ear
 
 @Tenischev set the goal: use all microphones, find the echoes at each, compare the places from full and from cleaned sound, and mend our model of the echo with it.
 
-1. **Each microphone finds its pairs alone:** a click, and at a steady time behind it a weaker sound, for about a minute. All clicks of such a *line of echoes* come from one whale.
+1. **Each microphone finds its pairs alone:** a click, and at a steady time behind it a weaker sound, for about a minute. The clicks of such a *line of echoes* are taken for those of one whale.
 2. **The time between click and echo tells the depth,** for every place on the map where the whale may be.
 3. **The same clicks must reach the other microphones, too,** straight and over the surface. Only one place with one depth fits all of these times.
 4. **The places of all lines are joined to a way that a whale can swim.** What belongs to this whale is taken out, and the next one is looked for.
