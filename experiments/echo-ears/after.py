@@ -4,6 +4,7 @@
     python3 after.py hear FOLDER       reads the sound of 25 March 2002: arrivals_several.csv and lines_several.csv
     python3 after.py teams             the test against each of the four teams alone, and the teams against each other
     python3 after.py cuts              the count once more, with the second put back that the recording of microphone H lost: places_filled.csv
+    python3 after.py wide              the usual way of the test, with the whole hump of each echo taken out
     python3 after.py several           25 March: the whales that five microphones find, ways.csv, and every line of echoes that belongs to none, left.csv
     python3 after.py fewer HOW         25 March with four and with three of the five microphones. HOW: ears (our program), full (the tracker of T-1254, full sound) or clean (the same, echoes taken out)
     python3 after.py tracker           25 March: the tracker of T-1254, unchanged, with the full sound and with the echoes taken out: tracker.csv
@@ -89,11 +90,30 @@ def cuts():
     count.load = filled; count.write = lambda path, rows: write(HERE / "places_filled.csv", rows); count.run("test"); left_over("test, second put back", "GHI", T, X, L, [q["way"] for q in W[:1]], [made(q) for q in W[:1]])
 
 
+def wide():
+    """The hump of an echo lasts longer than the 4 ms on both sides that the plan takes out. Does the usual way come nearer if all peaks from 10 ms before to 25 ms after the place of an echo go, but for clicks that belong to a line themselves?"""
+    T, X, L = filled(); a, b, _ = count.DAYS["test"]; moments = np.arange(a + 15., b - 14, 20.); way, _ = count.judge(moments); D = []
+    for t, l in zip(T, L):
+        bad = np.zeros(len(t), bool); own = np.unique(np.concatenate([q["at"] for q in l])); i = np.clip(np.searchsorted(own, t), 1, len(own) - 1)
+        for q in l:
+            for e in q["at"] + (q["ms"] + q["way"] * (q["at"] - q["mid"])) / 1e3: bad[np.searchsorted(t, e - .010):np.searchsorted(t, e + .025)] = True
+        D.append(t[~bad | (np.minimum(np.abs(own[i] - t), np.abs(own[i - 1] - t)) < .003)])
+    print("The test with the second put back, the usual way with the echoes taken out:")
+    for lab, S in (("4 ms on both sides, as in the plan", count.clean(T, L)), ("from 10 ms before to 25 ms after", D)):
+        for how, depth in (("depth searched", None), ("depth told", count.TOLD)):
+            R = ears.straight([t - a for t in S], X, b - a, depth); R[:, 0] += a; d = np.hypot(*(count.by_window(R, moments)[:, :2] - way).T); d = d[np.isfinite(d)]; print(f"  {lab}, {how}: {sum(map(len, S))} of {sum(map(len, T))} peaks left, {np.median(d):.0f} m off, {len(d)} of {len(moments)} moments")
+
+
 # ---------------------------------------------------------------- four whales
 
 def made(q, gap=.008):
     """When the whale clicked: the clicks of its lines moved back to it, joined when within 8 ms."""
     t = np.sort(q["way"]["made"]); return np.array([np.median(g) for g in np.split(t, np.flatnonzero(np.diff(t) > gap) + 1)])
+
+
+def depths(F, q, x, w):
+    """How deep our way is at the time of this line of echoes, and how deep the whale would be, at the same place on the map, if the line were its surface echo. Both in m."""
+    p = ears.at(F, np.array([np.clip(q["mid"], *F["knots"][[0, -1]])]))[0]; z = np.arange(100., 1600.); V = ears.ways(np.c_[np.full(len(z), p[0]), np.full(len(z), p[1]), z], x[None], w); return round(float(p[2])), int(z[np.abs(1e3 * (V[:, 1] - V[:, 0]) - q["ms"]).argmin()])
 
 
 def left_over(name, mics, T, X, L, W, M):
@@ -111,15 +131,18 @@ def left_over(name, mics, T, X, L, W, M):
             for t in q["at"]:
                 a, b = near(t, -.012, .012), near(t + (q["ms"] + q["way"] * (t - q["mid"])) / 1e3, -.012, .040); say = lambda d: "nothing known" if d is None else f"whale {d[1]} {'echo' if d[2] else 'straight'}"; who[say(a)] = who.get(say(a), 0) + 1
                 s = "nothing known" if b is None else ("the same click's echo" if a and a[1:] == (b[1], 0, b[3]) and b[2] else "the whale's next click" if a and a[1] == b[1] and b[3] > a[3] else "a click of another whale" if a and a[1] != b[1] else say(b)); what[s] = what.get(s, 0) + 1
-            top = lambda d: "; ".join(f"{k} {v}" for k, v in sorted(d.items(), key=lambda z: (-z[1], z[0]))[:3]); beside = min(((abs(q["ms"] - d), d, j) for d, j in own), default=None); most = min(what.items(), key=lambda z: (-z[1], z[0]))[0]; rows.append(dict(sound=name, microphone=mics[m], middle=round(q["mid"]), echo=round(q["ms"]), clicks=len(q["at"]), nearest_whale=beside[2] if beside else "", its_echo=round(beside[1]) if beside else "", clicks_are=top(who), at_the_delay=top(what), reason="an echo read beside its top" if beside and beside[0] <= 40 else most if most.startswith(("a click", "the whale")) else "unknown"))
+            top = lambda d: "; ".join(f"{k} {v}" for k, v in sorted(d.items(), key=lambda z: (-z[1], z[0]))[:3]); beside = min(((abs(q["ms"] - d), d, j) for d, j in own), default=None); deep = depths(W[beside[2] - 1], q, X[m], w) if beside and beside[0] <= 70 else ("", ""); most = min(what.items(), key=lambda z: (-z[1], z[0]))[0]; rows.append(dict(sound=name, microphone=mics[m], middle=round(q["mid"]), echo=round(q["ms"]), clicks=len(q["at"]), nearest_whale=beside[2] if beside else "", its_echo=round(beside[1]) if beside else "", our_depth=deep[0], depth_by_this_echo=deep[1], clicks_are=top(who), at_the_delay=top(what), reason="an echo read beside its top" if beside and beside[0] <= 40 else most if most.startswith(("a click", "the whale")) else "unknown"))
     print(f"\n{name}: {total} lines of echoes, {total - len(rows)} are the surface echo of a whale at its place, {len(rows)} are not" + (": " + ", ".join(f"{sum(r['reason'] == k for r in rows)} {k}" for k in sorted({r["reason"] for r in rows})) if rows else "")); return rows
 
 
+def pauses(u): return ", ".join(f"{a:.1f} to {b:.1f} s" for a, b in zip(u, u[1:]) if b - a >= 80) or "never"
+
+
 def several():
-    T, X, L = load(); w = ears.Water(); W = ears.whales(T, X, L, w); names = "".join(SEVERAL); print(f"25 March 2002, microphones {', '.join(SEVERAL)}: {len(W)} whales"); V = []
+    T, X, L = load(); w = ears.Water(); W = ears.whales(T, X, L, w, stop=40.); names = "".join(SEVERAL); print(f"25 March 2002, microphones {', '.join(SEVERAL)}: {len(W)} whales, looked for down to a score of 40 (the plan stops at {ears.STOP:.0f})"); V = []
     for i, q in enumerate(W):
         F = q["way"]; a, b = F["knots"][[0, -1]]; t = np.arange(a, b + 1, 5.); P = ears.at(F, t); v = np.polyfit(t, P[:, :2], 1)[0]; V.append(v)
-        print(f"  whale {i + 1}: score {q['score']:.0f}, {a:.0f} to {b:.0f} s, {len(q['lines'])} lines ({', '.join(f'{m} {int((q['lines'][:, 5] == k).sum())}' for k, m in enumerate(names))}), {len(made(q))} clicks, {len(F['miss'])} arrivals within 4 ms, middle miss {1e3 * np.median(np.abs(F['miss'])):.1f} ms, depth {np.quantile(P[:, 2], .1):.0f} to {np.quantile(P[:, 2], .9):.0f} m, {np.hypot(*v):.2f} m/s on the straight line, course {np.degrees(np.arctan2(v[1], v[0])) % 360:.0f} degrees from the east axis")
+        print(f"  whale {i + 1}: score {q['score']:.0f}, {a:.0f} to {b:.0f} s, {len(q['lines'])} lines ({', '.join(f'{m} {int((q['lines'][:, 5] == k).sum())}' for k, m in enumerate(names))}), {len(made(q))} clicks, {len(F['miss'])} arrivals within 4 ms, middle miss {1e3 * np.median(np.abs(F['miss'])):.1f} ms, depth {np.quantile(P[:, 2], .1):.0f} to {np.quantile(P[:, 2], .9):.0f} m, {np.hypot(*v):.2f} m/s on the straight line, course {np.degrees(np.arctan2(v[1], v[0])) % 360:.0f} degrees from the east axis, 80 s or more from the middle of one line to the next: {pauses(np.sort(q['lines'][:, 0]))}")
     write(HERE / "ways.csv", [dict(whale=i + 1, s=round(float(s), 1), east=round(float(p[0]), 1), north=round(float(p[1]), 1), depth=round(float(p[2]), 1)) for i, q in enumerate(W) for s, p in zip(q["way"]["knots"], q["way"]["places"])])
     for i, j in itertools.combinations(range(len(W)), 2):
         a, b = max(W[i]["way"]["knots"][0], W[j]["way"]["knots"][0]), min(W[i]["way"]["knots"][-1], W[j]["way"]["knots"][-1]); t = np.arange(a, b, 5.); d = np.hypot(*(ears.at(W[i]["way"], t) - ears.at(W[j]["way"], t))[:, :2].T); print(f"  whales {i + 1} and {j + 1}: {d.min():.0f} to {d.max():.0f} m apart")
@@ -140,25 +163,30 @@ def compare(F, W, step=5.):
 
 
 def _fewer(job):
-    k, how = job; T, X, L = load(); W = saved(); o = []; wrong = 0
-    if how == "ears": R = [q["way"] for q in ears.whales([T[i] for i in k], X[list(k)], [L[i] for i in k])]
-    else: D = T if how == "full" else count.clean(T, L); R = [dict(knots=np.r_[r[0, 0] - 10, r[:, 0], r[-1, 0] + 10], places=r[[0, *range(len(r)), -1], 1:4]) for r in tracks([D[i] if i in k else np.array([]) for i in range(5)], len(k) * (len(k) - 1) / 20)]
-    for F in W:
-        t = np.arange(F["knots"][0], F["knots"][-1] + 1, 5.); P = ears.at(F, t); d = np.full(len(t), np.inf)
-        for q in R: on = (t >= q["knots"][0]) & (t <= q["knots"][-1]); d[on] = np.minimum(d[on], np.hypot(*(ears.at(q, t[on]) - P[on])[:, :2].T))
-        o.append(100 * np.mean(d <= 100))
-    for q in R: t = np.arange(q["knots"][0], q["knots"][-1] + 1, 5.); P = ears.at(q, t); wrong += 5 * int((np.min([np.where((t >= F["knots"][0] - EDGE) & (t <= F["knots"][-1] + EDGE), np.hypot(*(ears.at(F, t) - P)[:, :2].T), np.inf) for F in W], 0) >= FAR).sum())
-    return "".join("".join(SEVERAL)[i] for i in k), len(R), o, wrong / 60, sum(np.ptp(q["knots"]) for q in R) / 60
+    k, how = job; T, X, L = load(); W = saved(); out = []
+    if how == "ears": found = [[q["way"] for q in ears.whales([T[i] for i in k], X[list(k)], [L[i] for i in k])]]
+    else:
+        D = T if how == "full" else count.clean(T, L); share = len(k) * (len(k) - 1) / 20
+        found = [[dict(knots=np.r_[r[0, 0] - 10, r[:, 0], r[-1, 0] + 10], places=r[[0, *range(len(r)), -1], 1:4]) for r in R] for R in tracks([D[i] if i in k else np.array([]) for i in range(5)], [16. * share, 16.] if share < 1 else [16.])]
+    for R in found:
+        o = []; wrong = 0
+        for F in W:
+            t = np.arange(F["knots"][0], F["knots"][-1] + 1, 5.); P = ears.at(F, t); d = np.full(len(t), np.inf)
+            for q in R: on = (t >= q["knots"][0]) & (t <= q["knots"][-1]); d[on] = np.minimum(d[on], np.hypot(*(ears.at(q, t[on]) - P[on])[:, :2].T))
+            o.append(100 * np.mean(d <= 100))
+        for q in R: t = np.arange(q["knots"][0], q["knots"][-1] + 1, 5.); P = ears.at(q, t); wrong += 5 * int((np.min([np.where((t >= F["knots"][0] - EDGE) & (t <= F["knots"][-1] + EDGE), np.hypot(*(ears.at(F, t) - P)[:, :2].T), np.inf) for F in W], 0) >= FAR).sum())
+        out.append((len(R), o, wrong / 60, sum(np.ptp(q["knots"]) for q in R) / 60))
+    return "".join("".join(SEVERAL)[i] for i in k), out
 
 
 def fewer(how):
-    """For every set of four and of three microphones: for how much of its time is each whale placed within 100 m of its way, and what is found that is no whale? The tracker of T-1254 asks a sum over ten pairs of microphones for a score of 16, here for as much for each pair."""
+    """For every set of four and of three microphones: for how much of its time is each whale placed within 100 m of its way, and what is found that is no whale? The tracker of T-1254 asks a place for 16 points or more, a sum over ten pairs of microphones. With fewer pairs we ask for as much from each pair, and once more for 16."""
     print(f"25 March with fewer microphones, {dict(ears='echoes as ears', full='the tracker of T-1254 with the full sound', clean='the tracker of T-1254 with the echoes taken out')[how]}. Of 100 moments of a whale (every 5 s), how many have a place within 100 m of the way that all five microphones give; minutes of ways that are 300 m or more from every whale")
     sets = [*([] if how == "ears" else [tuple(range(5))]), *itertools.combinations(range(5), 4), *itertools.combinations(range(5), 3)]; total = {}
     with multiprocessing.Pool(3) as pool:
-        for name, n, o, wrong, minutes in pool.imap(_fewer, [(k, how) for k in sets]):
-            print(f"  {name}: {n} ways | " + ", ".join(f"whale {j + 1} {v:.0f}" for j, v in enumerate(o)) + f" | {wrong:.1f} of {minutes:.0f} minutes", flush=True); a = total.setdefault(len(name), [[], 0., 0.]); a[0] += o; a[1] += wrong; a[2] += minutes
-    for k, (o, wrong, minutes) in total.items(): print(f"  all sets of {k}: {np.mean(o):.0f} of 100 moments of a whale placed, {100 * wrong / max(minutes, 1e-9):.0f} of 100 minutes of ways are no whale")
+        for name, out in pool.imap(_fewer, [(k, how) for k in sets]):
+            for lab, (n, o, wrong, minutes) in zip(("",) if len(out) == 1 else ("as much from each pair", "16 points"), out): print(f"  {name}{', ' + lab if lab else ''}: {n} ways | " + ", ".join(f"whale {j + 1} {v:.0f}" for j, v in enumerate(o)) + f" | {wrong:.1f} of {minutes:.0f} minutes", flush=True); a = total.setdefault((len(name), lab), [[], 0., 0.]); a[0] += o; a[1] += wrong; a[2] += minutes
+    for (k, lab), (o, wrong, minutes) in sorted(total.items(), reverse=True): print(f"  all sets of {k}{', ' + lab if lab else ''}: {np.mean(o):.0f} of 100 moments of a whale placed, {100 * wrong / max(minutes, 1e-9):.0f} of 100 minutes of ways are no whale")
 
 
 # ---------------------------------------------------------------- others' tracks
@@ -174,20 +202,19 @@ def mixtures(R, W, X, use, water, theirs):
     return sorted(out)
 
 
-def tracks(times, share=1.):
-    """main() of ../adeon/bahamas.py for times that are given: rows of s, east, north, depth. share: of its ten pairs of microphones, that have times. The score asked for goes with it."""
-    s = importlib.util.spec_from_file_location("theirs", HERE.parent / "adeon" / "bahamas.py"); t = importlib.util.module_from_spec(s); s.loader.exec_module(t); points, delay = t.grid(); rng, chance = np.random.default_rng(0), []
-    for _ in range(4): chance += [v for v, _ in t.chains(t.peaks([np.sort((a + b) % 1200) for a, b in zip(times, rng.uniform(30, 1100, 5))], points, delay), 3, 16. * share)]
-    found = t.chains(t.peaks(times, points, delay), 8, 16. * share); parts = [r for r in (t.segment(times, p) for v, p in found if v >= 2 * max(chance)) if len(r)]
-    if share == 1.: print("  chains", [round(v) for v, _ in found], "by chance", round(max(chance)))
-    return [np.c_[r[:, :3], -r[:, 3]] for r in t.join(parts)] if parts else []
+def tracks(times, floors=(16.,)):
+    """main() of ../adeon/bahamas.py for times that are given, once for each least sum of points that a place may have: rows of s, east, north, depth."""
+    s = importlib.util.spec_from_file_location("theirs", HERE.parent / "adeon" / "bahamas.py"); t = importlib.util.module_from_spec(s); s.loader.exec_module(t); points, delay = t.grid(); rng = np.random.default_rng(0); slid = [t.peaks([np.sort((a + b) % 1200) for a, b in zip(times, rng.uniform(30, 1100, 5))], points, delay) for _ in range(4)]; true = t.peaks(times, points, delay); out = []
+    for floor in floors:
+        chance = max(v for q in slid for v, _ in t.chains(q, 3, floor)); found = t.chains(true, 8, floor); parts = [r for r in (t.segment(times, p) for v, p in found if v >= 2 * max(chance, 1.)) if len(r)]; out.append([np.c_[r[:, :3], -r[:, 3]] for r in t.join(parts)] if parts else [])
+    return out
 
 
 def tracker():
     T, X, L = load(); W = saved(); names = "".join(SEVERAL); rows = []
     for lab, t in (("full sound", T), ("echoes taken out", count.clean(T, L))):
         print(f"The tracker of T-1254, {lab}, {sum(map(len, t))} of {sum(map(len, T))} peaks")
-        for i, r in enumerate(tracks(t)):
+        for i, r in enumerate(tracks(t)[0]):
             d, j, z, n, _ = compare(r, W)[0]; rows += [dict(sound=lab, track=i + 1, s=round(float(v[0])), east=round(float(v[1])), north=round(float(v[2])), depth=round(float(v[3])), whale=j if d < FAR else "none") for v in r]; text = f"  track {i + 1}, {len(r)} places, {r[0, 0]:.0f} to {r[-1, 0]:.0f} s: "
             if d < FAR:
                 F = W[j - 1]; P = ears.at(F, np.clip(r[:, 0], *F["knots"][[0, -1]])); beside = np.hypot(*(r[:, 1:3] - P[:, :2]).T); g = 1e3 * (ears.ways(r[:, 1:4], X, ears.Water(1495., 1495.)) - ears.ways(P, X, ears.Water()))[:, :5]; g -= np.median(g, 1, keepdims=True); print(text + f"whale {j}, {d:.0f} m from our way, its depth {z:+.0f} m against ours")
@@ -230,4 +257,4 @@ def tables(folder):
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]; dict(hear=hear, teams=teams, cuts=cuts, several=several, fewer=fewer, tracker=tracker, mixture=mixture, tables=tables)[a[0]](*a[1:])
+    a = sys.argv[1:]; dict(hear=hear, teams=teams, cuts=cuts, wide=wide, several=several, fewer=fewer, tracker=tracker, mixture=mixture, tables=tables)[a[0]](*a[1:])
