@@ -84,6 +84,10 @@ Taking out the echoes does not end the trouble with several whales. The clicks o
 
 Our ear asks whether the 5 ms around the time due are twice as strong as the 10 ms just before. It was built for a copy of the click. So we looked at what really comes at that time, after each click of a whale whose place we know ([shape.py](shape.py), [output](shape.txt), [every pair](seen.csv), [every curve](shape.csv)).
 
+![Left: curves of loudness over time. The grey curve of the straight click is narrow, the blue one of the echo rises before the time due and falls slowly over 30 ms. Right: 27 rows, in each the blue dot stands to the right of the orange one](echo.png)
+
+*How to read it: left the mean loudness of a click (grey) and of its echo off the surface (blue), in thousandths of a second (ms) from the time due. Thin lines are the 27 pairs of a whale and a microphone. Right the same pairs: after how many of 100 clicks our program sees the echo (orange), and how many it is if it looks for the hump (blue).*
+
 - **The echo begins early and fades slowly.** In the test it reaches half of its height 5 to 6 ms before its top and falls below it 13 to 25 ms after. At H nine tenths of the energy of a straight click are over after 7 ms, and of its echo after 28 ms. The surface is no mirror. Waves beside the shortest way send a piece of the click down, too, and these pieces come later.
 - **So our ear took one part of the echo and compared it with another part of the same echo.** That is why it saw so few.
 
@@ -100,7 +104,7 @@ Our ear asks whether the 5 ms around the time due are twice as strong as the 10 
 - **The ways on the page do not use the hump yet.** They come from the ear of the plan. We only tried to take out more: with all peaks gone from 10 ms before to 25 ms after an echo the cleaned sound is as far off as before, 258 m ([output](after.txt)).
 - **The speed over the surface,** 1,514 m/s here and in #3251, belongs to the loudest moment of the echo, not to its first faint beginning.
 
-**The odd curves in the picture of the page.** One thin blue line rises some 10 ms before all others: that is the whale of 30 March at G in the first ten minutes, when it swam nearly above it. There a few metres of error in the place of a microphone count most, and G hears everything some 7 ms early, as the [mended numbers](numbers.csv) say. The last ones to rise belong to the farthest whales, 7 to 8.5 km from B, where the echo is hardly louder than the noise.
+**The odd curves in the picture.** One thin blue line rises some 10 ms before all others: that is the whale of 30 March at G in the first ten minutes, when it swam nearly above it. There a few metres of error in the place of a microphone count most, and G hears everything some 7 ms early, as the [mended numbers](numbers.csv) say. The last ones to rise belong to the farthest whales, 7 to 8.5 km from B, where the echo is hardly louder than the noise.
 
 ## How we tried to break it
 
