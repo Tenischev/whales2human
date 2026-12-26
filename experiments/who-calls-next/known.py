@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Can voices find a step like Dominica's where there is one? And how much of its voice does a caller keep? Both are asked of callers that are known by their direction: the calls of T-1539 on a towed line of hydrophones off Hawaii.
 
-    python3 known.py voices FOLDER PROCESSES known-voices.csv       reads the minutes that hold these calls, 170 MB each, one hydrophone, and keeps no sound (FOLDER: room for one minute per process)
+    python3 known.py voices FOLDER PROCESSES known-voices.csv       reads the minutes that hold these calls, 170 MB each, one hydrophone, and keeps no sound (FOLDER: room for one minute per process. What lies there stays as it is)
     python3 known.py sums known-recordings.csv PROCESSES             reads these minutes once more: size, MD5 and SHA-256 of each, with the number of its calls
     python3 known.py count known-voices.csv alone.csv looks.csv     without sound, needs the tables of T-1539 in ../ (work.py copies them)
 
 The voices are made as in voice.py, from the same filter and the same 444 samples of each click. The rules stood in the dated note of plan.md before we compared two voices from there.
 """
-import csv, hashlib, os, pathlib, subprocess, sys
+import csv, hashlib, pathlib, subprocess, sys, tempfile
 import numpy as np
 from collections import defaultdict
 from multiprocessing import Pool
@@ -38,11 +38,14 @@ def shape(x, t):
 
 
 def read(a):
-    """One minute: load, check, cut, throw away."""
+    """One minute: load into a new folder of its own, check, throw the folder away, cut. Nothing else in FOLDER is touched, also not after an error."""
     import soundfile as sf
-    name, digest, C, folder = a; raw = pathlib.Path(folder) / f"{os.getpid()}.flac"; subprocess.run(["curl", "-sSf", "--retry", "5", "-o", str(raw), BUCKET + name], check=True); b = raw.read_bytes()
-    if hashlib.new("md5" if len(digest) == 32 else "sha256", b).hexdigest() != digest: raise ValueError(f"{name} is not the file of T-1539")
-    n = len(b); del b; x, fs = sf.read(raw, dtype="int16", always_2d=True); raw.unlink(); assert fs == RATE; o = []
+    name, digest, C, folder = a
+    with tempfile.TemporaryDirectory(prefix="who-calls-next-", dir=folder) as own:
+        raw = pathlib.Path(own) / "minute.flac"; subprocess.run(["curl", "-sSf", "--retry", "5", "-o", str(raw), BUCKET + name], check=True); b = raw.read_bytes()
+        if hashlib.new("md5" if len(digest) == 32 else "sha256", b).hexdigest() != digest: raise ValueError(f"{name} is not the file of T-1539")
+        n = len(b); del b; x, fs = sf.read(raw, dtype="int16", always_2d=True)
+    assert fs == RATE; o = []
     for c in C:
         s = [shape(x[:, c["ear"]], t) for t in c["at"]]
         if all(v is not None and np.abs(v).max() > 0 for v in s): o.append((c["encounter"], c["start"], *map(voice.write, voice.rows(np.stack([v / np.abs(v).max() for v in s]), w.F4))))

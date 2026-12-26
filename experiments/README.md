@@ -28047,11 +28047,11 @@ Expect [compare.txt](seabed-copy/compare.txt): rank correlation 0.51 and p = 0.0
 
 [Page](../theories/current/deep-callers.md) · [Details](deep-callers/details.md) · [Plan, with its dated notes](deep-callers/plan.md) · Output: [the first two counts](deep-callers/move.txt), [the third](deep-callers/depart.txt), the same by second programs ([first](deep-callers/recount_move.txt), [second](deep-callers/recount_second.txt), [third](deep-callers/recount_depart.txt)), [where every call went](deep-callers/every_call.txt), [what the page says beside the counts](deep-callers/aside.txt), [callers beside hunting whales](deep-callers/on_the_move.txt), [calls that hide between clicks](deep-callers/pause.txt) · Tables: [all 1,770 calls with a reason each](deep-callers/every-call.csv), [the 59 deep callers](deep-callers/every-deep-caller.csv), [the calls as they were read](deep-callers/whole.csv), [their ways](deep-callers/whole-ways.csv), [the blind look](deep-callers/whole-looks.csv), [whales that leave](deep-callers/departures.csv), [the recordings with size, MD5 and SHA-256](deep-callers/recordings.csv)
 
-**The counts need no sound,** only the tables here, Python 3.10 or later, NumPy and SciPy, and matplotlib with Pillow for the picture. They take a few seconds. `work.py` puts the programs of this folder and of [the Gulf test](#fast-calls-and-diving-in-the-gulf-of-mexico) together in a new folder.
+**The counts need no sound,** only the tables here, Python 3.10 or later, NumPy and SciPy, and matplotlib with Pillow for the picture. They take a few seconds. `work.py` puts the programs of this folder and of [the Gulf test](#fast-calls-and-diving-in-the-gulf-of-mexico) together in a new folder. If there are files in it, it stops and touches nothing.
 
 ```sh
 cd experiments/deep-callers
-H=$(pwd); python3 work.py /tmp/deep; cd /tmp/deep
+H=$(pwd); D=$(mktemp -d); python3 work.py "$D/deep"; cd "$D/deep"
 python3 move.py                                                   # move.txt, the first two counts
 python3 depart.py after.csv $H/surface departures.csv             # depart.txt, the third count
 python3 every_call.py                                             # every_call.txt and two tables: where every call went
@@ -28070,7 +28070,7 @@ The table before its times were put right is [here](https://github.com/Tenischev
 **The same counts with the call finder mended,** with the tables of that reading in [mended/](deep-callers/mended/):
 
 ```sh
-cd $H; python3 work.py /tmp/deep-mended mended; cd /tmp/deep-mended
+cd $H; python3 work.py "$D/mended" mended; cd "$D/mended"
 python3 move.py; python3 depart.py after.csv $H/mended/surface departures.csv; python3 since.py after.csv departures.csv since.csv
 python3 every_call.py; python3 on_the_move.py; python3 aside.py $H/../gulf-fast-start after.csv departures.csv
 python3 compare.py $H/whole.csv whole.csv mended-calls.csv        # compare.txt, every call that falls out or comes in
@@ -28078,7 +28078,7 @@ python3 compare.py $H/whole.csv whole.csv mended-calls.csv        # compare.txt,
 
 Expect [move.txt](deep-callers/mended/move.txt): 4 of 9 votes again, p = .19, then 9 of 48 fast and 8 of 45 slower callers that go down. [depart.txt](deep-callers/mended/depart.txt): 9 whales leave where 2.9 were forecast, undecided. [compare.txt](deep-callers/mended/compare.txt): 11 calls fall out and 16 come in. The sound was read by `python3 mended.py PROGRAM ARGUMENTS`, with the same programs and arguments as in the first reading.
 
-**The second round,** American Samoa, with its own tables: `cd $H; python3 work.py /tmp/samoa samoa; cd /tmp/samoa; python3 samoa.py`. Expect [samoa.txt](deep-callers/samoa/samoa.txt): 112 pictures, all struck out by the eye, no vote. [The pictures](deep-callers/samoa/), [the words](deep-callers/samoa/whole-looks.csv), [the reasons](deep-callers/samoa/reasons.csv), [the plan](deep-callers/plan-samoa.md).
+**The second round,** American Samoa, with its own tables: `cd $H; python3 work.py "$D/samoa" samoa; cd "$D/samoa"; python3 samoa.py`. Expect [samoa.txt](deep-callers/samoa/samoa.txt): 112 pictures, all struck out by the eye, no vote. [The pictures](deep-callers/samoa/), [the words](deep-callers/samoa/whole-looks.csv), [the reasons](deep-callers/samoa/reasons.csv), [the plan](deep-callers/plan-samoa.md).
 
 **From the sound.** The commands for the reader, the blind look and the second programs are at the end of the [plan](deep-callers/plan.md), with their dated corrections. They read [NOAA's public bucket](../SOURCES.md#spipan200-pacific-islands-seabed-recordings-at-full-quality), need numba and soundfile, and take hours on four cores. One of them takes seconds: `python3 gulf_again.py picture.png` looks again at [one caller of the Gulf](deep-callers/gulf_again.txt) ([picture](deep-callers/gulf-again.png)).
 

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Puts the programs and lists together that this test runs.
 
-    python3 work.py WORK        fills the folder WORK. Then run everything there
+    python3 work.py WORK        fills the folder WORK, which has to be new or empty. Then run everything there
 
 The reader comes from ../deep-callers. The finder of echoes, who.py, is the one of T-2975. seeds.csv: the times of the calls that copies at 10 kHz had shown (../pacific-fast-start/calls.csv) at every recorder of recorders.csv, and the calls of the practice recorder of ../deep-callers (practice.csv).
 """
 import csv, pathlib, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent; work = pathlib.Path(sys.argv[1]); work.mkdir(parents=True, exist_ok=True)
+if any(work.iterdir()): sys.exit(f"Nothing done: there are files in {work}, and work.py could write over them. Name a new folder")
 for p in ("deep-callers/whale.py", "deep-callers/rests.py", "gulf-fast-start/cards.py", "gulf-fast-start/score.py", "deep-callers/deployments.csv"): shutil.copy(HERE.parent / p, work / pathlib.Path(p).name)
 for p, name in (("deep-callers/whole.csv", "read-before.csv"), ("deep-callers/samoa/whole.csv", "read-before-samoa.csv"), ("gulf-fast-start/calls.csv", "gulf-echoes-1.csv"), ("gulf-fast-start/whole.csv", "gulf-echoes-2.csv")): shutil.copy(HERE.parent / p, work / name)
 for n in ("hawaii-codas.csv", "hawaii-codas-encounters.csv", "hawaii-codas-minutes.csv", "hawaii-codas.md5", "beat-clicks.md5", "far-groups.sha256"): shutil.copy(HERE.parent / n, work / n)
