@@ -36,6 +36,14 @@ The sound of 25 March 2002, with five microphones.
 - **Six of the 89 grey circles beside a whale lie 139 to 554 m off its line.** In each of them two microphones or more disagree with the straight clicks of that whale by 90 ms or more ([list](after.txt)).
 - **In one stretch our own way is probably wrong.** Whale 3 has no line of echoes between second 234 and 323, and there our way goes down to 890 m. Two lines at A, which our program gave to nobody, would mean 746 m and 777 m, where we have 809 m and 885 m ([both rows](left.csv)).
 
+## The second track of the Toulon team
+
+The Toulon team shows five tracks. For the second one, from 688 to 947 s, we find no whale. It runs 200 m beside whale 1 and 495 m above it.
+
+**It is whale 1 once more.** The team used the microphones A, B, C and F. We took the three whales that were heard at that time and every mixture of their straight clicks and echoes at these four, 48 in all, and asked which one gives the differences of time of that track. One fits to 14 ms: **the echo of whale 1 at A, with its straight clicks at B, C and F.** The next one is 144 ms off. The other four tracks fit the straight clicks of whales 1, 3, 4 and 2, to 15 to 36 ms. If we place that mixture as if it were four straight clicks, a smooth way comes out, 120 to 170 m deep, with 1.7 m/s in the middle. It runs 17 m beside the published track.
+
+**The microphone that was not asked knows nothing of it.** At E each of its 298 clicks should come 307 ms after the click of whale 1. E hears something at that time in 3 of 100 cases, less than beside it (12). The clicks of whale 1 itself it hears in 85.
+
 **A report of the US Navy counts four, too.** Baggenstoss (2010) sorted the clicks of this very sound with another method, and ten attempts gave the same four whales. The page of the Toulon team itself speaks of "four whales" in its demonstration, as @vezmenov had noted. And the team warns in its paper that echoes can bring additional tracks at one step of its method. We have not found it said that this track is one. We have not asked them.
 
 **The two false tracks of T-1254's tracker are whale 1, too.** Nine places from 315 to 655 s are its straight clicks at B, C and F alone, to 4 ms. These three microphones stand on one line, and the place is the mirror image of the whale. A and E would have to hear it 3.6 s away from when they do. Three places from 655 to 695 s are its clicks at A, B and E alone, to 13 ms. (The finding of T-1254 rests on whales 1, 2 and 3 and stands. We had seen the first of the two doubles in #3251.)
@@ -104,6 +112,22 @@ Our ear asks whether the 5 ms around the time due are twice as strong as the 10 
 | The numbers of the program were tuned | they were, on ten other minutes of the same whale. The simple program has a handful of numbers and says the same |
 | The judge heard the same microphones | true. A mistake shared by four teams would stay hidden, for example in the speed of sound |
 | Our ways of 25 March are only our own | two other teams' programs put the same four whales within 12 to 33 m |
+
+## What it does not show
+
+- **That it works elsewhere.** One range off the Bahamas, two days, five whales. The sea there is deep and quiet, the microphones lie on the ground, and the whales swim .8 to 8.5 km away.
+- **That it works for calls.** All of this is hunting clicks. A call is short, and a line of echoes needs a minute.
+- **The true place.** No whale carried a tag. The judge is what four teams found in the same recordings, read from a figure by its pixels (5 m to the east and 11 m to the north each).
+- **Anything about four whales by a planned test.** All of 25 March, the lost second, the simple program and the shape of the echo came after the count or on known sound.
+- **What the whales do.** It is about hearing, not about meaning.
+
+## How it was checked
+
+- **The plan was public first,** with all programs and the mended numbers, at 07:07:47 UTC on 26 December ([version](https://github.com/Tenischev/whales2human/blob/2907cf963/experiments/echo-ears/plan.md)). Then the test was measured and counted ([version of 07:08:48](https://github.com/Tenischev/whales2human/tree/21102a4d5/experiments/echo-ears)). Its files had been on our disk, and we had seen the published way. The plan says so.
+- **Every number can be made again without any sound,** from the tables here ([Replay](../../experiments/README.md#every-microphone-has-two-ears)). All outputs were made anew in a fresh copy on 26 December. Only the shape of the echo needs the recordings.
+- **SHA-256** of all 37 sound files and of the paper with the judge's figure: [recordings.csv](recordings.csv).
+- **The tables of the Toulon team** we read in a browser and noted to the metre. They may not be copied, so we give [distances and times](beside.csv) and none of their places.
+- **Claude Code wrote the plan, the programs and this page.** The goal and the idea of the spread-out echo are @Tenischev's. No person has checked the programs.
 
 ## Who did this before
 
