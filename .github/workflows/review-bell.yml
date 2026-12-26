@@ -1,0 +1,27 @@
+name: Review bell
+# Only in this fork: looks upstream for new reviews, comments and mentions and
+# rings on pull request 1 of the fork. See .github/review-bell/bell.py.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+concurrency:
+  group: review-bell
+jobs:
+  ring:
+    if: github.repository == 'Tenischev/whales2human'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/review-bell
+      - run: python3 .github/review-bell/bell.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BELL_PR: '1'
