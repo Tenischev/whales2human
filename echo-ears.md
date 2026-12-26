@@ -11,8 +11,8 @@ Read `discoveries/echo-ears.md` first. Every moment, every whale and every check
 ## Evidence
 
 - **Prediction:** 100 m or less from the published way, for 80 of 100 moments or more, and the usual way at least twice as far off
-- **Plan:** public with all programs at 07:07:47 UTC on 26 December ([version](https://github.com/Tenischev/whales2human/blob/2907cf963/experiments/echo-ears/plan.md)). Then the 15 minutes of the test were measured and counted ([version of 07:08:48](https://github.com/Tenischev/whales2human/tree/21102a4d5/experiments/echo-ears)). We knew the published way, the program does not get it
-- **Data:** Bahamas recordings of the Monaco workshop of 2005 (SMONACO), 37 files with SHA-256. Practice and test 30 March 2002, one whale. After the count 25 March 2002, several whales, a known sound
+- **Plan:** public with all programs at 07:07:47 UTC on 26 December ([version](https://github.com/Tenischev/whales2human/blob/2907cf963/experiments/echo-ears/plan.md)). Then the 15 minutes of the test were measured and counted ([version of 07:08:48](https://github.com/Tenischev/whales2human/tree/21102a4d5/experiments/echo-ears)). We knew the published way, the program does not get it. Nothing had been measured in these minutes: #3251 lists their files as practice, but its program cut them off at minute 10, where this test begins
+- **Data:** Bahamas recordings of the Monaco workshop of 2005 (SMONACO), 37 files with SHA-256, the same as in our [#3251](https://github.com/DenisSergeevitch/whales2human/pull/3251), which asked one microphone alone. Practice and test 30 March 2002, one whale. After the count 25 March 2002, several whales, a known sound: it was the test of #3251
 
 | Way, three microphones, 44 moments | Moments with a place | Off, the middle one | In plain words |
 | --- | ---: | ---: | --- |
