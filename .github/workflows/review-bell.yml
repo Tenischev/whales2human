@@ -1,9 +1,7 @@
 name: Review bell
-# Only in this fork: looks upstream for new reviews, comments and mentions and
-# rings on pull request 1 of the fork. See .github/review-bell/bell.py.
+# Only in this fork, and only by hand: a second look upstream for reviews,
+# comments and mentions, if the push from Gmail (branch review-bell) is in doubt.
 on:
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       since:
