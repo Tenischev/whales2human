@@ -1,0 +1,42 @@
+## One claim, suggestion or correction
+
+- New track, after the open question of T-1268: does the pause before a call tell who makes it, when the callers are not known by labels? **This branch is built on #2994,** so its files show here too until it is merged. New here: `theories/current/who-calls-next.md` and `experiments/who-calls-next/`
+- Owner: @Tenischev, whose wish it is to give every caller a name. Claude Code (Claude Opus 5.6) wrote the plan, the programs and the page. No person has checked them
+- Type: planned test. Suggested decision: undecided, page in `theories/current/`, no row in the README, no level of the progress bar changes
+- One sentence: by voice the rule of Dominica, that a quick next call comes from another whale, does not show at recorders of the Pacific. Off Hawaii, by direction, it is open. And because our voices missed their own check there by 4 points, this count cannot rule the rule out
+
+Read `theories/current/who-calls-next.md` first. Every call, every encounter, every recorder and all checks are in `experiments/who-calls-next/details.md`.
+
+## Evidence
+
+- **Plan:** public at 17:50 UTC on 25 December, before two calls of the Pacific were compared by voice and before any of the new recordings was opened. The check with callers of known direction was planned after the count and before any voice from there was made. All changes are dated notes
+- **Data:** NOAA Fisheries, Pacific Islands Passive Acoustic Network, [doi:10.25921/69ge-bc95](https://doi.org/10.25921/69ge-bc95), 39 recorders, 2009 to 2024, and 395 minutes of NOAA's towed line of microphones off Hawaii of 2017, with the calls of T-1539. SHA-256 of every recording in `recordings.csv` and `known-recordings.csv`
+
+**How to read the table.** *The same whale next* is the share of next calls that come from the whale that called before. *Short* is a silence of .6 to 2.5 s, *long* one of 2.5 to 10 s. The *step* is long less short. Dominica's rule is a step far above 0. In brackets stand the 95% limits, whole encounters drawn by lot.
+
+| Where, and how the callers are told apart | The same whale next: short | long | Step, points |
+| --- | ---: | ---: | ---: |
+| Dominica, labels given by people | 33% (23 to 44) | 69% (63 to 75) | +36 (+26 to +46) |
+| **Pacific recorders, by voice: the test**, 280 and 525 pairs | **65% (51 to 80)** | **51% (41 to 61)** | **−14 (−32 to +2)** |
+| **Off Hawaii, by direction**, 64 and 253 pairs in 8 encounters | 60% (39 to 94) | 75% (63 to 85) | +15 (−15 to +34) |
+| The check, 62 and 224 pairs off Hawaii, every pair the same: by direction | 40% (30 to 93) | 81% (69 to 97) | +41 (−1 to +49) |
+| the same pairs by voice | 42% (9 to 142) | 102% (87 to 129) | +60 (−25 to +104), 19 off, and 15 were allowed |
+
+- **Why undecided:** by the count alone the verdict would be "no step like the one off Dominica". But the rule for the voices was: within 15 points of the step by direction, or the page has to say in its first sentence that it cannot rule out such a step. It says so
+- **Corrected by us on 26 December:** the page said that the rule shows off Hawaii, +41. That took every pair the same, and one day gives 46 of the 64 quick next calls. With the weights that the plan had fixed it is +15 (−15 to +34), undecided. The plan had this number since 25 December, the page did not. The test and the verdict stay as they were
+- **All collections in three ways of counting** are in the details. At the recorders the answer is the same in all three. The voices do not hide a step: theirs is the larger one in all twelve counts of the check
+- **No sample left out:** a table says for each of the 4,947 groups of clicks where it went and why. All 805 pairs and all 27 encounters are in the pictures
+- **Checks:** a second program that reads the sound again. A blind look at 265 calls, without the 35 that were struck out −19 (−38 to −4). The 862 pieces of sound with a call read again after @GusevV1987 had found a fault of our call finder in #2975: step −13 (−32 to +3)
+- **Review so far:** @solucas1 counted that our rule of silence cannot hide a step like Dominica's. @abarsegov got the same voices off Hawaii and tested our guess that neighbours take turns there. It failed, 12 of 23, and the page says so
+- **Strongest limits:** 24 of the 27 encounters come from one reef. Loud calls show no step either way. Whether the recorders and the ship differ is open: 29 points, −5 to +55
+- **It does not say** who answers whom, and nothing about meaning. T-1268 itself stays as it is
+- **Replay:** `experiments/README.md`, section "Who calls next in the Pacific, by voice" (no sound, about three minutes). Since the evening of 26 December our programs leave files of others alone in the folder that they are given: `work.py` takes only a new or empty one, `known.py` makes its own new folder inside. We looked for this after the maintainer's review of #3137. All outputs are the same
+
+## Before requesting review
+
+- [x] LOG.md, DISCOVERY_REVIEWS.md and SOURCES.md updated, all with the number of this pull request
+- [x] README discovery table and progress bar unchanged
+- [x] Earlier results stay as they are. The page of T-1268 gets one sentence that points here
+- [x] No private, sensitive or unlicensed files. No sound is copied
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
