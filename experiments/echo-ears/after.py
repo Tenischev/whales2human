@@ -5,6 +5,7 @@
     python3 after.py teams             the test against each of the four teams alone, and the teams against each other
     python3 after.py cuts              the count once more, with the second put back that the recording of microphone H lost: places_filled.csv
     python3 after.py wide              the usual way of the test, with the whole hump of each echo taken out
+    python3 after.py third             the test with two microphones: does the third one, which had no part, hear the clicks and their echoes when the place asks for it?
     python3 after.py several           25 March: the whales that five microphones find, ways.csv, and every line of echoes that belongs to none, left.csv
     python3 after.py fewer HOW         25 March with four and with three of the five microphones. HOW: ears (our program), full (the tracker of T-1254, full sound) or clean (the same, echoes taken out)
     python3 after.py tracker           25 March: the tracker of T-1254, unchanged, with the full sound and with the echoes taken out: tracker.csv
@@ -105,6 +106,23 @@ def wide():
 
 
 # ---------------------------------------------------------------- four whales
+
+def in_time(t, v, wide=.12):
+    """How many of 100 times v have an arrival in t within 5 ms, at the best common shift of up to 120 ms: that shift in ms, and how many."""
+    lo, hi = np.searchsorted(t, v - wide), np.searchsorted(t, v + wide); d = np.concatenate([t[i:j] - c for i, j, c in zip(lo, hi, v)]) * 1e3; own = np.repeat(np.arange(len(v)), hi - lo)
+    x = np.arange(-1e3 * wide + 10, 1e3 * wide - 9, 2); h = [len(set(own[np.abs(d - y) <= 5])) for y in x]; i = int(np.argmax(h)); return float(np.median(d[np.abs(d - x[i]) <= 5])), 100 * h[i] / len(v)
+
+
+def third():
+    a, b, use = count.DAYS["test"]; T, X, L = count.load("test"); water = ears.Water(); way, _ = count.judge(np.arange(a + 15., b - 14, 20.))
+    print("Two microphones and their echoes place the whale, the side is told. Then the third one, which had no part in it, is asked at the times that the place gives, each time at the best common shift of up to 120 ms.\nFor chance its clock is shifted by 1 to 13 whole seconds to both sides.")
+    for two in ("GH", "GI", "HI"):
+        k = [use.index(m) for m in two]; m = next(i for i, u in enumerate(use) if u in "GHI" and i not in k); F = ears.whales([T[i] for i in k], X[k], [L[i] for i in k], water, many=1, side=count.side(X[k], way))[0]["way"]; W = ears.at(F, F["made"]); click, echo = (ears.slope(W, X, e, water)[0] for e in (m, m + len(X)))
+        for what, late in (("clicks", click), ("echoes", echo)):
+            v = F["made"] + late; at, n = in_time(T[m], v); c = [in_time(T[m], v + s)[1] for s in (*range(-13, 0), *range(1, 14))]; print(f"  {two} place, {use[m]} is asked for {len(v)} {what}: {n:.0f} of 100 come, {at:+.0f} ms beside the time. With a shifted clock {np.median(c):.0f} in the middle, {max(c):.0f} at most")
+        print(f"     (the echo is due {1e3 * (echo - click).min():.0f} to {1e3 * (echo - click).max():.0f} ms after the click)")
+    print("test.txt gives other numbers for the echoes at H and I, -211 and -360 ms. count.py looks 400 ms to both sides, and there the click itself lies inside, which is heard more often")
+
 
 def made(q, gap=.008):
     """When the whale clicked: the clicks of its lines moved back to it, joined when within 8 ms."""
@@ -257,4 +275,4 @@ def tables(folder):
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]; dict(hear=hear, teams=teams, cuts=cuts, wide=wide, several=several, fewer=fewer, tracker=tracker, mixture=mixture, tables=tables)[a[0]](*a[1:])
+    a = sys.argv[1:]; dict(hear=hear, teams=teams, cuts=cuts, wide=wide, third=third, several=several, fewer=fewer, tracker=tracker, mixture=mixture, tables=tables)[a[0]](*a[1:])

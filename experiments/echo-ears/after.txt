@@ -158,6 +158,20 @@ The test with the second put back, the usual way with the echoes taken out:
   from 10 ms before to 25 ms after, depth searched: 2735 of 4608 peaks left, 1219 m off, 39 of 44 moments
   from 10 ms before to 25 ms after, depth told: 2735 of 4608 peaks left, 258 m off, 39 of 44 moments
 
+$ python3 after.py third
+Two microphones and their echoes place the whale, the side is told. Then the third one, which had no part in it, is asked at the times that the place gives, each time at the best common shift of up to 120 ms.
+For chance its clock is shifted by 1 to 13 whole seconds to both sides.
+  GH place, I is asked for 2183 clicks: 19 of 100 come, -30 ms beside the time. With a shifted clock 3 in the middle, 6 at most
+  GH place, I is asked for 2183 echoes: 11 of 100 come, -34 ms beside the time. With a shifted clock 3 in the middle, 4 at most
+     (the echo is due 279 to 341 ms after the click)
+  GI place, H is asked for 1524 clicks: 31 of 100 come, +31 ms beside the time. With a shifted clock 3 in the middle, 7 at most
+  GI place, H is asked for 1524 echoes: 17 of 100 come, +30 ms beside the time. With a shifted clock 3 in the middle, 5 at most
+     (the echo is due 209 to 278 ms after the click)
+  HI place, G is asked for 1114 clicks: 19 of 100 come, +20 ms beside the time. With a shifted clock 4 in the middle, 18 at most
+  HI place, G is asked for 1114 echoes: 13 of 100 come, +49 ms beside the time. With a shifted clock 4 in the middle, 9 at most
+     (the echo is due 597 to 796 ms after the click)
+test.txt gives other numbers for the echoes at H and I, -211 and -360 ms. count.py looks 400 ms to both sides, and there the click itself lies inside, which is heard more often
+
 $ python3 after.py tracker
 The tracker of T-1254, full sound, 14375 of 14375 peaks
   track 1, 36 places, 15 to 1055 s: whale 1, 12 m from our way, its depth +21 m against ours
