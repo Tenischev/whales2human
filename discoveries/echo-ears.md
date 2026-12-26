@@ -42,7 +42,7 @@ A place in the sea has three numbers. Three microphones that know only straight 
 
 ## What speaks against it
 
-- **The judge is no tag on the whale.** Four teams found the way in the same recordings, and they differ. From White and others, the first in our plan, we are 53 m off, from Giraudet and Glotin 40 m, but from Nosal and Frazer 101 m and from Morrissey and others 137 m. With one of the last two alone as the judge rule 1 would have missed its 100 m. The full sound is 1,240 m or more from each of the four.
+- **The judge is no tag on the whale.** Four teams found the way in the same recordings, and they differ. From the first in our plan we are 53 m off, from the others 40, 101 and 137 m. With one of the last two alone as the judge rule 1 would have missed its 100 m. The full sound is 1,240 m or more from each of the four ([team by team](../experiments/echo-ears/details.md#every-moment)).
 - **We had seen the published way before.** The program does not get it.
 - **It is one whale that clicks alone.** That is the easy case.
 
@@ -85,9 +85,7 @@ In the test three microphones were enough because one whale clicked alone. With 
 
 A reflected wave should be more spread out than the first one, @Tenischev had said. Our ear was built for a copy of the click all the same. In truth the echo is half as high already 5 to 6 ms before its top, and again only 13 to 25 ms after. The surface is no mirror: waves beside the shortest way send a piece of the click down, too.
 
-**With four whales at once** the hump is seen after 48 of 100 clicks, the loudest moment near the time due after 38, and our ear so far sees 31. For one whale alone the loudest moment is enough ([all counts](../experiments/echo-ears/details.md#the-echo)).
-
-The shape of the hump was read off minutes 0 to 10 only. It sees more than our ear so far in each of the 27 pairs. The ways on this page do not use it yet.
+**With four whales at once** our ear so far sees the echo after 31 of 100 clicks, an ear made for the hump after 48 ([all counts](../experiments/echo-ears/details.md#the-echo)). We read the shape of the hump off minutes 0 to 10 only. The ways on this page do not use it yet.
 
 ## What it does not show
 
@@ -97,7 +95,7 @@ The shape of the hump was read off minutes 0 to 10 only. It sees more than our e
 
 ## How it was checked
 
-The plan with all programs was public at 07:07:47 UTC on 26 December ([version](https://github.com/Tenischev/whales2human/blob/2907cf963/experiments/echo-ears/plan.md)), then the test was measured and counted ([version of 07:08:48](https://github.com/Tenischev/whales2human/tree/21102a4d5/experiments/echo-ears)). Its files had been on our disk, unread. Every number can be made again without sound. [SHA-256 of all 37 sound files](../experiments/echo-ears/recordings.csv) is there. The tables of the Toulon team may not be copied, so we give [distances and times](../experiments/echo-ears/beside.csv) only. Claude Code wrote the plan, the programs and this page. No person has checked the programs.
+The plan with all programs was public at 07:07:47 UTC on 26 December ([version](https://github.com/Tenischev/whales2human/blob/2907cf963/experiments/echo-ears/plan.md)), then the test was measured and counted ([version of 07:08:48](https://github.com/Tenischev/whales2human/tree/21102a4d5/experiments/echo-ears)). Its files had been on our disk, unread. All counts can be made again without sound, only the shape of the echo needs it. [SHA-256 of all 37 sound files](../experiments/echo-ears/recordings.csv) is there. The tables of the Toulon team may not be copied, so we give [distances and times](../experiments/echo-ears/beside.csv) only. Claude Code wrote the plan, the programs and this page. No person has checked the programs.
 
 ## Who did this before, and what comes next
 
