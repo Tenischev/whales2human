@@ -1,0 +1,18 @@
+Rules 1 to 3
+   both earlier calls lie in the file of the new one, or neither does: the file cannot help: right whale in 90 of 115 = 78 of 100 (74 to 84; 70 to 86), 8 encounters
+      both do: right whale in 49 of 61 = 80 of 100 (76 to 88; 71 to 89), 7 encounters
+      neither does: right whale in 41 of 54 = 76 of 100 (70 to 86; 65 to 87), 6 encounters
+   only the right one does: the file helps: right whale in 88 of 115 = 77 of 100 (68 to 84; 68 to 84), 7 encounters
+   only the wrong one does: the file misleads: right whale in 7 of 10 = 70 of 100 (50 to 88; 33 to 93), 4 encounters
+Rule 4, the other whale's call is always the younger one
+   both earlier calls lie in the file of the new one, or neither does: the file cannot help: right whale in 65 of 94 = 69 of 100 (61 to 76; 57 to 79), 7 encounters
+      both do: right whale in 24 of 30 = 80 of 100 (70 to 96; 62 to 93), 5 encounters
+      neither does: right whale in 41 of 64 = 64 of 100 (45 to 75; 47 to 76), 6 encounters
+   only the right one does: the file helps: 0 cases
+   only the wrong one does: the file misleads: right whale in 20 of 29 = 69 of 100 (62 to 77; 55 to 85), 5 encounters
+Two earlier calls about equally old
+   both earlier calls lie in the file of the new one, or neither does: the file cannot help: right whale in 71 of 114 = 62 of 100 (58 to 68; 51 to 72), 6 encounters
+      both do: right whale in 15 of 17 = 88 of 100 (78 to 100; 71 to 100), 4 encounters
+      neither does: right whale in 56 of 97 = 58 of 100 (51 to 64; 46 to 67), 6 encounters
+   only the right one does: the file helps: 1 cases
+   only the wrong one does: the file misleads: 1 cases
