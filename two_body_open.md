@@ -12,7 +12,7 @@ Read `discoveries/two-numbers.md` first. Every place, every control and a reason
 
 - **Prediction:** both numbers are more alike within one place than between places, chance .025 or less
 - **Plan:** public with all programs at 06:03:25 UTC on 27 December ([version](https://github.com/Tenischev/whales2human/blob/24354415b2/experiments/two-numbers/plan.md)). Then the sound was read, and counted at 06:43:42 UTC ([version](https://github.com/Tenischev/whales2human/tree/d0a09f5f1c/experiments/two-numbers))
-- **Data:** 217 hourly files of the Gulf of Mexico (SRHGOM), 276 GB, 18 recorders at 8 places, each with SHA-256. 87 of them we had opened before for the length and the distance of whales (T-2975). The first version of the plan missed that. A note before the count says it
+- **Data:** 217 hourly files of the Gulf of Mexico, recorded by BOEM, Cornell University and WHOI (SRHGOM, terms of NCEI, linked and not copied), 276 GB, 18 recorders at 8 places, each with SHA-256. 87 of them we had opened before for the length and the distance of whales (T-2975). The first version of the plan missed that. A note before the count says it
 - **Units:** 249 whales in 97 recordings of 14 recorders. The unit is the recording, with the middle of its whales. 20 of the 249 could be a second track of the same animal. Counted once, both rules hold the same
 
 | Asked | What comes back | How late | In plain words |
@@ -30,6 +30,7 @@ Read `discoveries/two-numbers.md` first. Every place, every control and a reason
 - **76 further hours for that question** (97 GB, no vote): the other box gives .31 at a third place and .88 at S3 moved. But 18 of the 23 lines there are probably ships' propellers and no whales. In the test it is at most 5 of 249, and both rules hold without them
 - **Also after the count:** the course of the echo goes with the place (chance .0001) and not with the box (.54)
 - **26 of 97 recordings lie far from their place.** All stay in the count, each is listed with what we see there, for 5 we have no reason
+- **Not part of this:** callers, listeners and behavior. It is about how sound reaches a microphone
 - **Claim limit:** the numbers do not name the ground. World maps say mud at all eight places, samples at the six that have some. Nothing here says that whales are heard better with it. That is the next test
 - **Replay:** `experiments/README.md`, section "Two numbers for the ground" (one minute, no sound needed)
 
