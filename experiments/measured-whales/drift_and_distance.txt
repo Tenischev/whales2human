@@ -1,0 +1,62 @@
+30 March, all pieces of #4010: 77 pieces, whales {'O': 77}
+   heard against reckoned from depth and distance +0.91, from depth alone +0.62; middle difference 0.031 ms/s
+   depth and distance ask for 0.05 ms/s or more: same sign heard 55 of 56
+   depth and distance ask for 0.1 ms/s or more: same sign heard 43 of 44
+   depth and distance ask for 0.2 ms/s or more: same sign heard 21 of 22
+   0.2 ms/s or more heard: the depth goes that way 18 of 20
+   0.3 ms/s or more heard: the depth goes that way 10 of 11
+   depth changes by .2 m/s or more: the drift says so 30 of 34. The others:
+      O at G, 790 s: depth +0.25 m/s, distance +1.15 m/s, heard -0.171, reckoned -0.037 ms/s, depth alone +0.255
+      O at G, 1090 s: depth +0.25 m/s, distance +1.79 m/s, heard -0.135, reckoned -0.179 ms/s, depth alone +0.215
+      O at J, 190 s: depth -0.32 m/s, distance -1.61 m/s, heard +0.022, reckoned +0.007 ms/s, depth alone -0.164
+      O at J, 250 s: depth -0.32 m/s, distance -1.55 m/s, heard +0.052, reckoned +0.000 ms/s, depth alone -0.169
+   its first ten minutes, with places of our own: 35 pieces, whales {'O': 35}
+   heard against reckoned from depth and distance +0.95, from depth alone +0.63; middle difference 0.030 ms/s
+   depth and distance ask for 0.05 ms/s or more: same sign heard 24 of 24
+   depth and distance ask for 0.1 ms/s or more: same sign heard 17 of 17
+   depth and distance ask for 0.2 ms/s or more: same sign heard 8 of 8
+   0.2 ms/s or more heard: the depth goes that way 8 of 8
+   0.3 ms/s or more heard: the depth goes that way 3 of 3
+   depth changes by .2 m/s or more: the drift says so 9 of 11. The others:
+      O at J, 190 s: depth -0.32 m/s, distance -1.61 m/s, heard +0.022, reckoned +0.007 ms/s, depth alone -0.164
+      O at J, 250 s: depth -0.32 m/s, distance -1.55 m/s, heard +0.052, reckoned +0.000 ms/s, depth alone -0.169
+30 March, pieces that do not overlap: 40 pieces, whales {'O': 40}
+   heard against reckoned from depth and distance +0.90, from depth alone +0.66; middle difference 0.032 ms/s
+   depth and distance ask for 0.05 ms/s or more: same sign heard 29 of 29
+   depth and distance ask for 0.1 ms/s or more: same sign heard 25 of 25
+   depth and distance ask for 0.2 ms/s or more: same sign heard 14 of 14
+   0.2 ms/s or more heard: the depth goes that way 12 of 13
+   0.3 ms/s or more heard: the depth goes that way 7 of 7
+   depth changes by .2 m/s or more: the drift says so 18 of 20. The others:
+      O at G, 790 s: depth +0.25 m/s, distance +1.15 m/s, heard -0.171, reckoned -0.037 ms/s, depth alone +0.255
+      O at J, 190 s: depth -0.32 m/s, distance -1.61 m/s, heard +0.022, reckoned +0.007 ms/s, depth alone -0.164
+25 March, change of depth within 60 s: 35 pieces, whales {'P': 13, 'Q': 4, 'R': 5, 'S': 13}
+   heard against reckoned from depth and distance +0.79, from depth alone +0.75; middle difference 0.146 ms/s
+   depth and distance ask for 0.05 ms/s or more: same sign heard 25 of 33
+   depth and distance ask for 0.1 ms/s or more: same sign heard 22 of 26
+   depth and distance ask for 0.2 ms/s or more: same sign heard 18 of 19
+   0.2 ms/s or more heard: the depth goes that way 22 of 25
+   0.3 ms/s or more heard: the depth goes that way 16 of 16
+   depth changes by .2 m/s or more: the drift says so 21 of 27. The others:
+      Q at A, 158 s: depth +0.28 m/s, distance +0.01 m/s, heard -0.150, reckoned +0.217 ms/s, depth alone +0.219
+      P at A, 944 s: depth -0.21 m/s, distance -0.31 m/s, heard +0.050, reckoned -0.094 ms/s, depth alone -0.130
+      S at B, 788 s: depth -0.33 m/s, distance -0.07 m/s, heard +0.050, reckoned -0.173 ms/s, depth alone -0.178
+      S at C, 334 s: depth +0.25 m/s, distance +0.93 m/s, heard -0.200, reckoned +0.054 ms/s, depth alone +0.138
+      Q at E, 125 s: depth -0.52 m/s, distance -1.08 m/s, heard +0.000, reckoned -0.151 ms/s, depth alone -0.214
+      Q at E, 155 s: depth -0.32 m/s, distance -1.08 m/s, heard +0.100, reckoned -0.070 ms/s, depth alone -0.133
+25 March, change of depth within 90 s: 57 pieces, whales {'P': 21, 'Q': 6, 'R': 10, 'S': 20}
+   heard against reckoned from depth and distance +0.62, from depth alone +0.52; middle difference 0.154 ms/s
+   depth and distance ask for 0.05 ms/s or more: same sign heard 33 of 42
+   depth and distance ask for 0.1 ms/s or more: same sign heard 28 of 32
+   depth and distance ask for 0.2 ms/s or more: same sign heard 21 of 22
+   0.2 ms/s or more heard: the depth goes that way 28 of 37
+   0.3 ms/s or more heard: the depth goes that way 20 of 25
+   depth changes by .2 m/s or more: the drift says so 23 of 31. The others:
+      R at A, 78 s: depth -0.35 m/s, distance -1.51 m/s, heard +0.500, reckoned +0.017 ms/s, depth alone -0.259
+      P at A, 944 s: depth -0.21 m/s, distance -0.31 m/s, heard +0.050, reckoned -0.094 ms/s, depth alone -0.130
+      P at B, 164 s: depth +0.30 m/s, distance -0.10 m/s, heard -0.100, reckoned +0.091 ms/s, depth alone +0.088
+      S at B, 788 s: depth -0.25 m/s, distance -0.07 m/s, heard +0.050, reckoned -0.131 ms/s, depth alone -0.136
+      Q at E, 155 s: depth -0.32 m/s, distance -1.08 m/s, heard +0.100, reckoned -0.070 ms/s, depth alone -0.133
+      S at E, 785 s: depth +0.43 m/s, distance -1.15 m/s, heard -0.250, reckoned +0.713 ms/s, depth alone +0.490
+      R at F, 140 s: depth +0.34 m/s, distance +1.50 m/s, heard -0.150, reckoned +0.036 ms/s, depth alone +0.126
+      R at F, 1095 s: depth -0.34 m/s, distance +0.04 m/s, heard +0.000, reckoned -0.119 ms/s, depth alone -0.116
