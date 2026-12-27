@@ -1,1 +1,1 @@
-[NEW] One microphone against four: our echo tools find whales, take their echoes out and tell their distance, the waves miss their mark
+[T-4255] One microphone against four: our echo tools find whales and take their echoes out, the distance needs to know the whale, the waves miss their mark
