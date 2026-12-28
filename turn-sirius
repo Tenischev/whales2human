@@ -1,0 +1,39 @@
+<!-- claude-projects-attribution: {"github_login":"Tenischev"} -->
+## One claim, suggestion or correction
+
+- Follow-up of [T-2886](https://github.com/DenisSergeevitch/whales2human/blob/main/theories/failed/after-a-call.md), which left a lead: whales leave the surface some minutes after a call. The branch stands on `main` alone
+- Owner: @Tenischev. Claude Code (Claude Opus 5.6) wrote the plan, the programs and the page. No person has checked them
+- Type: planned test, all rules and programs public before the new sound was opened
+- One sentence: on 73 new encounters from the Gulf of Mexico more echo lines sink 6 to 18 minutes after a call than at other moments of the same encounter (+.109 against −.007), and 15 whales leave the surface where 6.3 are expected, but whether the diver is the caller stays open
+
+Read `discoveries/down-after-a-call.md` first. Every place and all side counts are in `experiments/group-turns/details.md`.
+
+## Evidence
+
+- **Plan:** public with its programs at 02:37:44 UTC on 28 December ([version](https://github.com/Tenischev/whales2human/blob/0211a3a4839a1d5dd1bd859148c96f50f91bc90d/experiments/group-turns/plan.md)). Tables public at 04:06 ([version](https://github.com/Tenischev/whales2human/tree/9c81113c481bc9233040e7f56e5bfaaa80e5a555/experiments/group-turns/new)), then one count. No rule changed
+- **Data:** BOEM Rockhopper recorders, 18 deployments read, 2018 to 2020, the 73 encounters come from 16 of them. 245 whole recordings, each with SHA-256. No new call lies less than 6 hours from a known one. 901 marked calls, 153 looked at blind, 47 struck out
+- **Units:** the encounter. One of its moments is drawn by lot, the call among them
+
+| Question | Asked | After the call | Other moments | Chance | Verdict |
+| --- | --- | ---: | ---: | ---: | --- |
+| 1 net way of the echo lines | .01 | +.109 | −.007 | 0 of 100,000 | **held** |
+| 2 beyond what the past foretells | .01 | +.100 | −.003 | 0 of 100,000 | **held** |
+| 3 without the longest sinking line | .01 | −.030 | −.068 | .048 | no: "a whale", not "whales" |
+| 4 only lines too steep for swimming nearer | .01 | +.110 | +.018 | 0 of 100,000 | yes: "down" |
+| whales that leave the surface after 6 to 12 minutes | .025 | 15 | 6.3 and 6.6 | .003, .004 | **held** |
+
+- **As strong as in the known sound** (+.115 and +.127). On dates without a known encounter +.112 and −.007
+- **Strongest competing explanations:** the caller itself dives (open, and the simplest reading). A shared rhythm of dives brings the call and the dive (open, our own bet). **Against moments that came up as much and are as quiet, or more so, only +.031 (−.026 to +.092) is left,** against the three moments most like the call +.103 (+.042 to +.164). A stricter forecast by @alitsvin (#4387) leaves it open, too. The choice of the cleanest call (no, the first call after half an hour without one gives +.074 and +.002)
+- **Against us:** every line counted once leaves +.024 and −.012 (.02). A blind look at 40 pairs of pictures leans the same way only (.08). S7 goes the other way with 3 encounters. After long exchanges of calls it is not shown. Known sound of the Pacific would not have passed the first question. 73 encounters came where we had forecast 125. One recorder gives 5 of the 15 whales that leave, without it the second question does not pass (.052). The rule by which 47 pictures were struck out was not in the plan. With nothing struck out (94 encounters) both questions hold as well, +.093 against +.003 and 19 whales against 8.8
+- **Replay:** `experiments/README.md`, section "After a call a whale goes down" (about two minutes, no sound needed)
+
+## Before requesting review
+
+- [x] LOG.md, DISCOVERY_REVIEWS.md and SOURCES.md updated, all with the number of this pull request
+- [x] README.md: one new row in the table of discoveries. The progress bar stays: a timing alone passes no check of the listener stage, and we cannot say who dives
+- [x] Earlier results stay as they are. `after-a-call.md` gets one sentence with a link to this test
+- [x] No private, sensitive or unlicensed files. No sound is copied
+
+**Changed on 28 December after the [review](https://github.com/DenisSergeevitch/whales2human/pull/4386#pullrequestreview-6526134103) by @siriusfreak,** who counted all tables again with the same numbers: the strict comparison, the count without one recorder, the count with nothing struck out, and more careful sentences on the page and in the README. The planned verdicts stay. Our rows in LOG, SOURCES and DISCOVERY_REVIEWS stand between older ones on purpose, so that open pull requests do not collide at the last line.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
