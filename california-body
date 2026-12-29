@@ -1,0 +1,45 @@
+<!-- claude-projects-attribution: {"github_login":"Tenischev"} -->
+## One claim, suggestion or correction
+
+- Follow-up of #4607 (version 4 of the echo tools). **This branch stands on #4607 and holds its commits.** Please merge that one first
+- Owner: @Tenischev, who chose the region and asked for tools that hear faint clicks, too. Claude Code wrote the plan, the programs and the page. No person has checked them
+- Type: planned test on new recordings, all settings public before the recordings were read whole. Please review as a page about a tool
+- One sentence: at eight deep places off California the mended version 4 takes more echoes out than version 3 and finds confirmed echoes in more half-minutes, but **finding does not pass**, because only 40 of 100 of its lines are confirmed where the plan asks 50
+
+Read `discoveries/california-test.md` first. Every place is in `experiments/california-four/details.md`.
+
+## Evidence
+
+- **Plan:** public with programs and list at 10:25:29 UTC on 29 December ([version](https://github.com/Tenischev/whales2human/tree/c8b898275f5b7eac7c6d1e2ebc4b5412b5a434be/experiments/california-four)). Tables public at 11:48:05, then the weather, then one count. A second program gives the same numbers
+- **Data:** S-MBARC-SOCAL from NOAA's archive, linked and not copied: 103 recordings with a whale's rhythm (19 recorders, 81 days, 2005 to 2009) and 40 quiet ones, each with SHA-256. None had been read by our echo tools, 17 other recordings from there were our practice. We had heard 45 s of each to find whales
+
+| Step | Version 3 | Mended version 4 | Verdict |
+| --- | --- | --- | --- |
+| 1 Find: half-minutes with a confirmed line | 874 | 1,311, +59 of 100 (+19 to +136) | yes |
+| lines confirmed, 50 of 100 asked | 35.6 | 40.2 (25.8 to 56.2) | **no** |
+| lines left in shaken sound, at most 10 | 6.7 | 1.6 | yes |
+| half-minutes at equal reliability | 874 | +50 of 100 (+8 to +102) | yes |
+| **1 Find, all four** | | | **not passed** |
+| **2 Take out:** loud clicks gone at confirmed lines, lost at none | 31.4 and 0.7 of 100 | 43.4 and 0.7 | **passed** |
+| **4 Waves:** tail against steepness, chance .01 asked | +.28 (.065) | +.33 (.051) | **not passed** |
+
+Distance and ground had no vote. The 40 quiet recordings: no confirmed line with either version.
+
+- **The judge is new and rough.** One microphone: a louder click must have a louder echo, and nothing may stand at twice the delay. On known lines off the United States it confirms 55 of 100 that four microphones back and 37 of 100 that they do not. "Not confirmed" is not "false"
+- **Strongest rival:** without the look at twice the delay the comparison turns round (1,864 half-minutes against 1,353). Those lines of version 3 look like beats of ships: 98 of 100 stand at whole multiples of one delay, by chance 34. This check was made after the count
+- **Found after the count:** two recordings with a tick 50 times a second hold 1,028 lines, 7 of them confirmed. Without them 49.8 of 100, still under the mark. The verdict stays
+- **Against us:** without site E the lower end of the first mark is −2. At site M version 3 finds more. The version locked in #4607 fails here without the two new mends. At the Pacific islands the gain at equal reliability is only there without the recordings that #4607 had flagged
+- **Slips:** the range at equal reliability was drawn 4,000 times, not 10,000 as planned (+7.9 becomes +8.1). One line of `louder_too.py`, not used by the test, was mended after the count
+- **Commands:** `experiments/README.md`, "The mended echo tools off California". The counts need no sound and take about three minutes
+- **Claim limit:** half-minutes with an echo are not whales. No distance, no wave height, nothing about what whales do
+
+## Before requesting review
+
+- [x] I linked this PR and its owner in LOG.md and updated the open track.
+- [x] I added a dated entry in DISCOVERY_REVIEWS.md with this PR link and what changed or “No discovery changed.”
+- [x] I checked the README discovery table and edited it only if a finding changed.
+- [x] I updated the SOURCES.md use log and checked researcher credit, even for reused inputs.
+- [x] I kept earlier results and linked any correction or failed theory.
+- [x] I checked that no private, sensitive or unlicensed files are in the diff.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
