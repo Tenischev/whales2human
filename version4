@@ -32,7 +32,7 @@ Read `discoveries/version-4.md` first. Every place is in `experiments/mended-fin
 ## Before requesting review
 
 - [x] LOG.md, DISCOVERY_REVIEWS.md and SOURCES.md updated
-- [x] README.md: no change. Nothing here is about what whales do or say. No progress
+- [x] README.md: no change of its own. The two lines that differ belong to #4255. Nothing here is about what whales do or say. No progress
 - [x] `one-against-four.md` gets the correction, its numbers stay as they were counted
 - [x] No private, sensitive or unlicensed files. No sound is copied
 
