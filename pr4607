@@ -1,0 +1,43 @@
+<!-- claude-projects-attribution: {"github_login":"Tenischev"} -->
+## One claim, suggestion or correction
+
+- Follow-up of #4255 (one microphone against four) and #4601 (a machine in the ADEON sound). **This branch stands on #4255 and holds its commits.** Please merge that one first
+- Owner: @Tenischev, who asked for tools that hear faint clicks, too. Claude Code wrote the plan, the programs and the page. No person has checked them
+- Type: planned test, all settings locked in public before we opened the recordings, and a correction of #4255
+- One sentence: echo tools that listen from 6 dB over the noise on, instead of 18, take more echoes out in two regions and find a line in more half-minutes at Pacific islands, while finding off the United States at equal reliability, the distance and the waves are not shown
+
+Read `discoveries/version-4.md` first. Every place is in `experiments/mended-finder/details.md`.
+
+## Evidence
+
+- **Plan:** public with programs, weights and lists at 18:14 UTC on 28 December ([version](https://github.com/Tenischev/whales2human/tree/fa36fbc94323cff087ee39b55a84baa240762f88/experiments/echo-version-4)). Tables public at 19:53, then the weather, then one count. The locked programs have not changed since
+- **Data:** 205 recordings of the US Atlantic, 187 of Pacific islands, NOAA archive, linked and not copied, each with SHA-256. No echo tool of ours had met them
+
+| Step | Version 3 | Version 4 | Verdict |
+| --- | --- | --- | --- |
+| 1 Find, US Atlantic: whale-minutes of 739 | 32.3 of 100 | 45.5, less chance +12.0 (+5.3 to +20.8) | |
+| the same at equal reliability (corrected) | 32.3 | 45.1, +12.7 (−8.6 to +21.4) | **not shown** |
+| 1 Find, islands: lines, of 100 left in shaken sound | 4,069, 9.9 | 8,756, 1.3 | **held** |
+| the same without six recordings flagged for ticks, found afterwards: lines | 4,017 | 6,850 | |
+| 2 Take out, US Atlantic: loud echoes gone of 4,736, known straight clicks lost of 13,970 | 29.7 of 100, 191 | 43.3 of 100, 203 | **held** |
+| 2 Take out, islands: loud clicks at a line, elsewhere | 16.9, 0.1 | 21.3, 0.2 | **held** |
+| 3 Distance within a factor of 1.5 | | 69.7, always 2.31 km 68.5 | **not shown** |
+| 4 Waves, tail against height | +.02, +.39 | +.05, +.19 | **not shown** |
+
+- **After the review (29 December):** `whole_scores.py` tries a limit only at the end of a group of equal scores, in every draw, and takes 10,000 draws there and for the rank tie of the distance, as planned. The limit is now −1.59 (1,156 of 1,710 lines backed), 1,800 draws change, the range is −8.6 to +21.4 instead of −7.6 to +21.4. No verdict changes. The locked program and its output stay as they were, both ways stand side by side on the page
+- **Found by us after that (29 December):** six island recordings are flagged for periodicity, their delays lie close to steps of 20 ms. They hold 1,906 of version 4's 8,756 lines. This counts all lines in flagged recordings, how many of them come from a recorder is open. In four of the six the sound itself has a tick 50 times a second. Without these recordings 6,850 against 4,017 lines, and 13 of 100 more half-minutes with a line (2 to 26). No verdict changes, "twice the lines" is withdrawn (`ticks.py`)
+- **What stays open:** the islands have no clicks known as straight and no judge of the lines. Shaken sound says how many lines chance makes, not how many are false. All summaries now say so
+- **Mends, no verdict:** the finder threw away a whale with a strong echo, took an echosounder for whales, and could not look back from a loud echo to a faint click. With three mends 48.3 of 100 whale-minutes and 45.3 of 100 loud echoes. They were made on this same sound. At 114 island recordings not looked at for them they change nothing (−0.3 of 100 lines)
+- **Against us:** Savannah falls from 14 to 5 of 66 minutes, version 4 takes twice as many loud sounds that the judge does not know (10 of 100), the waves at the islands get worse, and the plan's list of places left out Kauai and Howland, which were read and counted
+- **Correction of #4255:** 281 of its 4,888 lines are the sounder, 30 more have its delay but come after the last ping heard. Its own program without them changes no verdict, with or without the 30 (`without_beat.txt`)
+- **Strongest competing explanations:** more lines because it says yes to everything (shaken sound leaves 1.3 of 100 at the islands, which speaks against chance, not against every wrong line), chance (what is found 40 ms later is taken off)
+- **Replay:** `experiments/README.md`, section "Version 4 of the echo tools" (about two minutes, no sound needed)
+
+## Before requesting review
+
+- [x] LOG.md, DISCOVERY_REVIEWS.md and SOURCES.md updated
+- [x] README.md: the rows of the echo of a click and of taking echoes out link this result and the correction of #4255. No progress
+- [x] `one-against-four.md` gets the correction, its numbers stay as they were counted
+- [x] No private, sensitive or unlicensed files. No sound is copied
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
