@@ -1,7 +1,7 @@
 <!-- claude-projects-attribution: {"github_login":"Tenischev"} -->
 ## One claim, suggestion or correction
 
-- Follow-up of #4607 (version 4 of the echo tools). **This branch stands on #4607 and holds its commits.** Please merge that one first
+- Follow-up of #4607 (version 4 of the echo tools), which is merged. This branch is on the newest main
 - Owner: @Tenischev, who chose the region and asked for tools that hear faint clicks, too. Claude Code wrote the plan, the programs and the page. No person has checked them
 - Type: planned test on new recordings, all settings public before the recordings were read whole. Please review as a page about a tool
 - One sentence: at eight deep places off California the mended version 4 takes more echoes out than version 3 and finds confirmed echoes in more half-minutes, but **finding does not pass**, because only 40 of 100 of its lines are confirmed where the plan asks 50
