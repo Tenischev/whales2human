@@ -10,7 +10,7 @@ Read `discoveries/engine-filter.md` first. Every ship stands in `experiments/eng
 
 ## Evidence
 
-- **Plans:** first one public at 01:38:17 UTC on 31 December ([version](https://github.com/Tenischev/whales2human/tree/dc0ed51c270efb543da21f5015ebbd040c1e13ad/experiments/engine-filter)), second one at 09:19:15 ([version](https://github.com/Tenischev/whales2human/tree/4b2726c231e16c980c86552f50d0b9a3cfcbab7e/experiments/engine-filter)). A second program for each test gives the same numbers
+- **Plans:** first one public at 01:38:17 UTC on 31 December ([version](https://github.com/Tenischev/whales2human/tree/dc0ed51c270efb543da21f5015ebbd040c1e13ad/experiments/engine-filter)), second one at 09:19:15 ([version](https://github.com/Tenischev/whales2human/tree/4b2726c231e16c980c86552f50d0b9a3cfcbab7e/experiments/engine-filter)). A second program for each test gives the same numbers, and @cheack recounted the second test from our tables with the same numbers and verdicts. The plans did not say that known lines past the end of a shorter ship recording are not asked; without this rule no verdict changes
 - **Data:** ADEON from NOAA's archive, linked and not copied, each recording with SHA-256. The ships come from T-3158 of @lemonleks, not from our filter. Known whales are laid into every recording
 
 | Test | Mark | Without a filter | With the filter | Verdict |
@@ -24,7 +24,7 @@ Read `discoveries/engine-filter.md` first. Every ship stands in `experiments/eng
 | | found lines lost, at most 5 of 100 | | 2.3 (1.1 to 4.0) | held |
 | | hunting rows while a ship passes, at most 5 of 100 | | 1.9 and 2.5 lost | held |
 
-- **Against us:** 46 is close to 50, rests on eight ships and has no range; without one ship each it is 39 to 53. In 13 of 39 recordings no engine is heard, one of them harms. Sounds taken out come from the ship's direction in 57 of 100, those kept in 66, so this check does not back the filter. Without Jacksonville, and within 500 m, the gain in lines is not sure
+- **Against us:** 46 is close to 50, rests on eight ships and is fragile: with the ships drawn again 18 to 71, over 50 in 38 of 100 draws (a look after the result, by @cheack, the same by us). It held as planned, but it does not measure a halving. In 13 of 39 recordings no engine is heard, one of them harms. Sounds taken out come from the ship's direction in 57 of 100, those kept in 66, so this check does not back the filter. Without Jacksonville, and within 500 m, the gain in lines is not sure
 - **Changed before the second test, and said in its plan:** mark 2 now counts only what a ship adds, because 2.1 other lines in a mix come up without any ship. Mark 3 was loosened from 3 to 5 of 100 after the rehearsal; the result would have held the first form, too
 - **Along with it:** `california-four/coverage.py` is now `covered_days.py`, because its old name hid the Python package `coverage` from Numba (same output). On `one-against-four.md` a correction of the depth at `VAC2019-510`, found by @lemonleks in #5198
 - **Commands:** `experiments/README.md`, "The engine filter". The counts need no sound and take under a minute
