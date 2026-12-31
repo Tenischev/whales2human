@@ -1,0 +1,33 @@
+<!-- claude-projects-attribution: {"github_login":"Tenischev"} -->
+## One claim, suggestion or correction
+
+- Correction of #5337 (the engine filter), after its review
+- Owner: @Tenischev, who asked for this test. Claude Code wrote the plan, the programs and the page. No person has checked them
+- One sentence: if the sounds of ship and whale themselves are added, not their loudness curves, the filter finds no more whales beside a ship within 1 km, it only removes nearly half of the other lines
+
+Read the first lines of `discoveries/engine-filter.md`.
+
+## Evidence
+
+- **Plan:** public with programs and rehearsal at 17:57:14 UTC on 31 December ([version](https://github.com/Tenischev/whales2human/tree/4b1c77c21e76ef43db3a341d1bac3c756d09185f/experiments/engine-filter)), result at 19:04:42. A second program gives the same numbers
+- **Data:** known sound, the 39 ship, 30 quiet and 8 whale recordings of the second test, read again. The marks are those of that test
+
+| Mark | Without a filter | Mended filter | Verdict |
+| --- | --- | --- | --- |
+| more of 5,561 known whale lines | 1,675 | 1,640, −0.6 points (−1.6 to +0.2) | **not held** |
+| lines that seven harmful ships add, at most 50 of 100 left | 849 | 400, 47 left | held |
+| found lines lost, at most 5 of 100, also at the upper end | | 5.7 (3.0 to 9.7) | **not held** |
+
+- **A close ship hides the whale:** 30 of 100 known lines are found beside a ship, 85 in quiet recordings
+- **Fragile:** with the seven ships drawn again 21 to 84 of 100 of their lines are left
+- **Changed on other pages:** the README row and one sentence of the California page
+- **Commands:** `experiments/README.md`, "The engine filter with real sounds"
+- **Claim limit:** ships within 1 km, eight known whales. All recorders are taken as equally sensitive, the archive gives no value for each
+
+## Before requesting review
+
+- [x] LOG.md, DISCOVERY_REVIEWS.md and SOURCES.md updated
+- [x] README.md: the row of taking echoes out corrected. No progress
+- [x] No private, sensitive or unlicensed files. No sound is copied
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
