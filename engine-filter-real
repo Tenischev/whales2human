@@ -10,7 +10,7 @@ Read the first lines of `discoveries/engine-filter.md`.
 ## Evidence
 
 - **Plan:** public with programs and rehearsal at 17:57:14 UTC on 31 December ([version](https://github.com/Tenischev/whales2human/tree/4b1c77c21e76ef43db3a341d1bac3c756d09185f/experiments/engine-filter)), result at 19:04:42. A second program gives the same numbers
-- **Data:** known sound, the 39 ship, 30 quiet and 8 whale recordings of the second test, read again. The marks are those of that test
+- **Data:** known sound, the 39 ship, 30 quiet and 8 whale recordings of the second test, read again. One of the eight whales is from AEON (S-AEON), the rest from ADEON. The marks are those of that test
 
 | Mark | Without a filter | Mended filter | Verdict |
 | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ Read the first lines of `discoveries/engine-filter.md`.
 - **Fragile:** with the seven ships drawn again 21 to 84 of 100 of their lines are left. At three ships 1, 13 and 21 are left, at the other four 70 to 115 (thanks @cheack)
 - **Changed on other pages:** the README row and one sentence of the California page
 - **Commands:** `experiments/README.md`, "The engine filter with real sounds"
-- **Claim limit:** ships within 1 km, eight known whales. All recorders are taken as equally sensitive, the archive gives no value for each
+- **Claim limit:** ships within 1 km, eight known whales, without the AEON one the verdicts on whale lines stay. All recorders are taken as equally sensitive, the archive gives no value for each
 
 ## Before requesting review
 
