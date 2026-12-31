@@ -3,7 +3,7 @@
 
 - Correction of #5337 (the engine filter), after its review
 - Owner: @Tenischev, who asked for this test. Claude Code wrote the plan, the programs and the page. No person has checked them
-- One sentence: if the sounds of ship and whale themselves are added, not their loudness curves, the filter finds no more whales beside a ship within 1 km, it only removes nearly half of the other lines
+- One sentence: if the sounds of ship and whale themselves are added, not their loudness curves, the filter finds no more whales beside a ship within 1 km, it only removes lines that are not the whale's (1,266 to 694), mostly at a few ships
 
 Read the first lines of `discoveries/engine-filter.md`.
 
@@ -19,7 +19,7 @@ Read the first lines of `discoveries/engine-filter.md`.
 | found lines lost, at most 5 of 100, also at the upper end | | 5.7 (3.0 to 9.7) | **not held** |
 
 - **A close ship hides the whale:** 30 of 100 known lines are found beside a ship, 85 in quiet recordings
-- **Fragile:** with the seven ships drawn again 21 to 84 of 100 of their lines are left
+- **Fragile:** with the seven ships drawn again 21 to 84 of 100 of their lines are left. At three ships 1, 13 and 21 are left, at the other four 70 to 115 (thanks @cheack)
 - **Changed on other pages:** the README row and one sentence of the California page
 - **Commands:** `experiments/README.md`, "The engine filter with real sounds"
 - **Claim limit:** ships within 1 km, eight known whales. All recorders are taken as equally sensitive, the archive gives no value for each
