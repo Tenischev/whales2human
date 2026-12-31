@@ -4,14 +4,14 @@
 - Follow-up of #5021 (the echo tools off California), where our finder took beats of ships for echoes
 - Owner: @Tenischev, who asked for a filter that takes the engine out before the search for clicks. Claude Code wrote the plans, the programs and the page. No person has checked them
 - Type: two planned tests on new recordings, all settings public before the recordings were read. Please review as a page about a tool
-- One sentence: a first engine filter misses one of its four marks, the mended one holds all four on 39 other recordings with a ship within 1 km, but the gain is small
+- One sentence: a first engine filter misses one of its four marks, the mended one holds all four on 39 other recordings with a ship within 1 km, but the gain is small, and all numbers are for made mixtures of loudness curves
 
 Read `discoveries/engine-filter.md` first. Every ship stands in `experiments/engine-filter/close/count.txt`.
 
 ## Evidence
 
 - **Plans:** first one public at 01:38:17 UTC on 31 December ([version](https://github.com/Tenischev/whales2human/tree/dc0ed51c270efb543da21f5015ebbd040c1e13ad/experiments/engine-filter)), second one at 09:19:15 ([version](https://github.com/Tenischev/whales2human/tree/4b2726c231e16c980c86552f50d0b9a3cfcbab7e/experiments/engine-filter)). A second program for each test gives the same numbers, and @cheack recounted the second test from our tables with the same numbers and verdicts. The plans did not say that known lines past the end of a shorter ship recording are not asked; without this rule no verdict changes
-- **Data:** ADEON from NOAA's archive, linked and not copied, each recording with SHA-256. The ships come from T-3158 of @lemonleks, not from our filter. Known whales are laid into every recording
+- **Data:** ADEON from NOAA's archive, linked and not copied, each recording with SHA-256. The ships come from T-3158 of @lemonleks, not from our filter. Known whales are laid into every recording as loudness curves, each over its own noise. The recorded levels are not kept, so how a ship's noise covers a whale is not in this test (corrected after the review)
 
 | Test | Mark | Without a filter | With the filter | Verdict |
 | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Read `discoveries/engine-filter.md` first. Every ship stands in `experiments/eng
 - **Changed before the second test, and said in its plan:** mark 2 now counts only what a ship adds, because 2.1 other lines in a mix come up without any ship. Mark 3 was loosened from 3 to 5 of 100 after the rehearsal; the result would have held the first form, too
 - **Along with it:** `california-four/coverage.py` is now `covered_days.py`, because its old name hid the Python package `coverage` from Numba (same output). On `one-against-four.md` a correction of the depth at `VAC2019-510`, found by @lemonleks in #5198
 - **Commands:** `experiments/README.md`, "The engine filter". The counts need no sound and take under a minute
-- **Claim limit:** new recordings, not new waters. Known, rather loud whales and made-up hunting rows. No earlier page was counted again
+- **Claim limit:** made mixtures of loudness curves, not sounds added at their levels. New recordings, not new waters. Known whales and made-up hunting rows. No earlier page was counted again
 
 ## Before requesting review
 
