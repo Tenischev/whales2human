@@ -1,0 +1,36 @@
+<!-- claude-projects-attribution: {"github_login":"Tenischev"} -->
+## One claim, suggestion or correction
+
+- Correction of #4607 (version 4 of the echo tools) and #4255 (one microphone against four)
+- Owner: @Tenischev, who asked where the missed whales go and approved this correction. Claude Code found the fault and wrote the programs and the text. No person has checked them
+- One sentence: our rule for "one microphone found this whale" called good lines missed whenever the delay of the whale's echo moved, and with the right rule version 4 finds 427 of 739 whale-minutes instead of 336
+
+Read "Correction of 1 January" on `discoveries/version-4.md`.
+
+## Evidence
+
+- **The fault:** the rule compared a line with the middle of all delays in a minute. If the delay moves and the clicks are not spread evenly, that middle belongs to another moment. The right rule lays the line beside each known echo, at that echo's own time. The 4 ms, the 20 s and the minutes are as before
+
+| Whale-minutes found | Old rule | Right rule |
+| --- | --- | --- |
+| #4607, version 3, of 739 | 239 | 290 |
+| #4607, version 4 | 336 | 427 |
+| #4607, version 4 with mends | 357 | 451 |
+| #4607, version 4, 40 ms too late (chance) | 35 | 22 |
+| #4607, Gulf of Maine, version 4, of 78 | 47 | 29 |
+| #4255, of 2,187 | 789 | 865 |
+
+- **No verdict changes.** At equal reliability the gain of version 4 is +17.5 of 100 (−10.0 to +26.2), still not shown
+- **It goes both ways.** In the Gulf of Maine the gain that we had named is no longer shown (+10.3, −8.8 to +59.1)
+- **No vote:** the rule was made after both tests, with their results known. The locked counts stay on the pages beside the new ones
+- **Check:** the echo times come from the unchanged judge, read again from the same files (SHA-256). They give back the delay and the number of echoes of all 3,307 old whale-minutes. A second program that shares no line with the first gives the same counts
+- **Commands:** `experiments/README.md`, "Found again"
+- **Claim limit:** only whales that four microphones followed. The practice season of #4255 and the reanalysis in #5251, which uses our tables, are not counted again
+
+## Before requesting review
+
+- [x] LOG.md, DISCOVERY_REVIEWS.md and SOURCES.md updated
+- [x] README.md: no change, its table does not quote these numbers. No progress
+- [x] No private, sensitive or unlicensed files. No sound is copied
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
