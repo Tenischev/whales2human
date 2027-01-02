@@ -1,0 +1,34 @@
+<!-- claude-projects-attribution: {"github_login":"Tenischev"} -->
+## One claim, suggestion or correction
+
+- New entry, exploratory. **It stands on #5738 and #5722, which are still open,** and uses their tables. Until they are merged, the diff here shows their files, too. New are `theories/current/patterns-again.md`, `experiments/patterns-again/` and two lines on the page of T-1762
+- Owner: @Tenischev, who asked whether the known patterns hold on the extended catalogue. Claude Code wrote the programs and the page. No person has checked them
+- One sentence: of ten known coda patterns most hold on **6,434 codas** from the Gulf of Mexico, the Pacific Islands, Blake Escarpment and Ladd Seamount, two belong to clan EC1 of Dominica only, and one cannot be asked
+
+Read `theories/current/patterns-again.md` first.
+
+## Evidence
+
+| | Before | Gulf | Pacific Islands |
+| --- | --- | --- | --- |
+| First gap and the rest, r | +.65 | +.49 (.40 to .58) | +.48 (.37 to .58) |
+| Neighbouring gaps together | +.09 to +.15 | +.16 (.14 to .19) | +.18 (.14 to .22) |
+| Click count of neighbours | +.28 to +.70 | +.15 (.08 to .21) | +.11 (.06 to .16) |
+| Last gap the longest, times chance | 1.7 to 4.5 | 1.92 (1.48 to 2.45) | 3.22 (2.48 to 3.84) |
+
+- **Only in EC1:** the next gaps are best guessed as "always the same", and the rhythm 1+1+3 (3,261 of 5,692 codas of five clicks, elsewhere 10 of 1,849)
+- **The forecast of T-1762 for a new sea** passes at five of six places. Pieces of ordinary click rows pass as well (about 2.1 times chance), so nothing is shown for the Gulf (1.87)
+- **A shape that may be new, "quickens, then slows":** over gaps taken from other codas +22.0 points in the Gulf (16.3 to 25.7), +14.2 in the Pacific Islands (8.6 to 18.9), +14.4 in EC1, nothing in EC2 (+.3). In the Pacific it is not shown for rows without a grade (+2.4, −1.5 to +6.0)
+- **The test that could end it** is on the page: codas of 7 and 8 clicks in S02, clan by clan
+- **Strongest objection:** the programs that found the codas also decide in part where a coda ends. So every pattern stands beside pieces of ordinary rows
+- **Ranges:** 95%, whole days drawn again. One day written in two ways in `DominicaCodas.csv` counts as one
+- **Commands:** `experiments/README.md`, "Known patterns on the new codas". No sound needed, about three minutes
+- **Claim limit:** all tables were known, nothing was locked. The rules are close to those of the original pages, not the same programs. No caller, clan or meaning
+
+## Before requesting review
+
+- [x] LOG.md, DISCOVERY_REVIEWS.md and SOURCES.md updated
+- [x] README.md: unchanged by this entry, no level of the progress bar changes
+- [x] No private, sensitive or unlicensed files. No sound and no row of S01 is copied
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
