@@ -21,10 +21,10 @@ Read `discoveries/coda-new-places.md` first. Columns and programs are in `experi
 - **Data:** SADEON, SPIPAN200, SNEFSC-WATBP and three MBARC archives, 366 hours, linked and not copied, each recording with SHA-256. Chosen where clicks or calls had been heard before
 - **Look without the source:** of 470 found rows 349 were called a coda, of 156 made-up ones 5. After a look at the sound 331 stay
 - **Left out, each with its reason:** 570 rows
-- **Unsure Gulf codas:** 25.2 of 100 have a known rhythm, with the gaps in another order 7.7. So about 170 of the 565 would by chance. The grades of #5722 stay as they are
+- **Unsure Gulf codas:** 25.2 of 100 have a known rhythm, with the gaps in another order 7.7. Pieces of rows of the same length and pace 12.5 to 16.5, after a comment by @cheack. So 170 to 370 of the 565 would anyway. The grades of #5722 stay as they are
 - **Rhythms:** at Blake Escarpment the calls of 7 to 10 clicks slow down at the end in nearly the same way. T-1524 and T-3213 saw the slow end before us, and the page says so. No new type is claimed
 - **Strongest objection:** one judge, a program, and made-up rows may be easier to spot than a real mistake of the finder
-- **Commands:** `experiments/README.md`, "Codas at other places". The counts need no sound and take about a minute
+- **Commands:** `experiments/README.md`, "Codas at other places". The counts need no sound and take about two minutes
 - **Claim limit:** species, caller and clan are not shown, and no numbers of codas in the sea
 
 ## Before requesting review
