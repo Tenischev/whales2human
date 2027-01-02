@@ -1,0 +1,14 @@
+109 calls on 34 dates, 15.6 of 100 carry a locked rhythm
+  more than gaps mixed: +9.0 (+1.0 to +17.6)
+  more than pace dealt out anew: +5.0 (-1.6 to +11.0)
+  more than Pacific calls: +8.8 (+0.4 to +17.5)
+  G05: 0 calls on 0 dates, mixed 0.0, other pace 0.0
+  G06: 0 calls on 0 dates, mixed 0.1, other pace 0.2
+  G08: 0 calls on 0 dates, mixed 0.0, other pace 0.0
+  G09: 1 calls on 1 dates, mixed 0.2, other pace 0.3
+  G11: 1 calls on 1 dates, mixed 0.1, other pace 0.3
+  G13: 0 calls on 0 dates, mixed 0.0, other pace 0.0
+  G14: 0 calls on 0 dates, mixed 0.0, other pace 0.0
+  G16: 0 calls on 0 dates, mixed 0.0, other pace 0.0
+  G17: 0 calls on 0 dates, mixed 0.1, other pace 0.1
+  G18: 2 calls on 2 dates, mixed 0.5, other pace 1.0

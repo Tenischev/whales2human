@@ -1,0 +1,80 @@
+7 days or more from every known date
+  11 calls of 3 to 8 clicks on 3 dates, 45.5 of 100 carry a locked rhythm
+    gaps mixed: 41.5; more by +4.0 (+0.0 to +5.4)
+    pace dealt out anew: 40.7; more by +4.7 (-0.0 to +8.7)
+    Pacific calls: 6.6; more by +38.8 (-4.0 to +59.4)
+without dep01_s1
+  104 calls of 3 to 8 clicks on 33 dates, 15.4 of 100 carry a locked rhythm
+    gaps mixed: 7.6; more by +7.8 (+0.0 to +16.7)
+    pace dealt out anew: 11.5; more by +3.8 (-2.9 to +10.7)
+    Pacific calls: 6.9; more by +8.5 (-0.1 to +18.0)
+without dep01_s3
+  107 calls of 3 to 8 clicks on 33 dates, 15.9 of 100 carry a locked rhythm
+    gaps mixed: 7.6; more by +8.3 (+1.0 to +16.6)
+    pace dealt out anew: 11.3; more by +4.6 (-2.0 to +11.1)
+    Pacific calls: 6.8; more by +9.1 (+0.8 to +18.1)
+without dep01_s6
+  90 calls of 3 to 8 clicks on 30 dates, 17.8 of 100 carry a locked rhythm
+    gaps mixed: 9.0; more by +8.7 (+0.2 to +18.3)
+    pace dealt out anew: 12.9; more by +4.9 (-1.8 to +11.5)
+    Pacific calls: 6.8; more by +11.0 (+1.5 to +20.9)
+without dep01_s7
+  100 calls of 3 to 8 clicks on 32 dates, 17.0 of 100 carry a locked rhythm
+    gaps mixed: 7.3; more by +9.7 (+1.6 to +18.9)
+    pace dealt out anew: 12.2; more by +4.8 (-1.7 to +11.0)
+    Pacific calls: 6.9; more by +10.1 (+1.2 to +19.5)
+without dep02_s1
+  107 calls of 3 to 8 clicks on 33 dates, 15.0 of 100 carry a locked rhythm
+    gaps mixed: 7.0; more by +8.0 (+0.5 to +16.3)
+    pace dealt out anew: 11.2; more by +3.7 (-2.5 to +9.9)
+    Pacific calls: 6.8; more by +8.1 (-0.2 to +16.8)
+without dep02_s6
+  106 calls of 3 to 8 clicks on 32 dates, 15.1 of 100 carry a locked rhythm
+    gaps mixed: 7.3; more by +7.8 (+0.3 to +16.3)
+    pace dealt out anew: 10.9; more by +4.2 (-2.4 to +10.8)
+    Pacific calls: 6.7; more by +8.4 (+0.1 to +17.3)
+without dep02_s7
+  99 calls of 3 to 8 clicks on 32 dates, 12.1 of 100 carry a locked rhythm
+    gaps mixed: 6.0; more by +6.1 (-0.0 to +12.6)
+    pace dealt out anew: 9.4; more by +2.7 (-3.2 to +8.1)
+    Pacific calls: 6.8; more by +5.3 (-1.5 to +12.3)
+without dep02_s9_2
+  102 calls of 3 to 8 clicks on 32 dates, 14.7 of 100 carry a locked rhythm
+    gaps mixed: 8.0; more by +6.8 (-0.8 to +15.1)
+    pace dealt out anew: 10.6; more by +4.1 (-2.4 to +10.5)
+    Pacific calls: 6.9; more by +7.8 (-0.5 to +16.9)
+without dep03_s1
+  97 calls of 3 to 8 clicks on 32 dates, 14.4 of 100 carry a locked rhythm
+    gaps mixed: 5.8; more by +8.6 (+0.9 to +18.2)
+    pace dealt out anew: 10.6; more by +3.8 (-2.3 to +10.7)
+    Pacific calls: 6.8; more by +7.6 (-0.5 to +17.4)
+without dep03_s3
+  108 calls of 3 to 8 clicks on 33 dates, 15.7 of 100 carry a locked rhythm
+    gaps mixed: 7.3; more by +8.4 (+0.9 to +17.0)
+    pace dealt out anew: 11.3; more by +4.4 (-1.9 to +10.8)
+    Pacific calls: 6.8; more by +8.9 (+0.5 to +17.9)
+without dep03_s6
+  98 calls of 3 to 8 clicks on 29 dates, 17.3 of 100 carry a locked rhythm
+    gaps mixed: 8.0; more by +9.4 (+1.5 to +18.5)
+    pace dealt out anew: 12.6; more by +4.7 (-2.0 to +11.3)
+    Pacific calls: 6.8; more by +10.6 (+1.8 to +20.4)
+without dep03_s9
+  107 calls of 3 to 8 clicks on 33 dates, 15.0 of 100 carry a locked rhythm
+    gaps mixed: 7.1; more by +7.9 (+0.5 to +16.5)
+    pace dealt out anew: 10.9; more by +4.1 (-2.4 to +10.6)
+    Pacific calls: 6.8; more by +8.2 (-0.3 to +17.1)
+without dep04_s3
+  107 calls of 3 to 8 clicks on 32 dates, 15.9 of 100 carry a locked rhythm
+    gaps mixed: 7.1; more by +8.7 (+1.4 to +17.4)
+    pace dealt out anew: 11.5; more by +4.4 (-2.0 to +10.8)
+    Pacific calls: 6.8; more by +9.1 (+0.9 to +18.0)
+without dep04_s6
+  87 calls of 3 to 8 clicks on 29 dates, 17.2 of 100 carry a locked rhythm
+    gaps mixed: 7.6; more by +9.7 (+0.9 to +19.2)
+    pace dealt out anew: 12.1; more by +5.1 (-2.7 to +12.5)
+    Pacific calls: 6.8; more by +10.5 (+0.7 to +20.3)
+without dep04_s7
+  107 calls of 3 to 8 clicks on 33 dates, 15.9 of 100 carry a locked rhythm
+    gaps mixed: 7.5; more by +8.4 (+1.0 to +17.0)
+    pace dealt out anew: 11.3; more by +4.6 (-1.9 to +11.0)
+    Pacific calls: 6.8; more by +9.1 (+0.8 to +18.1)

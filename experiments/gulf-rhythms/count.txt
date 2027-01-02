@@ -1,0 +1,24 @@
+1. all new dates
+  109 calls of 3 to 8 clicks on 34 dates, 15.6 of 100 carry a locked rhythm
+    gaps mixed: 7.1; more by +8.5 (+1.0 to +17.2)
+    pace dealt out anew: 11.4; more by +4.2 (-1.9 to +10.4)
+    Pacific calls: 6.8; more by +8.8 (+0.6 to +17.8)
+   by clicks (calls, of 100 with a locked rhythm): {3: (24, np.float64(4.2)), 4: (21, np.float64(4.8)), 5: (31, np.float64(25.8)), 6: (15, np.float64(6.7)), 7: (7, np.float64(28.6)), 8: (11, np.float64(36.4))}
+   without 20190228, the date with most of them
+  103 calls of 3 to 8 clicks on 33 dates, 12.6 of 100 carry a locked rhythm
+    gaps mixed: 6.6; more by +6.0 (+0.1 to +12.3)
+    pace dealt out anew: 9.9; more by +2.8 (-2.8 to +7.9)
+    Pacific calls: 6.8; more by +5.8 (-0.9 to +12.6)
+FIRST QUESTION: NOT SHOWN
+2. the ten clearest rhythms, one by one
+   G11, 3 clicks: 1 calls on 1 new dates, 0.1 by mixed gaps, 0.4 by other pace, chance 0.3127 not shown
+   G09, 5 clicks: 1 calls on 1 new dates, 0.1 by mixed gaps, 0.3 by other pace, chance 0.2592 not shown
+   G16, 5 clicks: 0 calls on 0 new dates, 0.0 by mixed gaps, 0.0 by other pace, chance 1.0000 not shown
+   G17, 5 clicks: 0 calls on 0 new dates, 0.1 by mixed gaps, 0.1 by other pace, chance 1.0000 not shown
+   G05, 6 clicks: 0 calls on 0 new dates, 0.0 by mixed gaps, 0.0 by other pace, chance 1.0000 not shown
+   G06, 6 clicks: 0 calls on 0 new dates, 0.0 by mixed gaps, 0.1 by other pace, chance 1.0000 not shown
+   G08, 6 clicks: 0 calls on 0 new dates, 0.0 by mixed gaps, 0.0 by other pace, chance 1.0000 not shown
+   G13, 6 clicks: 0 calls on 0 new dates, 0.0 by mixed gaps, 0.0 by other pace, chance 1.0000 not shown
+   G14, 7 clicks: 0 calls on 0 new dates, 0.0 by mixed gaps, 0.0 by other pace, chance 1.0000 not shown
+   G18, 8 clicks: 2 calls on 2 new dates, 0.4 by mixed gaps, 1.1 by other pace, chance 0.2826 not shown
+SECOND QUESTION: 0 of 10 come back, NOT SHOWN
